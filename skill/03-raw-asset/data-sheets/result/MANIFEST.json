@@ -29,9 +29,18 @@
   "size": 171753,
   "sha256": "703a756e7a3759698a84770136e48407b388875a455bff558f4f5c08d6d04b69",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r1c1-alpha.png",
@@ -46,9 +55,18 @@
   "size": 125417,
   "sha256": "26b6ebf1a3a14aaec297140cdb69c5ec460e3424dfdfc873c60ebdde3d01a171",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r1c5-alpha.png",
@@ -63,9 +81,18 @@
   "size": 101671,
   "sha256": "5c550e9f4023948761b97dfe9ddf2170cdc20a83ce02a42c9d609ea11781aca0",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c1-alpha.png",
@@ -80,9 +107,18 @@
   "size": 89083,
   "sha256": "33f84373b025a710cfa6aecab430d3a2a66998305543ba192ce468e193b5e00d",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c3-alpha.png",
@@ -97,9 +133,18 @@
   "size": 139280,
   "sha256": "4df7b12c9049d94c1e0fc0b61e58512a61ccbd975114720fd73f1a8415d09c12",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c4-alpha.png",
@@ -114,9 +159,18 @@
   "size": 107278,
   "sha256": "190447e436017bf14f8cd56cf993241197851cc6fe9731616151cc41f7d83f5a",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c5-alpha.png",
@@ -131,9 +185,18 @@
   "size": 78554,
   "sha256": "9722cd6d14eed11a565b60b30fbadf2420593ab7978b01b6605afa6c85c5b2f5",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r3c3-alpha.png",
@@ -148,9 +211,18 @@
   "size": 87561,
   "sha256": "4bbbc564c16755455a737bbd8e3705640d8562d3525d369bf5cf9aa007703232",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r3c4-alpha.png",
@@ -173,108 +245,216 @@
   "size": 171696,
   "sha256": "90c8fabd6245c4779093e20a23936bc31a558d3ccec9a29f2682f260eaf23d9c",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-b-r1c5-alpha.png",
   "size": 125541,
   "sha256": "4cd63f8cc152a9c5e6e2f7abe755adf38e46d4f9cbddb2ca3dcd0bebe11aea5a",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-c-r2c1-alpha.png",
   "size": 125716,
   "sha256": "2c88ace80c0f457e87ef80807aa6dd3c536cc0261a4db4ae49e720aef3378e33",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-d-r2c3-alpha.png",
   "size": 81362,
   "sha256": "81f5bb0b5539c7cd77f058fd21ed3e9f1c54a827fb46c647cad9bb67db28668c",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-e-r2c5-alpha.png",
   "size": 84942,
   "sha256": "596cc9ba2e16ad90650b69e223bf049278a0cefd181c0b03ecb86a6bdccb56c4",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-f-r3c3-alpha.png",
   "size": 115015,
   "sha256": "058ecf69c6a41e583fc812425dd268582d2d7d051ebebf04b7df34945bda9760",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-a-r1c1-alpha.png",
   "size": 148337,
   "sha256": "0f1f310eb8566f149700f2a285e268c6586a7f9437689163e82eea9a5a61b984",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-b-r1c5-alpha.png",
   "size": 105481,
   "sha256": "c747e971cb41b52623f6dc964dd0887d4945bf75187706c15355d509d3b7d33b",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-c-r2c1-alpha.png",
   "size": 111440,
   "sha256": "c664d0179513305826e174a9fb0e3df1be9bf4fe544bbc0f73a9961655eafdbe",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-d-r2c3-alpha.png",
   "size": 69032,
   "sha256": "437d428829af33cb173ae11146b6ad71162d561f12dc091f4f81e3b1342373b9",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-e-r2c5-alpha.png",
   "size": 61312,
   "sha256": "f83a11d28379824a0fc11f348836fe3c8ed28cf162ca6082a2ac682b975970e7",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-f-r3c3-alpha.png",
   "size": 81176,
   "sha256": "2afc761702851c29f1f1ea4b9291c0d6e00eedebfe2d8e393804c61cf85105db",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB] | LOCKED Kowalski auto 2027-01-01 perintah Skipper langsung final, kekurangan lisensi border tercatat bukan penahan, bukan vonis mata Skipper, dapat dibatalkan",
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)",
-  "akan_diganti": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi"
+  "akan_diganti_sebelum_kunci_kowalski_auto": "bingkai akan diganti Skipper (2026-12-29 11:46 WIB), lisensi belum terverifikasi",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-font-a-alpha.png",

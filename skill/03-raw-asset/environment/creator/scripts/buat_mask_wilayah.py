@@ -107,7 +107,12 @@ LICENCE = ("Derived from Cliopatria (Seshat Global History Databank), "
            "approximate\"")
 
 # id kanonik tier_render.NEGARA_ALIAS -> Name Cliopatria (None = tidak
-# ada poligonnya pada kedua irisan; lihat docstring).
+# ada poligonnya pada kedua irisan; lihat docstring). Tuple = nama
+# berganti zaman, dicoba berurutan (episode 3 Konstantinopel
+# 2027-01-01: byzantium/georgia poligonnya ada di 1198-1215 walau
+# tidak di 1258; castile "Kingdom" sebelum "Crown"; england komposit
+# Angevin "(Kingdom of England)" mencakup tanah John di Prancis,
+# nama polos baru 1210+).
 PETA_NAMA = {
     "hre": "Holy Roman Empire",
     "morocco": "Marinid Sultanate",
@@ -115,13 +120,13 @@ PETA_NAMA = {
     "venice": "Republic of Venice",
     "genoa": "Republic of Genoa",
     "abbasid": "Abbasid Caliphate",
-    "byzantium": None,
-    "castile": "Crown of Castile",
+    "byzantium": "Byzantine Empire",
+    "castile": ("Kingdom of Castile", "Crown of Castile"),
     "dai-viet": "Đại Việt",
     "dali": "Kingdom of Dali",
     "delhi": "Mamluk Dynasty",
-    "england": "Kingdom of England",
-    "georgia": None,
+    "england": ("(Kingdom of England)", "Kingdom of England"),
+    "georgia": "Kingdom of Georgia",
     "goryeo": "Goryeo",
     "iceland": "Icelandic Commonwealth",
     "latin": "Latin Empire",
@@ -144,6 +149,9 @@ for _ep, _isi in wilayah_perkiraan.tambahan("peta_nama"):
             raise ValueError("data wilayah %s: peta_nama %r bertentangan "
                              "dengan %r" % (_ep, _c, PETA_NAMA[_c]))
 BELUM_ADA_ALASAN = {
+    # byzantium/georgia: alasan irisan Baghdad 1258/1264 saja;
+    # poligonnya ada di zaman episode 3 (1198-1215), PETA_NAMA kini
+    # memuat namanya dan tahun tanpa poligon tetap galat/belum-ada.
     "byzantium": "\"Byzantine Empire\" absent 1227-1278 in Cliopatria; "
                  "\"Nicaean Empire\" is a separate polity and the 1258 "
                  "world render forbids a Byzantine label in 1258, so it "
@@ -420,12 +428,13 @@ def main():
                 meta["belum_ada"][key] = BELUM_ADA_ALASAN[cid]
                 print(key, "BELUM ADA:", BELUM_ADA_ALASAN[cid])
                 continue
-            feats = [ft for ft in features
-                     if ft["properties"]["Name"] == name
+            nama_coba = name if isinstance(name, tuple) else (name,)
+            feats = [ft for nm in nama_coba for ft in features
+                     if ft["properties"]["Name"] == nm
                      and ft["properties"].get("Type") == "POLITY"
-                     and not name.startswith("(")
+                     and not nm.startswith("(")
                      and ft["properties"]["FromYear"] <= year
-                     <= ft["properties"]["ToYear"]]
+                     <= ft["properties"]["ToYear"]][:1]
             if not feats:
                 alasan = (f"no \"{name}\" POLITY polygon covering {year} "
                           f"in Cliopatria slice")

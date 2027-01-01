@@ -1,3 +1,289 @@
 {
- "_cara": "lihat ../scripts/pihak_data.py; cek kelengkapan: ../scripts/cek_pihak.py"
+ "_cara": "lihat ../scripts/pihak_data.py; cek kelengkapan: ../scripts/cek_pihak.py. Pihak episode 3 Konstantinopel dipasang 2027-01-01 dari kerja/shield/pihak-eps1.json (tanpa kunci = UJI belum vonis Skipper). khwarezm tidak ada: tidak ada coat persis, tidak dikarang.",
+ "france": {
+  "game": "ck3",
+  "file": "k_france-france.png",
+  "note": "CK3 France",
+  "field": [
+   40,
+   72,
+   104
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah auto Skipper sampai video jadi; BUKAN vonis mata Skipper, dapat dibatalkan Skipper] shield france dari CoA sumber k_france-france.png terverifikasi berkas+render (biru seme-de-lis emas Capetian); credit both fan source and Paradox mention"
+ },
+ "bulgaria": {
+  "game": "ck3",
+  "file": "k_bulgaria-bulgaria.png",
+  "note": "CK3 Bulgaria (Kaloyan)",
+  "field": [
+   184,
+   136,
+   56
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "hungary": {
+  "game": "ck3",
+  "file": "k_hungary-hungary.png",
+  "note": "CK3 Hungary",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "aragon": {
+  "game": "ck3",
+  "file": "k_aragon-aragon.png",
+  "note": "CK3 Aragon",
+  "field": [
+   184,
+   136,
+   56
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "navarre": {
+  "game": "ck3",
+  "file": "k_navarra-navarra.png",
+  "note": "CK3 Navarra",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "almohad": {
+  "game": "ck3",
+  "file": "d_masmudi-almohadi-caliphate.png",
+  "note": "CK3 Almohadi Caliphate (Masmudi)",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "jin": {
+  "game": "ck3",
+  "file": "e_jin-jin.png",
+  "note": "CK3 Jin",
+  "field": [
+   184,
+   184,
+   184
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "western-xia": {
+  "game": "ck3",
+  "file": "k_xia-xia.png",
+  "note": "CK3 Xia",
+  "field": [
+   40,
+   40,
+   40
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "qara-khitai": {
+  "game": "ck3",
+  "file": "e_kara_khitai-khotan.png",
+  "note": "CK3 Kara Khitai (title name Khotan in set)",
+  "field": [
+   184,
+   136,
+   56
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "ghurid": {
+  "game": "ck3",
+  "file": "d_ghur-ghur.png",
+  "note": "CK3 Ghur",
+  "field": [
+   40,
+   72,
+   40
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "nicaea": {
+  "game": "ck3",
+  "file": "k_nikaea-nikaea.png",
+  "note": "CK3 Nikaea",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "trebizond": {
+  "game": "ck3",
+  "file": "k_trebizond-trebizond.png",
+  "note": "CK3 Trebizond",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "epirus": {
+  "game": "ck3",
+  "file": "k_epirus-epirus.png",
+  "note": "CK3 Epirus",
+  "field": [
+   24,
+   24,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "cuman": {
+  "game": "ck3",
+  "file": "k_cuman-uly-dala.png",
+  "note": "CK3 Cuman (Uly Dala)",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "papacy": {
+  "game": "ck3",
+  "file": "k_papal_state-papacy.png",
+  "note": "CK3 Papacy",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "champagne": {
+  "game": "ck3",
+  "file": "d_champagne-champagne.png",
+  "note": "CK3 Champagne",
+  "field": [
+   40,
+   72,
+   104
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "blois": {
+  "game": "ck3",
+  "file": "c_blois-blois.png",
+  "note": "CK3 Blois",
+  "field": [
+   40,
+   72,
+   104
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "flanders": {
+  "game": "ck3",
+  "file": "d_flanders-flanders.png",
+  "note": "CK3 Flanders",
+  "field": [
+   184,
+   136,
+   56
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "montferrat": {
+  "game": "ck3",
+  "file": "c_monferrato-monferrato.png",
+  "note": "CK3 Monferrato",
+  "field": [
+   184,
+   184,
+   184
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "toulouse": {
+  "game": "ck3",
+  "file": "c_toulouse-toulouse.png",
+  "note": "CK3 Toulouse (county)",
+  "field": [
+   184,
+   184,
+   184
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "jerusalem": {
+  "game": "ck3",
+  "file": "k_jerusalem-jerusalem.png",
+  "note": "CK3 Jerusalem",
+  "field": [
+   184,
+   184,
+   184
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "holy-roman-empire": {
+  "game": "ck3",
+  "file": "e_hre-holy-roman-empire.png",
+  "note": "CK3 Holy Roman Empire",
+  "field": [
+   184,
+   136,
+   56
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "denmark": {
+  "game": "ck3",
+  "file": "k_denmark-denmark.png",
+  "note": "CK3 Denmark",
+  "field": [
+   184,
+   136,
+   56
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "normandy": {
+  "game": "ck3",
+  "file": "d_normandy-normandy.png",
+  "note": "CK3 Normandy",
+  "field": [
+   104,
+   40,
+   24
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "croatia": {
+  "game": "ck3",
+  "file": "k_croatia-croatia.png",
+  "note": "CK3 Croatia; no exact Zara coat/flag in locked set",
+  "field": [
+   184,
+   184,
+   184
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ },
+ "thessalonica": {
+  "game": "ck3",
+  "file": "k_thessalonika-thessalonika.png",
+  "note": "CK3 Thessalonika",
+  "field": [
+   184,
+   184,
+   184
+  ],
+  "kunci": "[LOCKED Kowalski auto 2027-01-01, perintah Skipper langsung final; BUKAN vonis mata Skipper, dapat dibatalkan] shield pihak ini dari CoA/flag sumber terverifikasi berkas+render; credit Paradox/fan source sesuai entri"
+ }
 }

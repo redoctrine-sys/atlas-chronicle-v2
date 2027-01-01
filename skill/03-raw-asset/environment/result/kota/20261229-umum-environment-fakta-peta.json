@@ -72,14 +72,24 @@
    "zaman": [
     {
      "dari": 1200,
-     "sampai": 1241,
+     "sampai": 1235,
      "status": "hidup"
+    },
+    {
+     "dari": 1236,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "diserbu/dibakar Mongol mulai 1236, perolehan permanen 1241; akhir abad ke-13 pusat administrasi Yuan Sichuan"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Sichuan_anti-Mongol_fortresses",
      "isi": "direbut Mongol lagi 1241, pusat Sichuan pindah ke Chongqing; keadaan sesudahnya belum terbukti"
+    },
+    {
+     "url": "https://chronoleus.com/cities/chengdu/",
+     "isi": "Mongol menyerbu Chengdu 1236, kontrol permanen 1241, ibu kota Sichuan Branch Secretariat Yuan"
     }
    ]
   },
@@ -111,15 +121,24 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1250,
+     "dari": 1154,
      "sampai": 1300,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "pusat Zengid sejak Nur al-Din 1154, ibu kota Ayyubiyah sejak Saladin 1174 sampai 1260, lalu provinsi Mamluk; koordinat sumber 33.51389N 36.27639E"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Damascus",
      "isi": "ibu kota Ayyubiyah 1250-1260, lalu ibu kota provinsi Mamluk"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Emirate_of_Damascus",
+     "isi": "Nur al-Din mengambil Damascus 1154; Saladin 1174; al-Adil 1196; citadel dibangun ulang 1203-1216"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ayyubids",
+     "isi": "Ayyubiyah menguasai Damascus sampai 1260"
     }
    ]
   },
@@ -195,19 +214,33 @@
     35.21,
     31.77
    ],
-   "peran": "tambahan",
+   "peran": "penting",
    "zaman": [
+    {
+     "dari": 1187,
+     "sampai": 1243,
+     "status": "menurun",
+     "catatan": "di bawah Ayyubiyah sejak direbut Saladin 1187; kembali ke Frank lewat perjanjian 1229, diambil Khwarazmia 1244"
+    },
     {
      "dari": 1244,
      "sampai": 1300,
      "status": "menurun",
-     "catatan": "sesudah serbuan Khwarazmia 1244 tinggal sekitar 2.000 orang"
+     "catatan": "kota kecil di bawah Mamluk sesudah 1260"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/History_of_Jerusalem_during_the_Middle_Ages",
      "isi": "1244 dan kota kecil di bawah Mamluk"
+    },
+    {
+     "url": "https://www.britannica.com/place/Palestine/The-Crusades",
+     "isi": "Jerusalem ditaklukkan Ayyubiyah 1187, diperoleh kembali Frederick II lewat negosiasi 1229, diambil Khwarazmia 1244"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Kingdom_of_Jerusalem",
+     "isi": "kontrol Ayyubiyah 1187-1229 atas Jerusalem"
     }
    ]
   },
@@ -814,7 +847,7 @@
     26.56,
     41.68
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
      "dari": 1200,
@@ -834,18 +867,23 @@
     29.72,
     40.43
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
-     "dari": 1204,
+     "dari": 1100,
      "sampai": 1330,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "kota Byzantium kaya; di tangan Byzantium lebih dari 1000 tahun kecuali pendudukan Seljuk singkat akhir abad ke-11; Kekaisaran Nicaea 1204-1261"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Nicaea",
      "isi": "ibu kota Kekaisaran Nicaea sampai 1261"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Empire_of_Nicaea",
+     "isi": "Nicaea di tangan Byzantium lebih dari 1000 tahun kecuali akhir abad ke-11; Theodore Laskaris mendirikan kekaisaran 1204"
     }
    ]
   },
@@ -923,15 +961,24 @@
    "peran": "tambahan",
    "zaman": [
     {
-     "dari": 1280,
+     "dari": 1154,
      "sampai": 1300,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "dibangun kembali Manuel I 1154; benteng perbatasan berganti Hungaria/Bulgaria/Byzantium (Hungaria 1202, Bulgaria 1203, Hungaria 1213), diberikan ke Stefan Dragutin 1284"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Belgrade",
      "isi": "ibu kota Syrmia sejak 1284; sebelum itu belum dicek"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_Belgrade",
+     "isi": "dibangun kembali 1154; direbut Hungaria 1202, Bulgaria 1203, diberikan Hungaria 1213, ke Dragutin 1284"
+    },
+    {
+     "url": "https://www.beograd.rs/en/discover-belgrade/a2014/History.html",
+     "isi": "sejarah kota Belgrade abad pertengahan"
     }
    ]
   },
@@ -960,18 +1007,23 @@
     22.94,
     40.64
    ],
-   "peran": "tambahan",
+   "peran": "penting",
    "zaman": [
     {
-     "dari": 1204,
+     "dari": 1186,
      "sampai": 1300,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "dijarah Norman 1185, direbut kembali Byzantium 1186; kota kedua terkaya kekaisaran; lepas ke Latin 1204"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Thessaloniki",
      "isi": "kerajaan Latin 1204, Epirus 1224, Nicaea 1246"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sack_of_Thessalonica_(1185)",
+     "isi": "Norman Sisilia menjarah Thessalonica Agustus 1185, Byzantium merebut kembali 1186"
     }
    ]
   },
@@ -983,15 +1035,20 @@
    "peran": "tambahan",
    "zaman": [
     {
-     "dari": 1204,
+     "dari": 1182,
      "sampai": 1458,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "Michael Choniates metropolitan Athens 1182-1204; kota diserahkan ke Latin 1204/1205 lalu Kadipaten Athens"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Athens",
      "isi": "Kadipaten Athena"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Michael_Choniates",
+     "isi": "uskup agung Athens 1182 sampai 1204, mempertahankan Acropolis dari Leo Sgouros"
     }
    ]
   },
@@ -1000,18 +1057,27 @@
     39.72,
     41.0
    ],
-   "peran": "tambahan",
+   "peran": "penting",
    "zaman": [
     {
-     "dari": 1204,
+     "dari": 1140,
      "sampai": 1461,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "ibu kota theme Chaldia (periode terakhir 1140-1204), pelabuhan Byzantium terpenting pantai selatan Laut Hitam; Kekaisaran Trebizond sejak April 1204"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Trabzon",
      "isi": "ibu kota Kekaisaran Trebizond"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Chaldia",
+     "isi": "theme Chaldia sampai 1204, Trebizond ibu kotanya"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Empire_of_Trebizond",
+     "isi": "Alexios dan David Komnenos merebut Trebizond April 1204"
     }
    ]
   },
@@ -1086,15 +1152,20 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1204,
+     "dari": 1190,
      "sampai": 1356,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "kota komersial besar; pasukan Barbarossa berangkat ke Asia Kecil dari Gallipoli 1190; masuk Venice sesudah 1204; koordinat 40.40N 26.675E"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Gallipoli",
      "isi": "Venezia 1204-1235, lalu Bizantium"
+    },
+    {
+     "url": "https://britannica11.org/article/11-0438-3e6d10",
+     "isi": "Gallipoli kota komersial abad pertengahan, Barbarossa berangkat 1190, koordinat 40 24N 26 40 30E"
     }
    ]
   },
@@ -1103,18 +1174,27 @@
     29.92,
     40.77
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
-     "dari": 1204,
-     "sampai": 1330,
-     "status": "hidup"
+     "dari": 1090,
+     "sampai": 1337,
+     "status": "hidup",
+     "catatan": "kota Byzantium Optimaton; Byzantine lagi 1087/1090; diperebutkan Latin/Nicaea 1206-1240; jatuh ke Orhan 1337"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Nicomedia",
      "isi": "Latin sesudah 1204, lalu Bizantium lebih dari seabad"
+    },
+    {
+     "url": "https://archaeomap.com/cities/turkiye/izmit",
+     "isi": "Nikomedeia metropolis Byzantium, lepas ke Turki c.1080-87, Byzantine lagi 1087/1090, benteng Komnenian sampai 1204, jatuh Orhan 1337"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Nicodemia",
+     "isi": "dipegang Latin Empire 1206-1207, lalu Byzantine lebih dari seabad, jatuh 1337"
     }
    ]
   },
@@ -1186,15 +1266,20 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1206,
+     "dari": 971,
      "sampai": 1360,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "direbut kembali Byzantium 970/971; kota terkaya 1096; ditaklukkan Barbarossa 1189, Latin 1204, Kaloyan 1205/1206 lalu dibangun lagi"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Plovdiv",
      "isi": "dibangun lagi sesudah 1206, ibu kota kadipaten 1219"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/History_of_Plovdiv",
+     "isi": "Byzantium 970/971, tentara salib pertama mencatat kota terkaya 1096, Ivanko gubernur 1196, Latin 1204, Kaloyan 1206"
     }
    ]
   },
@@ -1358,7 +1443,7 @@
     1.1,
     49.44
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
      "dari": 1150,
@@ -1418,7 +1503,7 @@
     12.34,
     45.44
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
      "dari": 1200,
@@ -1601,15 +1686,20 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1200,
+     "dari": 1054,
      "sampai": 1300,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "muncul sebagai benteng 1054, piagam Saint-Pierre 1066 menyebut Isla"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Lille",
      "isi": "sekitar 10.000 penduduk awal abad ke-13"
+    },
+    {
+     "url": "https://www.edgepedia.org/lille",
+     "isi": "Lille benteng 1054, piagam 1066"
     }
    ]
   },
@@ -1861,15 +1951,20 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1200,
+     "dari": 912,
      "sampai": 1300,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "burh Saxon, disebut Anglo-Saxon Chronicle 912; pengajaran universitas tercatat 1096"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Oxford",
      "isi": "guildhall sejak abad 13; koordinat Wikipedia"
+    },
+    {
+     "url": "https://www.britannica.com/print/article/436458",
+     "isi": "penyebutan tertulis pertama 912, Thames burg, universitas paruh kedua abad ke-12"
     }
    ]
   },
@@ -1901,15 +1996,24 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1200,
-     "sampai": 1300,
-     "status": "hidup"
+     "dari": 1191,
+     "sampai": 1291,
+     "status": "hidup",
+     "catatan": "ibu kota Kerajaan Jerusalem 1191-1291, jatuh ke Mamluk 1291"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Acre,_Israel",
      "isi": "pelabuhan tentara salib, jatuh 1291"
+    },
+    {
+     "url": "https://www.heritage.world/sites/old-city-of-acre/",
+     "isi": "Acre direbut kembali tentara salib 1191, ibu kota kerajaan sampai jatuh 1291; koordinat 32.926N 35.084E cocok fakta"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Latin_Kingdom",
+     "isi": "Acre ibu kota Kerajaan Jerusalem 1191-1291"
     }
    ]
   },
@@ -1918,18 +2022,23 @@
     -5.99,
     37.39
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
-     "dari": 1200,
+     "dari": 1172,
      "sampai": 1300,
-     "status": "hidup"
+     "status": "hidup",
+     "catatan": "Almohad mengangkat Seville ibu kota semenanjung 1172; Alarcos 1195; diperkuat sesudah Las Navas 1212"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Seville",
      "isi": "direbut Kastilia 23 November 1248, terus berkembang"
+    },
+    {
+     "url": "https://getsitesee.com/places/siege-of-seville",
+     "isi": "Almohad menyelesaikan penyerapan taifa 1172, Seville ibu kota semenanjung"
     }
    ]
   },
@@ -1982,14 +2091,25 @@
    "zaman": [
     {
      "dari": 1200,
+     "sampai": 1219,
+     "status": "belum-ada",
+     "catatan": "kota belum didirikan; label kota pada beat 1202-1218 anakronistis, pakai label wilayah stepa"
+    },
+    {
+     "dari": 1220,
      "sampai": 1300,
-     "status": "belum-dicek"
+     "status": "hidup",
+     "catatan": "didirikan Genghis Khan 1220; ibu kota Kekaisaran Mongol 1235-1260"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Karakorum",
      "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"
+    },
+    {
+     "url": "https://www.britannica.com/print/article/312072",
+     "isi": "Genghis Khan mendirikan Karakorum 1220; ibu kota 1235-1260"
     }
    ]
   },
@@ -2041,15 +2161,24 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1200,
+     "dari": 1143,
      "sampai": 1300,
-     "status": "belum-dicek"
+     "status": "hidup",
+     "catatan": "Commune of Rome 1143-1398, otonomi diakui 1188, Innocent III paus 1198-1216; koordinat 41.8919N 12.5113E"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Rome",
      "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Commune_of_Rome",
+     "isi": "komune berdiri 1143 sampai 1398; Clement III mengakui otonomi 1188"
+    },
+    {
+     "url": "https://gisgp.com/coordinates/italy",
+     "isi": "koordinat Rome 41.8919, 12.5113"
     }
    ]
   },
@@ -2081,15 +2210,24 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1200,
+     "dari": 1173,
      "sampai": 1300,
-     "status": "belum-dicek"
+     "status": "hidup",
+     "catatan": "emirate gerbang Kaspia; emir Abd al-Malik sekitar 1180-1222; pertahanan dipakai terus berabad-abad"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Derbent",
      "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Emirate_of_Derbent",
+     "isi": "daftar emir: Bek-Bars c.1173, Abd al-Malik c.1180-1222, Rashid c.1222-1225"
+    },
+    {
+     "url": "https://whc.unesco.org/uploads/nominations/1070.pdf",
+     "isi": "pertahanan Derbent dipakai terus pemerintah Persia, Arab, Mongol, Timurid sekitar 15 abad"
     }
    ]
   },
@@ -2138,18 +2276,23 @@
     77.21,
     28.61
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
-     "dari": 1200,
+     "dari": 1052,
      "sampai": 1300,
-     "status": "belum-dicek"
+     "status": "hidup",
+     "catatan": "Lal Kot Tomara tradisional 1052; Chauhan abad ke-12; diambil Muhammad of Ghor/Aibak 1192-1193; Kesultanan Delhi 1206, ibu kota permanen Iltutmish 1211"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Delhi",
      "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"
+    },
+    {
+     "url": "https://www.bordersoftime.com/history-of/delhi",
+     "isi": "Delhi ada sebelum Kesultanan 1206; Tarain 1192, kontrol Aibak 1193, ibu kota Iltutmish 1211"
     }
    ]
   },
@@ -2258,18 +2401,34 @@
     35.37,
     33.56
    ],
-   "peran": "cerita",
+   "peran": "penting",
    "zaman": [
     {
-     "dari": 1200,
-     "sampai": 1300,
-     "status": "belum-dicek"
+     "dari": 1110,
+     "sampai": 1187,
+     "status": "hidup"
+    },
+    {
+     "dari": 1188,
+     "sampai": 1227,
+     "status": "menurun",
+     "catatan": "direbut Saladin 1187; kota rusak, dibagi Frank/Ayyubiyah sesudah pemulihan Jerman 1197 dan truce 1198"
+    },
+    {
+     "dari": 1228,
+     "sampai": 1291,
+     "status": "hidup",
+     "catatan": "Sea Castle dibangun 1228; jatuh ke Mamluk 1291"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Sidon",
      "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lords_of_Sidon",
+     "isi": "ditangkap tentara salib 1110, Saladin 1187, dipulihkan 1197, Balian I 1202-1239"
     }
    ]
   },
@@ -2341,15 +2500,24 @@
    "peran": "cerita",
    "zaman": [
     {
-     "dari": 1200,
+     "dari": 1138,
      "sampai": 1300,
-     "status": "belum-dicek"
+     "status": "hidup",
+     "catatan": "konsul pertama tercatat 1138, podesta sejak 1193, anggota Liga Tuscany 1197; koordinat 43.7792N 11.2463E"
     }
    ],
    "sumber": [
     {
      "url": "https://en.wikipedia.org/wiki/Florence",
      "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"
+    },
+    {
+     "url": "https://www.newadvent.org/cathen/06105c.htm",
+     "isi": "konsul Florence pertama 1138, Fiesole dihancurkan 1125, podesta 1193"
+    },
+    {
+     "url": "https://gisgp.com/coordinates/italy",
+     "isi": "koordinat Florence 43.7792, 11.2463"
     }
    ]
   },
@@ -2390,6 +2558,1693 @@
     {
      "url": "https://en.wikipedia.org/wiki/Durbe",
      "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"
+    }
+   ]
+  },
+  "Aire": {
+   "lonlat": [
+    2.4,
+    50.64
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1214,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aire-sur-la-Lys",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Aire-sur-la-Lys); zaman = rentang beat rencana 1214-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Ajmer": {
+   "lonlat": [
+    74.64,
+    26.45
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1203,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ajmer",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Ajmer); zaman = rentang beat rencana 1203-1223, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Alexandria": {
+   "lonlat": [
+    29.89,
+    31.2
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1198,
+     "sampai": 1221,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Alexandria",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Alexandria); zaman = rentang beat rencana 1198-1221, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Andkhud": {
+   "lonlat": [
+    65.12,
+    36.95
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1212,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Andkhoy_(city)",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Andkhoy (city)); zaman = rentang beat rencana 1204-1212, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Angers": {
+   "lonlat": [
+    -0.55,
+    47.47
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1202,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Angers",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Angers); zaman = rentang beat rencana 1202-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Angoulême": {
+   "lonlat": [
+    0.16,
+    45.65
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1204,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Angoulême",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Angoulême); zaman = rentang beat rencana 1200-1204, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Ani": {
+   "lonlat": [
+    43.57,
+    40.51
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1187,
+     "sampai": 1231,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ani",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Ani); zaman = rentang beat rencana 1187-1231, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Arta": {
+   "lonlat": [
+    20.99,
+    39.16
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1207,
+     "sampai": 1207,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Arta,_Greece",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Arta, Greece); zaman = rentang beat rencana 1207-1207, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Barcelona": {
+   "lonlat": [
+    2.18,
+    41.38
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Barcelona",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Barcelona); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Blois": {
+   "lonlat": [
+    1.33,
+    47.59
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1205,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri zaman diperluas Kowalski auto 2027-01-01 mencakup tahun beat rencana; kota hidup tahun itu, bukan klaim runtuh."
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Blois",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Blois); zaman = rentang beat rencana 1200-1204, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Boulogne": {
+   "lonlat": [
+    1.61,
+    50.73
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1214,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Boulogne-sur-Mer",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Boulogne-sur-Mer); zaman = rentang beat rencana 1214-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Bouvines": {
+   "lonlat": [
+    3.18,
+    50.58
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1214,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bouvines",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Bouvines); zaman = rentang beat rencana 1214-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Bukhara": {
+   "lonlat": [
+    64.42,
+    39.77
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1221,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bukhara",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Bukhara); zaman = rentang beat rencana 1200-1221, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Béziers": {
+   "lonlat": [
+    3.22,
+    43.35
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1207,
+     "sampai": 1213,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Béziers",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Béziers); zaman = rentang beat rencana 1207-1213, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Canterbury": {
+   "lonlat": [
+    1.08,
+    51.28
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1199,
+     "sampai": 1215,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Canterbury",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Canterbury); zaman = rentang beat rencana 1199-1215, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Carcassonne": {
+   "lonlat": [
+    2.35,
+    43.21
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1207,
+     "sampai": 1213,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Carcassonne",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Carcassonne); zaman = rentang beat rencana 1207-1213, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Château Gaillard": {
+   "lonlat": [
+    1.41,
+    49.25
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1203,
+     "sampai": 1204,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Les_Andelys",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Les Andelys); zaman = rentang beat rencana 1203-1204, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Córdoba": {
+   "lonlat": [
+    -4.78,
+    37.89
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Córdoba,_Spain",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Córdoba, Spain); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Damietta": {
+   "lonlat": [
+    31.82,
+    31.42
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1198,
+     "sampai": 1221,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Damietta",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Damietta); zaman = rentang beat rencana 1198-1221, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Gaur": {
+   "lonlat": [
+    88.13,
+    24.87
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1203,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Gauḍa_(city)",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Gauḍa (city)); zaman = rentang beat rencana 1203-1223, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Ghazni": {
+   "lonlat": [
+    68.42,
+    33.55
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ghazni",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Ghazni); zaman = rentang beat rencana 1200-1223, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Granada": {
+   "lonlat": [
+    -3.6,
+    37.17
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Granada",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Granada); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Guangzhou": {
+   "lonlat": [
+    113.26,
+    23.13
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1279,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Guangzhou",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Guangzhou); zaman = rentang beat rencana 1204-1279, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Gurganj": {
+   "lonlat": [
+    59.15,
+    42.33
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri zaman diperluas Kowalski auto 2027-01-01 mencakup tahun beat rencana; kota hidup tahun itu, bukan klaim runtuh."
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Konye-Urgench",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Konye-Urgench); zaman = rentang beat rencana 1200-1221, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Hangzhou": {
+   "lonlat": [
+    120.15,
+    30.27
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1127,
+     "sampai": 1279,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hangzhou",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Hangzhou); zaman = rentang beat rencana 1127-1279, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Heraklion": {
+   "lonlat": [
+    25.13,
+    35.34
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1204,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Heraklion",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Heraklion); zaman = rentang beat rencana 1204-1204, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Herat": {
+   "lonlat": [
+    62.2,
+    34.34
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1221,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Herat",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Herat); zaman = rentang beat rencana 1200-1221, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Kaifeng": {
+   "lonlat": [
+    114.34,
+    34.8
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1127,
+     "sampai": 1279,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kaifeng",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Kaifeng); zaman = rentang beat rencana 1127-1279, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Kannauj": {
+   "lonlat": [
+    79.92,
+    27.06
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1203,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kannauj",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Kannauj); zaman = rentang beat rencana 1203-1223, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Kars": {
+   "lonlat": [
+    43.1,
+    40.61
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1187,
+     "sampai": 1231,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kars",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Kars); zaman = rentang beat rencana 1187-1231, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "La Roche-aux-Moines": {
+   "lonlat": [
+    -0.66,
+    47.38
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1202,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Siege_of_La_Roche-aux-Moines",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Siege of La Roche-aux-Moines); zaman = rentang beat rencana 1202-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Lahore": {
+   "lonlat": [
+    74.34,
+    31.55
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lahore",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Lahore); zaman = rentang beat rencana 1200-1223, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Las Navas": {
+   "lonlat": [
+    -3.53,
+    38.33
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Santa_Elena,_Spain",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Santa Elena, Spain); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Lincoln": {
+   "lonlat": [
+    -0.54,
+    53.23
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1068,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "kastil selesai 1068, takhta uskup pindah 1072, katedral 1075-1088; pertempuran Lincoln 1141 dan 1217"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lincoln,_England",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Lincoln, England); zaman = rentang beat rencana 1223-1223, bukan klaim berdiri/runtuh"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_Lincoln",
+     "isi": "kastil 1068, uskup 1072, katedral dikonsekrasi 1092, pertempuran 1217"
+    }
+   ]
+  },
+  "Marseille": {
+   "lonlat": [
+    5.37,
+    43.3
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1209,
+     "sampai": 1209,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Marseille",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Marseille); zaman = rentang beat rencana 1209-1209, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Merv": {
+   "lonlat": [
+    62.19,
+    37.66
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1221,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Merv",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Merv); zaman = rentang beat rencana 1204-1221, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Mirebeau": {
+   "lonlat": [
+    0.18,
+    46.79
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1202,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mirebeau",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Mirebeau); zaman = rentang beat rencana 1202-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Multan": {
+   "lonlat": [
+    71.47,
+    30.2
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1203,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Multan",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Multan); zaman = rentang beat rencana 1203-1223, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Muret": {
+   "lonlat": [
+    1.33,
+    43.46
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1207,
+     "sampai": 1229,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Muret",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Muret); zaman = rentang beat rencana 1207-1229, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Nazareth": {
+   "lonlat": [
+    35.3,
+    32.7
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1204,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nazareth",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Nazareth); zaman = rentang beat rencana 1204-1204, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Otrar": {
+   "lonlat": [
+    68.3,
+    42.85
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1221,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri zaman diperluas Kowalski auto 2027-01-01 mencakup tahun beat rencana; kota hidup tahun itu, bukan klaim runtuh."
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Otrar",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Otrar); zaman = rentang beat rencana 1200-1219, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Palma": {
+   "lonlat": [
+    2.65,
+    39.57
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Palma_de_Mallorca",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Palma de Mallorca); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Pamplona": {
+   "lonlat": [
+    -1.65,
+    42.82
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Pamplona",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Pamplona); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Poitiers": {
+   "lonlat": [
+    0.34,
+    46.58
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1202,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Poitiers",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Poitiers); zaman = rentang beat rencana 1202-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Portsmouth": {
+   "lonlat": [
+    -1.09,
+    50.81
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1205,
+     "sampai": 1215,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Portsmouth",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Portsmouth); zaman = rentang beat rencana 1205-1215, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Quanzhou": {
+   "lonlat": [
+    118.68,
+    24.87
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1279,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Quanzhou",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Quanzhou); zaman = rentang beat rencana 1204-1279, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Ramla": {
+   "lonlat": [
+    34.86,
+    31.93
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1204,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ramla",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Ramla); zaman = rentang beat rencana 1204-1204, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Runnymede": {
+   "lonlat": [
+    -0.57,
+    51.44
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1205,
+     "sampai": 1215,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Runnymede",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Runnymede); zaman = rentang beat rencana 1205-1215, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Saint-Gilles": {
+   "lonlat": [
+    4.43,
+    43.68
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1207,
+     "sampai": 1213,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Saint-Gilles,_Gard",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Saint-Gilles, Gard); zaman = rentang beat rencana 1207-1213, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Saint-Omer": {
+   "lonlat": [
+    2.26,
+    50.75
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1214,
+     "sampai": 1214,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Saint-Omer",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Saint-Omer); zaman = rentang beat rencana 1214-1214, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Samarkand": {
+   "lonlat": [
+    66.98,
+    39.65
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1221,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Samarkand",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Samarkand); zaman = rentang beat rencana 1200-1221, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Shamkor": {
+   "lonlat": [
+    46.02,
+    40.83
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1187,
+     "sampai": 1231,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Shamkir_(city)",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Shamkir (city)); zaman = rentang beat rencana 1187-1231, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Talas": {
+   "lonlat": [
+    71.37,
+    42.9
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1219,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Taraz",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Taraz); zaman = rentang beat rencana 1200-1219, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Tbilisi": {
+   "lonlat": [
+    44.79,
+    41.72
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1187,
+     "sampai": 1231,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tbilisi",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Tbilisi); zaman = rentang beat rencana 1187-1231, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Toledo": {
+   "lonlat": [
+    -4.02,
+    39.86
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Toledo,_Spain",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Toledo, Spain); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Toulouse": {
+   "lonlat": [
+    1.44,
+    43.6
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1207,
+     "sampai": 1229,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Toulouse",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Toulouse); zaman = rentang beat rencana 1207-1229, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Valencia": {
+   "lonlat": [
+    -0.38,
+    39.47
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Valencia",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Valencia); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Varanasi": {
+   "lonlat": [
+    83.01,
+    25.32
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1203,
+     "sampai": 1223,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Varanasi",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Varanasi); zaman = rentang beat rencana 1203-1223, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Zara": {
+   "lonlat": [
+    15.23,
+    44.11
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1202,
+     "sampai": 1215,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Zadar",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Zadar); zaman = rentang beat rencana 1202-1215, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Zaragoza": {
+   "lonlat": [
+    -0.88,
+    41.65
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1248,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Zaragoza",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Zaragoza); zaman = rentang beat rencana 1195-1248, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Zhongdu": {
+   "lonlat": [
+    116.4,
+    39.91
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1127,
+     "sampai": 1279,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Beijing",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Beijing); zaman = rentang beat rencana 1127-1279, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Zhongxingfu": {
+   "lonlat": [
+    106.22,
+    38.48
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1127,
+     "sampai": 1234,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Yinchuan",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Yinchuan); zaman = rentang beat rencana 1127-1234, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Écry": {
+   "lonlat": [
+    4.12,
+    49.47
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1204,
+     "status": "hidup",
+     "catatan": "rentang tahun beat rencana yang memakai kota ini; bukan tahun berdiri"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Asfeld",
+     "isi": "koordinat terverifikasi Wikipedia API 2027-01-01 (judul: Asfeld); zaman = rentang beat rencana 1200-1204, bukan klaim berdiri/runtuh"
+    }
+   ]
+  },
+  "Ancona": {
+   "lonlat": [
+    13.52,
+    43.62
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1000,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "republik maritim/komune abad pertengahan, otonomi bertahap c.1000, menolak Kekaisaran 1137/1167/1174, katedral selesai 1189; koordinat 43.61694N 13.51667E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ancona,_Italy",
+     "isi": "koordinat 43 37 01N 13 31 00E; komune abad pertengahan"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Republic_of_Ancona",
+     "isi": "republik c.1000 (1198)-1532"
+    }
+   ]
+  },
+  "Mantua": {
+   "lonlat": [
+    10.79,
+    45.16
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1115,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "komune bebas sesudah Matilda wafat 1115; danau pertahanan abad ke-12; podesteria sejak 1215; koordinat 45.15639N 10.79167E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mantua",
+     "isi": "koordinat 45.15639N 10.79167E; komune bebas sesudah 1115, podesteria 1215, Bonacolsi 1273"
+    }
+   ]
+  },
+  "Zagreb": {
+   "lonlat": [
+    15.98,
+    45.81
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1094,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "nama pertama tercatat 1094, Kaptol/Gradec; diserang Mongol 1242, Golden Bull kota kerajaan bebas 1242; koordinat 45.81306N 15.97750E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Zagreb",
+     "isi": "koordinat 45.81306N 15.97750E; diocese 1094, free royal city 1242"
+    }
+   ]
+  },
+  "Buda": {
+   "lonlat": [
+    19.04,
+    47.5
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1172,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "kota Buda pusat estate kerajaan, Bela III menerima Barbarossa; istana Castle Hill dibangun Bela IV 1247-1265; koordinat Buda Castle 47.49611N 19.03972E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://docslib.org/download/4194201/history-of-budapest-budapest-the-capital-of-the-hungarian",
+     "isi": "kota disebut Buda sampai abad ke-13, kedudukan raja Bela III 1172-1196"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Buda_Castle",
+     "isi": "koordinat 47.49611N 19.03972E; kediaman raja pertama Castle Hill 1247-1265"
+    }
+   ]
+  },
+  "Ragusa": {
+   "lonlat": [
+    18.11,
+    42.64
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "kota Dalmatia di bawah Byzantium sampai 1204, suzerainty Venice 1205-1358, pangkalan laut Adriatik selatan; koordinat 42.64028N 18.10833E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/City-state_of_Dubrovnik",
+     "isi": "Ragusa dipaksa upeti 1202/1205, suzerainty Venice 1205-1358, ibu kota 42.650N 18.067E"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Grad_(Dubrovnik)",
+     "isi": "koordinat Dubrovnik/Ragusa 42.64028N 18.10833E; republik oligarkis abad ke-12-13"
+    }
+   ]
+  },
+  "Sredets": {
+   "lonlat": [
+    23.33,
+    42.7
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1018,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "Sredets (Sofia): Byzantium 1018-1194, lalu Kekaisaran Bulgaria Kedua, pusat administrasi/ekonomi sampai Ottoman 1382; koordinat 42.70N 23.33E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sofia,_Bulgaria",
+     "isi": "koordinat 42.70N 23.33E; Sredets Byzantium sampai 1194, Bulgaria Kedua, Ottoman 1382"
+    }
+   ]
+  },
+  "Skopje": {
+   "lonlat": [
+    21.43,
+    42.0
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1098,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "Byzantium 1098-1203, Bulgaria Kedua 1203-1246, Nicaea/Bulgaria berganti sampai Byzantium 1261; koordinat 41.99611N 21.43167E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/%C3%9Csk%C3%BCb",
+     "isi": "koordinat 41.99611N 21.43167E; afiliasi Byzantium 1098-1203, Bulgaria Kedua 1203-1246, Nicaea 1246-1255"
+    }
+   ]
+  },
+  "Durazzo": {
+   "lonlat": [
+    19.45,
+    41.31
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "Dyrrachium/Durazzo kota Byzantium; Venice membentuk Duchy of Durazzo 1205, direbut Epirus 1213; koordinat 41.31333N 19.44583E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dyrrhachium",
+     "isi": "koordinat 41.31333N 19.44583E; Venice 1205 Duchy of Durazzo, Epirus 1213"
+    }
+   ]
+  },
+  "Erzurum": {
+   "lonlat": [
+    41.28,
+    39.91
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1071,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "Theodosiopolis diambil Seljuk 1071, pusat Saltukid 1071-1202, ditaklukkan Suleymanshah II 1201, dikepung Mongol 1242; koordinat 39.90861N 41.27694E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Erzerum",
+     "isi": "koordinat 39.90861N 41.27694E; Saltukid berpusat Erzurum 1071-1202"
+    }
+   ]
+  },
+  "Sivas": {
+   "lonlat": [
+    37.02,
+    39.75
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1071,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "Sebasteia/Sivas di bawah Danishmend 1071-1174, direbut Kilij Arslan II 1174, berkala ibu kota Rum; koordinat 39.75056N 37.01500E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sivas",
+     "isi": "koordinat 39.75056N 37.01500E; Danishmend 1071-1174, Seljuk 1174"
+    },
+    {
+     "url": "https://www.britannica.com/place/Sivas",
+     "isi": "Danishmend menaklukkan Sebastea c.1080-90, diganti nama Sivas, jatuh ke Rum 1172"
+    }
+   ]
+  },
+  "Sinope": {
+   "lonlat": [
+    35.15,
+    42.03
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "kota Byzantium makmur Komnenian; direbut Trebizond 1204, Seljuk Rum 1214, kembali Trebizond 1254, Turki 1265; koordinat 42.02667N 35.15111E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/sinob",
+     "isi": "koordinat 42.02667N 35.15111E; Trebizond 1204, Seljuk 1214, Turki sejak 1265"
+    }
+   ]
+  },
+  "Norwich": {
+   "lonlat": [
+    1.29,
+    52.63
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1094,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "status kota 1094, katedral dimulai 1096, salah satu kota terbesar Inggris; koordinat 52.62861N 1.29278E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Norwich,_England",
+     "isi": "koordinat 52.62861N 1.29278E; city status 1094, katedral 1096"
+    }
+   ]
+  },
+  "Chester": {
+   "lonlat": [
+    -2.89,
+    53.19
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1071,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "pusat earldom palatinate 1071, piagam kota tertua 1176; koordinat 53.1926N 2.8918W"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chester",
+     "isi": "Hugh d'Avranches Earl of Chester 1071, piagam borough abad ke-12"
+    },
+    {
+     "url": "https://www.britannica.com/place/Chester-England",
+     "isi": "earldom palatinate 1071, piagam kota tertua 1176"
+    }
+   ]
+  },
+  "Dublin": {
+   "lonlat": [
+    -6.26,
+    53.35
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "permukiman utama Irlandia abad ke-12; Anglo-Norman 1170, Dublin Castle didirikan 1204; koordinat 53.35000N 6.26028W"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dublin,_Ireland",
+     "isi": "koordinat 53.35000N 6.26028W; permukiman utama abad ke-12, kastil 1204"
+    }
+   ]
+  },
+  "Utrecht": {
+   "lonlat": [
+    5.12,
+    52.09
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1122,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "pusat religius Belanda sejak abad ke-8, hak kota 1122, kemakmuran terbesar abad ke-11-12; koordinat 52.09083N 5.12167E"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Utrecht,_Netherlands",
+     "isi": "koordinat 52.09083N 5.12167E; hak kota 1122"
+    },
+    {
+     "url": "https://www.britannica.com/place/Utrecht-Netherlands",
+     "isi": "takhta uskup 696, piagam 1122, makmur abad ke-11-12"
+    }
+   ]
+  },
+  "Western Steppe": {
+   "lonlat": [
+    95,
+    47
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup",
+     "catatan": "label wilayah stepa barat, bukan kota; koordinat label rencana [95,47] Kowalski auto 2027-01-01 peran penting Kowalski auto 2027-01-01: label wilayah stepa disebut VO, kelas kota-penting"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_Steppe",
+     "isi": "wilayah stepa barat Eurasia; label wilayah, bukan kota"
     }
    ]
   }
@@ -12192,5 +14047,6 @@
    ],
    "catatan": "baghdad tanpa ruas lewat Raqqa (reruntuhan sejak 1260); dipakai bila tahun beat >= 1260"
   }
- }
+ },
+ "_catatan_peran_kowalski_auto": "2027-01-01: kota disebut VO episode Konstantinopel peran dinaikkan penting supaya label menang tempat nama (pratinjau 116 gagal kota hilang); keputusan Kowalski auto, bukan vonis mata Skipper"
 }

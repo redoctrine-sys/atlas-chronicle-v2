@@ -1,0 +1,273 @@
+{
+ "_catatan": "DIPASANG dari usulan lane peta 2027-01-01 + alias pihak baru (checklist baris 1-2) saat integrasi titipan lokal izin Skipper 14:06. USULAN lane peta/mask 2027-01-01, belum dipasang ke repo (lane dilarang mengubah clone). Tujuan pasang: skill/03-raw-asset/environment/creator/support/wilayah/episode-03-konstantinopel-1198-1215.json. peta_nama hanya pihak yang BELUM ada di PETA_NAMA buat_mask_wilayah.py, karena tambahan() menolak override yang bertentangan. Empat pihak karena itu TIDAK bisa diperbaiki lewat file ini dan butuh perubahan PETA_NAMA di repo (atau pemanggilan eksplisit id=\"Name\" seperti buat-mask.py lane ini): byzantium (PETA_NAMA null; Cliopatria 'Byzantine Empire' ada 1192-1226), georgia (null; 'Kingdom of Georgia' ada), castile ('Crown of Castile' belum ada 1198-1215; yang ada 'Kingdom of Castile'), england ('Kingdom of England' polos baru 1210-1215; komposit Angevin '(Kingdom of England)' mencakup 1192-1215). khwarezm berganti nama dataset: 'Khwarezmid Dynasty' s.d. 1201, 'Khwarezmid Empire' 1202+; satu nama di bawah memilih Empire, mask 1198 harus eksplisit Dynasty. perkiraan sengaja kosong: kereit/naiman/tatars/rus tanpa poligon Cliopatria layak (lihat mask/belum-ada.json); cincin perkiraan berjangkar bersumber adalah keputusan+riset terpisah, tidak dikarang di lane ini. Wash Latin/Nicaea 1205 (snapshot Cliopatria mulai 1206): buat_mask_panel memakai snapshot terdekat <=5 tahun dan mencatatnya di meta mask (snapshot_terdekat), bukan karangan. Khwarezm peta_nama Empire (1202+); wash rencana khwarezm mulai 1204 jadi nama Dynasty pra-1202 tidak dibutuhkan rencana ini.",
+ "anchor_peta": {
+  "konstantinopel": [
+   28.98,
+   41.01
+  ]
+ },
+ "berdiri": {
+  "delhi": 1206,
+  "epirus": 1204,
+  "latin": 1204,
+  "mongol": 1206,
+  "nicaea": 1204,
+  "trebizond": 1204
+ },
+ "episode": 3,
+ "episode_id": "konstantinopel-1198-1215",
+ "penguasa": [
+  [
+   "al-adil",
+   "ayyubid",
+   1200,
+   1218
+  ],
+  [
+   "tamar",
+   "georgia",
+   1184,
+   1213
+  ],
+  [
+   "kaloyan",
+   "bulgaria",
+   1197,
+   1207
+  ],
+  [
+   "philip ii",
+   "france",
+   1180,
+   1223
+  ],
+  [
+   "genghis khan",
+   "mongol",
+   1206,
+   1227
+  ],
+  [
+   "temujin",
+   "mongol",
+   1206,
+   1227
+  ],
+  [
+   "han tuozhou",
+   "song",
+   1194,
+   1207
+  ],
+  [
+   "yongji",
+   "jin",
+   1209,
+   1213
+  ],
+  [
+   "xuanzong",
+   "jin",
+   1213,
+   1224
+  ],
+  [
+   "enrico dandolo",
+   "venice",
+   1192,
+   1205
+  ],
+  [
+   "dandolo",
+   "venice",
+   1192,
+   1205
+  ],
+  [
+   "baldwin of flanders",
+   "latin",
+   1204,
+   1205
+  ],
+  [
+   "theodore laskaris",
+   "nicaea",
+   1205,
+   1222
+  ],
+  [
+   "john of england",
+   "england",
+   1199,
+   1216
+  ],
+  [
+   "king john",
+   "england",
+   1199,
+   1216
+  ],
+  [
+   "philip",
+   "france",
+   1180,
+   1223
+  ]
+ ],
+ "perkiraan": {},
+ "peta_nama": {
+  "almohad": "Almohad Caliphate",
+  "aragon": "Crown of Aragon",
+  "ayyubid": "Ayyubid Sultanate",
+  "bulgaria": "Second Bulgarian Empire",
+  "epirus": "Despotate of Epirus",
+  "flanders": "County of Flanders",
+  "france": "Kingdom of France",
+  "ghurid": "Ghurid Dynasty",
+  "hungary": "Kingdom of Hungary",
+  "jerusalem": "Kingdom of Jerusalem",
+  "jin": "Great Jin",
+  "khwarezm": "Khwarezmid Empire",
+  "navarre": "Kingdom of Navarre",
+  "qara-khitai": "Kara-Khitans",
+  "trebizond": "Empire of Trebizond",
+  "western-xia": "Western Xia"
+ },
+ "slug": "konstantinopel",
+ "alias": {
+  "almohad": [
+   "almohad",
+   "almohads",
+   "almohad caliphate",
+   "almohad empire"
+  ],
+  "aragon": [
+   "aragon",
+   "aragonese",
+   "crown of aragon",
+   "kingdom of aragon"
+  ],
+  "bulgaria": [
+   "bulgaria",
+   "bulgarian",
+   "bulgarians",
+   "second bulgarian empire"
+  ],
+  "ghurid": [
+   "ghurid",
+   "ghurids",
+   "ghurid empire",
+   "ghurid dynasty"
+  ],
+  "jin": [
+   "jin",
+   "jin empire",
+   "great jin",
+   "jurchen",
+   "jurchens",
+   "jin dynasty"
+  ],
+  "khwarezm": [
+   "khwarezm",
+   "khwarezmian",
+   "khwarezmians",
+   "khwarazm",
+   "khwarezmid",
+   "khwarezm empire"
+  ],
+  "navarre": [
+   "navarre",
+   "navarrese",
+   "kingdom of navarre"
+  ],
+  "qara-khitai": [
+   "qara khitai",
+   "kara khitai",
+   "qara-khitai",
+   "kara-khitans",
+   "qara khitan"
+  ],
+  "western-xia": [
+   "western xia",
+   "tangut",
+   "tanguts",
+   "tangut kingdom"
+  ],
+  "rum": [
+   "sultan of rum",
+   "seljuk sultan of rum",
+   "seljuks"
+  ],
+  "nicaea": [
+   "empire of nicaea",
+   "nicaean"
+  ],
+  "epirus": [
+   "epirus",
+   "despotate of epirus",
+   "epirote",
+   "epirotes"
+  ],
+  "flanders": [
+   "flanders",
+   "flemish",
+   "county of flanders"
+  ],
+  "kereit": [
+   "kereit",
+   "kereits",
+   "kerait",
+   "keraits"
+  ],
+  "naiman": [
+   "naiman",
+   "naimans"
+  ],
+  "rus": [
+   "rus'",
+   "kievan rus"
+  ],
+  "tatars": [
+   "tatars",
+   "tatar"
+  ],
+  "trebizond": [
+   "trebizond",
+   "empire of trebizond",
+   "trapezuntine"
+  ],
+  "hungary": [
+   "hungary",
+   "hungarian",
+   "hungarians",
+   "kingdom of hungary"
+  ],
+  "jerusalem": [
+   "kingdom of jerusalem"
+  ],
+  "croatia": [
+   "croatia",
+   "croatian",
+   "croatians"
+  ],
+  "cuman": [
+   "cuman",
+   "cumans",
+   "kipchak",
+   "kipchaks"
+  ],
+  "papacy": [
+   "papacy",
+   "papal states"
+  ],
+  "denmark": [
+   "denmark",
+   "danish"
+  ],
+  "normandy": [
+   "normandy",
+   "norman",
+   "normans"
+  ]
+ }
+}

@@ -1,0 +1,1442 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B12/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN11",
+  "B12-01",
+  "B12-02",
+  "B12-03",
+  "B12-04",
+  "B12-05",
+  "B12-06",
+  "B12-07",
+  "B12-08"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 9,
+  "total_kata_kanon": 143,
+  "total_kata_tts": 143,
+  "total_durasi_dtk": 61.168,
+  "pace_agregat": 2.338,
+  "laju_naskah_agregat": 2.338,
+  "total_jeda_rancang_dtk": 1.8,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 62.968,
+  "estimasi_wpm_film_batas_atas": 136.3,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN11",
+   "babak": "BABAK II",
+   "teks_kanon": "The victors were gone, and so was the man who beat them. Egypt was left unfinished: the crusade's first target, it still stood.",
+   "teks_tts": "The victors were gone, and so was the man who beat them. Egypt was left unfinished: the crusade's first target, it still stood.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN11.mp3",
+   "sha256": "5b863298fedb3dcb775b833313442e3f4cb05e92280d77b100a374c98c0a3a21",
+   "durasi_dtk": 9.508,
+   "onset_dtk": 0.091,
+   "offset_dtk": 9.426,
+   "rms_dbfs": -22.45,
+   "peak_dbfs": -2.65,
+   "kata_kanon": 23,
+   "kata_tts": 23,
+   "pace": 2.419,
+   "laju_naskah": 2.419,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.361,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "victors",
+     "i": 1,
+     "mulai_s": 0.361,
+     "selesai_s": 0.879,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 2,
+     "mulai_s": 0.879,
+     "selesai_s": 1.129,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gone,",
+     "i": 3,
+     "mulai_s": 1.129,
+     "selesai_s": 1.38,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 4,
+     "mulai_s": 1.56,
+     "selesai_s": 1.798,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "so",
+     "i": 5,
+     "mulai_s": 1.798,
+     "selesai_s": 2.02,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 6,
+     "mulai_s": 2.02,
+     "selesai_s": 2.257,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 2.257,
+     "selesai_s": 2.495,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "man",
+     "i": 8,
+     "mulai_s": 2.495,
+     "selesai_s": 2.732,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "who",
+     "i": 9,
+     "mulai_s": 2.732,
+     "selesai_s": 2.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "beat",
+     "i": 10,
+     "mulai_s": 2.97,
+     "selesai_s": 3.207,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them.",
+     "i": 11,
+     "mulai_s": 3.207,
+     "selesai_s": 3.46,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Egypt",
+     "i": 12,
+     "mulai_s": 4.1,
+     "selesai_s": 4.593,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 13,
+     "mulai_s": 4.593,
+     "selesai_s": 4.848,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "left",
+     "i": 14,
+     "mulai_s": 4.848,
+     "selesai_s": 5.12,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "unfinished:",
+     "i": 15,
+     "mulai_s": 5.26,
+     "selesai_s": 6.11,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 16,
+     "mulai_s": 6.39,
+     "selesai_s": 6.611,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade's",
+     "i": 17,
+     "mulai_s": 6.611,
+     "selesai_s": 7.259,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first",
+     "i": 18,
+     "mulai_s": 7.259,
+     "selesai_s": 7.508,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "target,",
+     "i": 19,
+     "mulai_s": 7.508,
+     "selesai_s": 7.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 20,
+     "mulai_s": 8.27,
+     "selesai_s": 8.598,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "still",
+     "i": 21,
+     "mulai_s": 8.598,
+     "selesai_s": 8.996,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stood.",
+     "i": 22,
+     "mulai_s": 8.996,
+     "selesai_s": 9.37,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B12-01",
+   "babak": "BABAK II",
+   "teks_kanon": "Egypt, the land the crusade had set out to strike, had the ruler with most to lose. In 1204, no crusader army was coming.",
+   "teks_tts": "Egypt, the land the crusade had set out to strike, had the ruler with most to lose. In 1204, no crusader army was coming.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-01.mp3",
+   "sha256": "e0a6d11c3b71f75b75896ccae9cfea08d955f6d761c927d6e6db0b80f8b9939d",
+   "durasi_dtk": 9.827,
+   "onset_dtk": 0.091,
+   "offset_dtk": 9.699,
+   "rms_dbfs": -20.58,
+   "peak_dbfs": -1.49,
+   "kata_kanon": 24,
+   "kata_tts": 24,
+   "pace": 2.442,
+   "laju_naskah": 2.442,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Egypt,",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.69,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.98,
+     "selesai_s": 1.231,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land",
+     "i": 2,
+     "mulai_s": 1.231,
+     "selesai_s": 1.499,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.499,
+     "selesai_s": 1.75,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade",
+     "i": 4,
+     "mulai_s": 1.75,
+     "selesai_s": 2.253,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 5,
+     "mulai_s": 2.253,
+     "selesai_s": 2.505,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "set",
+     "i": 6,
+     "mulai_s": 2.505,
+     "selesai_s": 2.756,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "out",
+     "i": 7,
+     "mulai_s": 2.756,
+     "selesai_s": 2.991,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 2.991,
+     "selesai_s": 3.226,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "strike,",
+     "i": 9,
+     "mulai_s": 3.226,
+     "selesai_s": 3.51,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 10,
+     "mulai_s": 3.91,
+     "selesai_s": 4.157,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 4.157,
+     "selesai_s": 4.405,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruler",
+     "i": 12,
+     "mulai_s": 4.405,
+     "selesai_s": 4.884,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 13,
+     "mulai_s": 4.884,
+     "selesai_s": 5.148,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "most",
+     "i": 14,
+     "mulai_s": 5.148,
+     "selesai_s": 5.411,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 15,
+     "mulai_s": 5.411,
+     "selesai_s": 5.643,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lose.",
+     "i": 16,
+     "mulai_s": 5.643,
+     "selesai_s": 5.89,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 17,
+     "mulai_s": 6.41,
+     "selesai_s": 6.601,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 18,
+     "mulai_s": 6.601,
+     "selesai_s": 7.49,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 19,
+     "mulai_s": 7.72,
+     "selesai_s": 7.928,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusader",
+     "i": 20,
+     "mulai_s": 7.928,
+     "selesai_s": 8.579,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army",
+     "i": 21,
+     "mulai_s": 8.579,
+     "selesai_s": 8.994,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 22,
+     "mulai_s": 8.994,
+     "selesai_s": 9.216,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "coming.",
+     "i": 23,
+     "mulai_s": 9.216,
+     "selesai_s": 9.66,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B12-02",
+   "babak": "BABAK II",
+   "teks_kanon": "Its sultan was al-Adil, Saladin's brother. He had taken the throne from a boy.",
+   "teks_tts": "Its sultan was al-Adil, Saladin's brother. He had taken the throne from a boy.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-02.mp3",
+   "sha256": "f3aa2641c45251698511c41da1070727085c2a466e0e8132a0fa5f566b61221b",
+   "durasi_dtk": 6.145,
+   "onset_dtk": 0.121,
+   "offset_dtk": 6.065,
+   "rms_dbfs": -20.78,
+   "peak_dbfs": -1.21,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 2.278,
+   "laju_naskah": 2.278,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Its",
+     "i": 0,
+     "mulai_s": 0.12,
+     "selesai_s": 0.418,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sultan",
+     "i": 1,
+     "mulai_s": 0.418,
+     "selesai_s": 1.015,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 2,
+     "mulai_s": 1.015,
+     "selesai_s": 1.313,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "al-Adil,",
+     "i": 3,
+     "mulai_s": 1.313,
+     "selesai_s": 2.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Saladin's",
+     "i": 4,
+     "mulai_s": 2.33,
+     "selesai_s": 2.935,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother.",
+     "i": 5,
+     "mulai_s": 2.935,
+     "selesai_s": 3.36,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 6,
+     "mulai_s": 3.92,
+     "selesai_s": 4.129,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 7,
+     "mulai_s": 4.129,
+     "selesai_s": 4.353,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "taken",
+     "i": 8,
+     "mulai_s": 4.353,
+     "selesai_s": 4.785,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 4.785,
+     "selesai_s": 5.009,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "throne",
+     "i": 10,
+     "mulai_s": 5.009,
+     "selesai_s": 5.262,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 11,
+     "mulai_s": 5.262,
+     "selesai_s": 5.5,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 12,
+     "mulai_s": 5.62,
+     "selesai_s": 5.813,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "boy.",
+     "i": 13,
+     "mulai_s": 5.813,
+     "selesai_s": 6.02,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B12-03",
+   "babak": "BABAK II",
+   "teks_kanon": "The army meant for him had gone to Constantinople instead. One detour removed his danger.",
+   "teks_tts": "The army meant for him had gone to Constantinople instead. One detour removed his danger.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-03.mp3",
+   "sha256": "04617417ba53e1bec0cf61c0a45893030d331b4eeba70e111bd5cab04bbf6715",
+   "durasi_dtk": 6.827,
+   "onset_dtk": 0.092,
+   "offset_dtk": 6.691,
+   "rms_dbfs": -22.42,
+   "peak_dbfs": -4.31,
+   "kata_kanon": 15,
+   "kata_tts": 15,
+   "pace": 2.197,
+   "laju_naskah": 2.197,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.35,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army",
+     "i": 1,
+     "mulai_s": 0.35,
+     "selesai_s": 0.798,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "meant",
+     "i": 2,
+     "mulai_s": 0.798,
+     "selesai_s": 1.054,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 3,
+     "mulai_s": 1.054,
+     "selesai_s": 1.293,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 4,
+     "mulai_s": 1.293,
+     "selesai_s": 1.533,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 5,
+     "mulai_s": 1.533,
+     "selesai_s": 1.773,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gone",
+     "i": 6,
+     "mulai_s": 1.773,
+     "selesai_s": 2.013,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 7,
+     "mulai_s": 2.013,
+     "selesai_s": 2.237,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 8,
+     "mulai_s": 2.237,
+     "selesai_s": 3.42,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "instead.",
+     "i": 9,
+     "mulai_s": 3.42,
+     "selesai_s": 3.9,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "One",
+     "i": 10,
+     "mulai_s": 4.41,
+     "selesai_s": 4.65,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "detour",
+     "i": 11,
+     "mulai_s": 4.65,
+     "selesai_s": 5.146,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "removed",
+     "i": 12,
+     "mulai_s": 5.146,
+     "selesai_s": 5.881,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 13,
+     "mulai_s": 5.881,
+     "selesai_s": 6.137,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "danger.",
+     "i": 14,
+     "mulai_s": 6.137,
+     "selesai_s": 6.65,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B12-04",
+   "babak": "BABAK II",
+   "teks_kanon": "In September 1204, he made a truce with the Christians of the Holy Land.",
+   "teks_tts": "In September 1204, he made a truce with the Christians of the Holy Land.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-04.mp3",
+   "sha256": "32ea3bd7ee1e86a6c6e40b2937e8e0de3fa78d8c1efe755156f19973e2fbfa78",
+   "durasi_dtk": 5.736,
+   "onset_dtk": 0.09,
+   "offset_dtk": 5.565,
+   "rms_dbfs": -21.38,
+   "peak_dbfs": -1.54,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 2.441,
+   "laju_naskah": 2.441,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.328,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "September",
+     "i": 1,
+     "mulai_s": 0.328,
+     "selesai_s": 1.092,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 2,
+     "mulai_s": 1.092,
+     "selesai_s": 2.199,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 3,
+     "mulai_s": 2.199,
+     "selesai_s": 2.437,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "made",
+     "i": 4,
+     "mulai_s": 2.437,
+     "selesai_s": 2.692,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 2.692,
+     "selesai_s": 2.913,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "truce",
+     "i": 6,
+     "mulai_s": 2.913,
+     "selesai_s": 3.185,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 7,
+     "mulai_s": 3.185,
+     "selesai_s": 3.456,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 3.456,
+     "selesai_s": 3.711,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christians",
+     "i": 9,
+     "mulai_s": 3.711,
+     "selesai_s": 4.27,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 10,
+     "mulai_s": 4.27,
+     "selesai_s": 4.508,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 4.508,
+     "selesai_s": 4.763,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Holy",
+     "i": 12,
+     "mulai_s": 4.763,
+     "selesai_s": 5.239,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Land.",
+     "i": 13,
+     "mulai_s": 5.239,
+     "selesai_s": 5.51,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B12-05",
+   "babak": "BABAK II",
+   "teks_kanon": "He paid for it in land: parts of Ramla and Sidon, and Nazareth.",
+   "teks_tts": "He paid for it in land: parts of Ramla and Sidon, and Nazareth.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-05.mp3",
+   "sha256": "9ddd5312688842a2db694d672683070951875067e1e3eff70869e5e3a8f5d976",
+   "durasi_dtk": 6.054,
+   "onset_dtk": 0.069,
+   "offset_dtk": 5.921,
+   "rms_dbfs": -19.64,
+   "peak_dbfs": -2.01,
+   "kata_kanon": 13,
+   "kata_tts": 13,
+   "pace": 2.147,
+   "laju_naskah": 2.147,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.337,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "paid",
+     "i": 1,
+     "mulai_s": 0.337,
+     "selesai_s": 0.601,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 2,
+     "mulai_s": 0.601,
+     "selesai_s": 0.865,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 3,
+     "mulai_s": 0.865,
+     "selesai_s": 1.112,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 4,
+     "mulai_s": 1.112,
+     "selesai_s": 1.359,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land:",
+     "i": 5,
+     "mulai_s": 1.359,
+     "selesai_s": 1.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "parts",
+     "i": 6,
+     "mulai_s": 2.0,
+     "selesai_s": 2.402,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 7,
+     "mulai_s": 2.402,
+     "selesai_s": 2.735,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ramla",
+     "i": 8,
+     "mulai_s": 2.735,
+     "selesai_s": 3.424,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 9,
+     "mulai_s": 3.424,
+     "selesai_s": 3.78,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Sidon,",
+     "i": 10,
+     "mulai_s": 3.78,
+     "selesai_s": 4.469,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 11,
+     "mulai_s": 4.469,
+     "selesai_s": 4.825,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Nazareth.",
+     "i": 12,
+     "mulai_s": 4.825,
+     "selesai_s": 5.87,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B12-06",
+   "babak": "BABAK II",
+   "teks_kanon": "Christian pilgrim access to Jerusalem was eased.",
+   "teks_tts": "Christian pilgrim access to Jerusalem was eased.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-06.mp3",
+   "sha256": "055dd1618b44e09578181b881fcc6d8ea23068a1d8e8a763aac9136fdeacb563",
+   "durasi_dtk": 3.872,
+   "onset_dtk": 0.098,
+   "offset_dtk": 3.762,
+   "rms_dbfs": -21.45,
+   "peak_dbfs": -2.35,
+   "kata_kanon": 7,
+   "kata_tts": 7,
+   "pace": 1.808,
+   "laju_naskah": 1.808,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Christian",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.662,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pilgrim",
+     "i": 1,
+     "mulai_s": 0.662,
+     "selesai_s": 1.206,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "access",
+     "i": 2,
+     "mulai_s": 1.206,
+     "selesai_s": 1.734,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 3,
+     "mulai_s": 1.734,
+     "selesai_s": 1.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jerusalem",
+     "i": 4,
+     "mulai_s": 1.98,
+     "selesai_s": 2.983,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 5,
+     "mulai_s": 2.983,
+     "selesai_s": 3.247,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "eased.",
+     "i": 6,
+     "mulai_s": 3.247,
+     "selesai_s": 3.74,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B12-07",
+   "babak": "BABAK II",
+   "teks_kanon": "For al-Adil, that was a small price: the great crusade was no longer coming for his throne.",
+   "teks_tts": "For al-Adil, that was a small price: the great crusade was no longer coming for his throne.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-07.mp3",
+   "sha256": "1751bf270f65f5f7751eb06d510009c4dbf893f3bfd4db936076d23a641eb11b",
+   "durasi_dtk": 6.781,
+   "onset_dtk": 0.092,
+   "offset_dtk": 6.674,
+   "rms_dbfs": -20.25,
+   "peak_dbfs": -0.98,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 2.507,
+   "laju_naskah": 2.507,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "For",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.403,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "al-Adil,",
+     "i": 1,
+     "mulai_s": 0.403,
+     "selesai_s": 1.254,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 2,
+     "mulai_s": 1.254,
+     "selesai_s": 1.577,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 3,
+     "mulai_s": 1.577,
+     "selesai_s": 1.88,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 4,
+     "mulai_s": 1.88,
+     "selesai_s": 2.144,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "small",
+     "i": 5,
+     "mulai_s": 2.144,
+     "selesai_s": 2.487,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "price:",
+     "i": 6,
+     "mulai_s": 2.487,
+     "selesai_s": 2.81,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 3.21,
+     "selesai_s": 3.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 8,
+     "mulai_s": 3.47,
+     "selesai_s": 3.746,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade",
+     "i": 9,
+     "mulai_s": 3.746,
+     "selesai_s": 4.266,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 10,
+     "mulai_s": 4.266,
+     "selesai_s": 4.525,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 11,
+     "mulai_s": 4.525,
+     "selesai_s": 4.768,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "longer",
+     "i": 12,
+     "mulai_s": 4.768,
+     "selesai_s": 5.288,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "coming",
+     "i": 13,
+     "mulai_s": 5.288,
+     "selesai_s": 5.807,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 14,
+     "mulai_s": 5.807,
+     "selesai_s": 6.067,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 15,
+     "mulai_s": 6.067,
+     "selesai_s": 6.326,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "throne.",
+     "i": 16,
+     "mulai_s": 6.326,
+     "selesai_s": 6.62,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B12-08",
+   "babak": "BABAK II",
+   "teks_kanon": "Egypt stood, and the sultan the crusade had meant to break was among its great winners.",
+   "teks_tts": "Egypt stood, and the sultan the crusade had meant to break was among its great winners.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B12-08.mp3",
+   "sha256": "39e4ae2e6750316d8e9d7661d35b1138dfdc5dcf906100d83929413e1c10d8dc",
+   "durasi_dtk": 6.418,
+   "onset_dtk": 0.097,
+   "offset_dtk": 6.275,
+   "rms_dbfs": -21.32,
+   "peak_dbfs": -3.22,
+   "kata_kanon": 16,
+   "kata_tts": 16,
+   "pace": 2.493,
+   "laju_naskah": 2.493,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Egypt",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.738,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stood,",
+     "i": 1,
+     "mulai_s": 0.738,
+     "selesai_s": 1.09,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 2,
+     "mulai_s": 1.23,
+     "selesai_s": 1.507,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.507,
+     "selesai_s": 1.785,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sultan",
+     "i": 4,
+     "mulai_s": 1.785,
+     "selesai_s": 2.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 5,
+     "mulai_s": 2.34,
+     "selesai_s": 2.617,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade",
+     "i": 6,
+     "mulai_s": 2.617,
+     "selesai_s": 3.172,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 7,
+     "mulai_s": 3.172,
+     "selesai_s": 3.449,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "meant",
+     "i": 8,
+     "mulai_s": 3.449,
+     "selesai_s": 3.745,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 9,
+     "mulai_s": 3.745,
+     "selesai_s": 4.004,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "break",
+     "i": 10,
+     "mulai_s": 4.004,
+     "selesai_s": 4.3,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 11,
+     "mulai_s": 4.3,
+     "selesai_s": 4.577,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "among",
+     "i": 12,
+     "mulai_s": 4.577,
+     "selesai_s": 5.114,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "its",
+     "i": 13,
+     "mulai_s": 5.114,
+     "selesai_s": 5.392,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 14,
+     "mulai_s": 5.392,
+     "selesai_s": 5.687,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "winners.",
+     "i": 15,
+     "mulai_s": 5.687,
+     "selesai_s": 6.26,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

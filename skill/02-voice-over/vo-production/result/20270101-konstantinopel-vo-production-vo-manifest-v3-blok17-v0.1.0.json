@@ -1,0 +1,4332 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B17/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN16",
+  "B17-01",
+  "B17-02",
+  "B17-03",
+  "B17-04",
+  "B17-05",
+  "B17-06",
+  "B17-07",
+  "B17-08",
+  "B17-09",
+  "B17-10",
+  "B17-11",
+  "B17-12",
+  "B17-13",
+  "B17-14",
+  "B17-15",
+  "B17-16",
+  "B17-17",
+  "B17-18",
+  "B17-19",
+  "B17-20"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 21,
+  "total_kata_kanon": 483,
+  "total_kata_tts": 483,
+  "total_durasi_dtk": 211.222,
+  "pace_agregat": 2.287,
+  "laju_naskah_agregat": 2.287,
+  "total_jeda_rancang_dtk": 7.2,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 218.422,
+  "estimasi_wpm_film_batas_atas": 132.7,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN16",
+   "babak": "BABAK III",
+   "teks_kanon": "Crusaders had taken a Christian city for the pope. Genghis Khan, the steppe master, had not stopped there. Far east in 1209, he needed no pope to conquer.",
+   "teks_tts": "Crusaders had taken a Christian city for the pope. Genghis Khan, the steppe master, had not stopped there. Far east in 1209, he needed no pope to conquer.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN16.mp3",
+   "sha256": "e9ff119851f7e4d410280e404f063565a313e76954918677c265aebf1a010ba0",
+   "durasi_dtk": 12.281,
+   "onset_dtk": 0.089,
+   "offset_dtk": 12.191,
+   "rms_dbfs": -21.06,
+   "peak_dbfs": -1.04,
+   "kata_kanon": 28,
+   "kata_tts": 28,
+   "pace": 2.28,
+   "laju_naskah": 2.28,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Crusaders",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.725,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 1,
+     "mulai_s": 0.725,
+     "selesai_s": 0.936,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "taken",
+     "i": 2,
+     "mulai_s": 0.936,
+     "selesai_s": 1.345,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 3,
+     "mulai_s": 1.345,
+     "selesai_s": 1.529,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christian",
+     "i": 4,
+     "mulai_s": 1.529,
+     "selesai_s": 1.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city",
+     "i": 5,
+     "mulai_s": 1.98,
+     "selesai_s": 2.375,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 6,
+     "mulai_s": 2.375,
+     "selesai_s": 2.587,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 2.587,
+     "selesai_s": 2.798,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pope.",
+     "i": 8,
+     "mulai_s": 2.798,
+     "selesai_s": 3.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Genghis",
+     "i": 9,
+     "mulai_s": 3.57,
+     "selesai_s": 4.238,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan,",
+     "i": 10,
+     "mulai_s": 4.238,
+     "selesai_s": 4.583,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 4.583,
+     "selesai_s": 4.907,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe",
+     "i": 12,
+     "mulai_s": 4.907,
+     "selesai_s": 5.273,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "master,",
+     "i": 13,
+     "mulai_s": 5.273,
+     "selesai_s": 5.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 14,
+     "mulai_s": 6.3,
+     "selesai_s": 6.54,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 15,
+     "mulai_s": 6.54,
+     "selesai_s": 6.779,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stopped",
+     "i": 16,
+     "mulai_s": 6.779,
+     "selesai_s": 7.275,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "there.",
+     "i": 17,
+     "mulai_s": 7.275,
+     "selesai_s": 7.53,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Far",
+     "i": 18,
+     "mulai_s": 8.01,
+     "selesai_s": 8.279,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "east",
+     "i": 19,
+     "mulai_s": 8.279,
+     "selesai_s": 8.548,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 20,
+     "mulai_s": 8.548,
+     "selesai_s": 8.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1209,",
+     "i": 21,
+     "mulai_s": 8.8,
+     "selesai_s": 9.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 22,
+     "mulai_s": 10.17,
+     "selesai_s": 10.409,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "needed",
+     "i": 23,
+     "mulai_s": 10.409,
+     "selesai_s": 10.904,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 24,
+     "mulai_s": 10.904,
+     "selesai_s": 11.143,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pope",
+     "i": 25,
+     "mulai_s": 11.143,
+     "selesai_s": 11.399,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 26,
+     "mulai_s": 11.399,
+     "selesai_s": 11.638,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "conquer.",
+     "i": 27,
+     "mulai_s": 11.638,
+     "selesai_s": 12.15,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B17-01",
+   "babak": "BABAK III",
+   "teks_kanon": "Genghis Khan had ruled the Mongol clans for three years. Now he led the Mongols south against Western Xia, the Tangut kingdom between the steppe and the two Chinese empires.",
+   "teks_tts": "Genghis Khan had ruled the Mongol clans for three years. Now he led the Mongols south against Western Xia, the Tangut kingdom between the steppe and the two Chinese empires.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-01.mp3",
+   "sha256": "00b72a4cf3d4360694cfe76692690278f091e05d442265cd58f7528906beaa50",
+   "durasi_dtk": 13.008,
+   "onset_dtk": 0.073,
+   "offset_dtk": 12.931,
+   "rms_dbfs": -23.02,
+   "peak_dbfs": -1.34,
+   "kata_kanon": 30,
+   "kata_tts": 30,
+   "pace": 2.306,
+   "laju_naskah": 2.306,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Genghis",
+     "i": 0,
+     "mulai_s": 0.07,
+     "selesai_s": 0.682,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan",
+     "i": 1,
+     "mulai_s": 0.682,
+     "selesai_s": 0.998,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 2,
+     "mulai_s": 0.998,
+     "selesai_s": 1.294,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruled",
+     "i": 3,
+     "mulai_s": 1.294,
+     "selesai_s": 1.867,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 1.867,
+     "selesai_s": 2.164,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 5,
+     "mulai_s": 2.164,
+     "selesai_s": 2.757,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "clans",
+     "i": 6,
+     "mulai_s": 2.757,
+     "selesai_s": 3.092,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 7,
+     "mulai_s": 3.092,
+     "selesai_s": 3.388,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "three",
+     "i": 8,
+     "mulai_s": 3.388,
+     "selesai_s": 3.704,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years.",
+     "i": 9,
+     "mulai_s": 3.704,
+     "selesai_s": 4.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Now",
+     "i": 10,
+     "mulai_s": 4.47,
+     "selesai_s": 4.775,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 11,
+     "mulai_s": 4.775,
+     "selesai_s": 5.06,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "led",
+     "i": 12,
+     "mulai_s": 5.06,
+     "selesai_s": 5.365,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 13,
+     "mulai_s": 5.365,
+     "selesai_s": 5.67,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 14,
+     "mulai_s": 5.67,
+     "selesai_s": 6.3,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "south",
+     "i": 15,
+     "mulai_s": 6.3,
+     "selesai_s": 6.625,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "against",
+     "i": 16,
+     "mulai_s": 6.625,
+     "selesai_s": 7.235,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Western",
+     "i": 17,
+     "mulai_s": 7.235,
+     "selesai_s": 7.865,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Xia,",
+     "i": 18,
+     "mulai_s": 7.865,
+     "selesai_s": 8.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 19,
+     "mulai_s": 8.32,
+     "selesai_s": 8.57,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tangut",
+     "i": 20,
+     "mulai_s": 8.7,
+     "selesai_s": 9.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kingdom",
+     "i": 21,
+     "mulai_s": 9.215,
+     "selesai_s": 9.747,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "between",
+     "i": 22,
+     "mulai_s": 9.747,
+     "selesai_s": 10.262,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 23,
+     "mulai_s": 10.262,
+     "selesai_s": 10.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe",
+     "i": 24,
+     "mulai_s": 10.64,
+     "selesai_s": 10.926,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 25,
+     "mulai_s": 10.926,
+     "selesai_s": 11.18,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 26,
+     "mulai_s": 11.18,
+     "selesai_s": 11.433,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "two",
+     "i": 27,
+     "mulai_s": 11.433,
+     "selesai_s": 11.686,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Chinese",
+     "i": 28,
+     "mulai_s": 11.686,
+     "selesai_s": 12.193,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "empires.",
+     "i": 29,
+     "mulai_s": 12.193,
+     "selesai_s": 12.92,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B17-02",
+   "babak": "BABAK III",
+   "teks_kanon": "Western Xia bordered the Jin and owed them allegiance. An army that held it could ride into Jin lands from the west.",
+   "teks_tts": "Western Xia bordered the Jin and owed them allegiance. An army that held it could ride into Jin lands from the west.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-02.mp3",
+   "sha256": "00c300dadedf65bbda0f7ddbc0429120ca58b52cc11ac4101c17ff82907d15f3",
+   "durasi_dtk": 8.19,
+   "onset_dtk": 0.092,
+   "offset_dtk": 8.038,
+   "rms_dbfs": -21.22,
+   "peak_dbfs": -1.17,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.686,
+   "laju_naskah": 2.686,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Western",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.603,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Xia",
+     "i": 1,
+     "mulai_s": 0.603,
+     "selesai_s": 0.836,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bordered",
+     "i": 2,
+     "mulai_s": 0.836,
+     "selesai_s": 1.565,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.565,
+     "selesai_s": 1.814,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 4,
+     "mulai_s": 1.814,
+     "selesai_s": 2.062,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 5,
+     "mulai_s": 2.062,
+     "selesai_s": 2.311,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "owed",
+     "i": 6,
+     "mulai_s": 2.311,
+     "selesai_s": 2.776,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 7,
+     "mulai_s": 2.776,
+     "selesai_s": 3.04,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "allegiance.",
+     "i": 8,
+     "mulai_s": 3.04,
+     "selesai_s": 3.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "An",
+     "i": 9,
+     "mulai_s": 4.04,
+     "selesai_s": 4.286,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army",
+     "i": 10,
+     "mulai_s": 4.286,
+     "selesai_s": 4.779,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 11,
+     "mulai_s": 4.779,
+     "selesai_s": 5.06,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 12,
+     "mulai_s": 5.06,
+     "selesai_s": 5.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 13,
+     "mulai_s": 5.34,
+     "selesai_s": 5.587,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "could",
+     "i": 14,
+     "mulai_s": 5.587,
+     "selesai_s": 5.867,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ride",
+     "i": 15,
+     "mulai_s": 5.867,
+     "selesai_s": 6.131,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "into",
+     "i": 16,
+     "mulai_s": 6.131,
+     "selesai_s": 6.624,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 17,
+     "mulai_s": 6.624,
+     "selesai_s": 6.887,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 18,
+     "mulai_s": 6.887,
+     "selesai_s": 7.185,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 19,
+     "mulai_s": 7.185,
+     "selesai_s": 7.466,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 20,
+     "mulai_s": 7.466,
+     "selesai_s": 7.729,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "west.",
+     "i": 21,
+     "mulai_s": 7.729,
+     "selesai_s": 8.01,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B17-03",
+   "babak": "BABAK III",
+   "teks_kanon": "In 1209, the Mongols invaded. The Tangut emperor asked the new Jin emperor, Yongji, for help.",
+   "teks_tts": "In 1209, the Mongols invaded. The Tangut emperor asked the new Jin emperor, Yongji, for help.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-03.mp3",
+   "sha256": "775eaf17cbc8b438aafe05591f8709f84ea31c826217519806c6622b946a2e0f",
+   "durasi_dtk": 8.19,
+   "onset_dtk": 0.095,
+   "offset_dtk": 8.081,
+   "rms_dbfs": -20.56,
+   "peak_dbfs": -1.12,
+   "kata_kanon": 16,
+   "kata_tts": 16,
+   "pace": 1.954,
+   "laju_naskah": 1.954,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.337,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1209,",
+     "i": 1,
+     "mulai_s": 0.337,
+     "selesai_s": 1.437,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.437,
+     "selesai_s": 1.691,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 3,
+     "mulai_s": 1.691,
+     "selesai_s": 2.213,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "invaded.",
+     "i": 4,
+     "mulai_s": 2.213,
+     "selesai_s": 2.94,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 5,
+     "mulai_s": 3.39,
+     "selesai_s": 3.653,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tangut",
+     "i": 6,
+     "mulai_s": 3.653,
+     "selesai_s": 4.178,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor",
+     "i": 7,
+     "mulai_s": 4.178,
+     "selesai_s": 4.931,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "asked",
+     "i": 8,
+     "mulai_s": 4.931,
+     "selesai_s": 5.439,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 5.439,
+     "selesai_s": 5.701,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "new",
+     "i": 10,
+     "mulai_s": 5.701,
+     "selesai_s": 5.964,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 11,
+     "mulai_s": 5.964,
+     "selesai_s": 6.227,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor,",
+     "i": 12,
+     "mulai_s": 6.227,
+     "selesai_s": 6.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Yongji,",
+     "i": 13,
+     "mulai_s": 6.98,
+     "selesai_s": 7.488,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 14,
+     "mulai_s": 7.488,
+     "selesai_s": 7.75,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "help.",
+     "i": 15,
+     "mulai_s": 7.75,
+     "selesai_s": 8.03,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B17-04",
+   "babak": "BABAK III",
+   "teks_kanon": "Yongji refused help to his own vassal, reportedly answering: when our enemies attack each other, it is to our advantage.",
+   "teks_tts": "Yongji refused help to his own vassal, reportedly answering: when our enemies attack each other, it is to our advantage.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-04.mp3",
+   "sha256": "a87eb117cc729be817ac51d177c09eb32ba279b038c14f7374011e4ccdb2f0a8",
+   "durasi_dtk": 9.236,
+   "onset_dtk": 0.105,
+   "offset_dtk": 9.151,
+   "rms_dbfs": -21.18,
+   "peak_dbfs": -2.82,
+   "kata_kanon": 20,
+   "kata_tts": 20,
+   "pace": 2.165,
+   "laju_naskah": 2.165,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Yongji",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.625,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused",
+     "i": 1,
+     "mulai_s": 0.625,
+     "selesai_s": 1.403,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "help",
+     "i": 2,
+     "mulai_s": 1.403,
+     "selesai_s": 1.692,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 3,
+     "mulai_s": 1.692,
+     "selesai_s": 1.945,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 4,
+     "mulai_s": 1.945,
+     "selesai_s": 2.216,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own",
+     "i": 5,
+     "mulai_s": 2.216,
+     "selesai_s": 2.488,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "vassal,",
+     "i": 6,
+     "mulai_s": 2.488,
+     "selesai_s": 3.03,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reportedly",
+     "i": 7,
+     "mulai_s": 3.25,
+     "selesai_s": 3.864,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "answering:",
+     "i": 8,
+     "mulai_s": 3.864,
+     "selesai_s": 4.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "when",
+     "i": 9,
+     "mulai_s": 4.85,
+     "selesai_s": 5.098,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "our",
+     "i": 10,
+     "mulai_s": 5.098,
+     "selesai_s": 5.316,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "enemies",
+     "i": 11,
+     "mulai_s": 5.316,
+     "selesai_s": 5.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "attack",
+     "i": 12,
+     "mulai_s": 5.97,
+     "selesai_s": 6.436,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "each",
+     "i": 13,
+     "mulai_s": 6.436,
+     "selesai_s": 6.669,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "other,",
+     "i": 14,
+     "mulai_s": 6.669,
+     "selesai_s": 7.12,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 15,
+     "mulai_s": 7.32,
+     "selesai_s": 7.55,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "is",
+     "i": 16,
+     "mulai_s": 7.55,
+     "selesai_s": 7.78,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 17,
+     "mulai_s": 7.92,
+     "selesai_s": 8.153,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "our",
+     "i": 18,
+     "mulai_s": 8.153,
+     "selesai_s": 8.387,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "advantage.",
+     "i": 19,
+     "mulai_s": 8.387,
+     "selesai_s": 9.12,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B17-05",
+   "babak": "BABAK III",
+   "teks_kanon": "So Zhongxingfu, the Tangut capital, faced the Mongols alone. They dammed the Yellow River, meaning to flood the city.",
+   "teks_tts": "So Zhongxingfu, the Tangut capital, faced the Mongols alone. They dammed the Yellow River, meaning to flood the city.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-05.mp3",
+   "sha256": "c3037b47da53159c5036e0e543cff1e0f95884a95758e6bbc149ca5be480a627",
+   "durasi_dtk": 9.008,
+   "onset_dtk": 0.096,
+   "offset_dtk": 8.942,
+   "rms_dbfs": -21.09,
+   "peak_dbfs": -1.75,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 2.109,
+   "laju_naskah": 2.109,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "So",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.385,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zhongxingfu,",
+     "i": 1,
+     "mulai_s": 0.385,
+     "selesai_s": 1.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.34,
+     "selesai_s": 1.645,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tangut",
+     "i": 3,
+     "mulai_s": 1.645,
+     "selesai_s": 2.255,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "capital,",
+     "i": 4,
+     "mulai_s": 2.255,
+     "selesai_s": 3.13,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "faced",
+     "i": 5,
+     "mulai_s": 3.54,
+     "selesai_s": 3.985,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 3.985,
+     "selesai_s": 4.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 7,
+     "mulai_s": 4.215,
+     "selesai_s": 4.69,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alone.",
+     "i": 8,
+     "mulai_s": 4.69,
+     "selesai_s": 5.12,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "They",
+     "i": 9,
+     "mulai_s": 5.55,
+     "selesai_s": 5.777,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "dammed",
+     "i": 10,
+     "mulai_s": 5.777,
+     "selesai_s": 6.23,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 6.23,
+     "selesai_s": 6.456,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Yellow",
+     "i": 12,
+     "mulai_s": 6.456,
+     "selesai_s": 6.895,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "River,",
+     "i": 13,
+     "mulai_s": 6.895,
+     "selesai_s": 7.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "meaning",
+     "i": 14,
+     "mulai_s": 7.333,
+     "selesai_s": 7.787,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 15,
+     "mulai_s": 7.787,
+     "selesai_s": 7.998,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "flood",
+     "i": 16,
+     "mulai_s": 7.998,
+     "selesai_s": 8.24,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 17,
+     "mulai_s": 8.24,
+     "selesai_s": 8.466,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city.",
+     "i": 18,
+     "mulai_s": 8.466,
+     "selesai_s": 8.89,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B17-06",
+   "babak": "BABAK III",
+   "teks_kanon": "The dam broke, and flooded the Mongol camp instead.",
+   "teks_tts": "The dam broke, and flooded the Mongol camp instead.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-06.mp3",
+   "sha256": "ab3a453137410d5df3470c50d2c5bbb400bcae2e8de0d83411fc551555df6d7e",
+   "durasi_dtk": 4.099,
+   "onset_dtk": 0.082,
+   "offset_dtk": 3.985,
+   "rms_dbfs": -21.08,
+   "peak_dbfs": -1.08,
+   "kata_kanon": 9,
+   "kata_tts": 9,
+   "pace": 2.196,
+   "laju_naskah": 2.196,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "dam",
+     "i": 1,
+     "mulai_s": 0.44,
+     "selesai_s": 0.769,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "broke,",
+     "i": 2,
+     "mulai_s": 0.769,
+     "selesai_s": 1.12,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 3,
+     "mulai_s": 1.28,
+     "selesai_s": 1.572,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "flooded",
+     "i": 4,
+     "mulai_s": 1.572,
+     "selesai_s": 2.157,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 5,
+     "mulai_s": 2.157,
+     "selesai_s": 2.449,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 6,
+     "mulai_s": 2.449,
+     "selesai_s": 3.034,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "camp",
+     "i": 7,
+     "mulai_s": 3.034,
+     "selesai_s": 3.345,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "instead.",
+     "i": 8,
+     "mulai_s": 3.345,
+     "selesai_s": 3.93,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B17-07",
+   "babak": "BABAK III",
+   "teks_kanon": "The Mongols could not take the city, but no help was coming for it. In January 1210, the Tangut emperor submitted. He gave Genghis Khan his daughter as a wife.",
+   "teks_tts": "The Mongols could not take the city, but no help was coming for it. In January 1210, the Tangut emperor submitted. He gave Genghis Khan his daughter as a wife.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-07.mp3",
+   "sha256": "4b0c26dd535acd2001aef98c7a7129a2f72ca93ca32af0f7cd4892d1663fa85b",
+   "durasi_dtk": 12.372,
+   "onset_dtk": 0.083,
+   "offset_dtk": 12.27,
+   "rms_dbfs": -20.91,
+   "peak_dbfs": -1.09,
+   "kata_kanon": 30,
+   "kata_tts": 30,
+   "pace": 2.425,
+   "laju_naskah": 2.425,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.321,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 1,
+     "mulai_s": 0.321,
+     "selesai_s": 0.819,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "could",
+     "i": 2,
+     "mulai_s": 0.819,
+     "selesai_s": 1.076,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 3,
+     "mulai_s": 1.076,
+     "selesai_s": 1.317,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "take",
+     "i": 4,
+     "mulai_s": 1.317,
+     "selesai_s": 1.558,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 5,
+     "mulai_s": 1.558,
+     "selesai_s": 1.799,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city,",
+     "i": 6,
+     "mulai_s": 1.799,
+     "selesai_s": 2.25,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "but",
+     "i": 7,
+     "mulai_s": 2.43,
+     "selesai_s": 2.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 8,
+     "mulai_s": 2.81,
+     "selesai_s": 3.035,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "help",
+     "i": 9,
+     "mulai_s": 3.035,
+     "selesai_s": 3.292,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 10,
+     "mulai_s": 3.292,
+     "selesai_s": 3.532,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "coming",
+     "i": 11,
+     "mulai_s": 3.532,
+     "selesai_s": 4.014,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 12,
+     "mulai_s": 4.014,
+     "selesai_s": 4.255,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 13,
+     "mulai_s": 4.255,
+     "selesai_s": 4.48,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 14,
+     "mulai_s": 5.08,
+     "selesai_s": 5.293,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "January",
+     "i": 15,
+     "mulai_s": 5.293,
+     "selesai_s": 5.933,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1210,",
+     "i": 16,
+     "mulai_s": 5.933,
+     "selesai_s": 6.926,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 17,
+     "mulai_s": 6.926,
+     "selesai_s": 7.154,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tangut",
+     "i": 18,
+     "mulai_s": 7.154,
+     "selesai_s": 7.61,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor",
+     "i": 19,
+     "mulai_s": 7.61,
+     "selesai_s": 8.265,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "submitted.",
+     "i": 20,
+     "mulai_s": 8.265,
+     "selesai_s": 8.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 21,
+     "mulai_s": 9.5,
+     "selesai_s": 9.734,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gave",
+     "i": 22,
+     "mulai_s": 9.734,
+     "selesai_s": 9.985,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Genghis",
+     "i": 23,
+     "mulai_s": 9.985,
+     "selesai_s": 10.502,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan",
+     "i": 24,
+     "mulai_s": 10.502,
+     "selesai_s": 10.769,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 25,
+     "mulai_s": 10.769,
+     "selesai_s": 11.02,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "daughter",
+     "i": 26,
+     "mulai_s": 11.02,
+     "selesai_s": 11.537,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "as",
+     "i": 27,
+     "mulai_s": 11.537,
+     "selesai_s": 11.772,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 28,
+     "mulai_s": 11.772,
+     "selesai_s": 11.989,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wife.",
+     "i": 29,
+     "mulai_s": 11.989,
+     "selesai_s": 12.24,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B17-08",
+   "babak": "BABAK III",
+   "teks_kanon": "The Mongols had an old score with the Jin. Tradition said a Jin emperor had once nailed a Mongol khan, a Mongol ruler, to a wooden frame to die.",
+   "teks_tts": "The Mongols had an old score with the Jin. Tradition said a Jin emperor had once nailed a Mongol khan, a Mongol ruler, to a wooden frame to die.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-08.mp3",
+   "sha256": "e11002e756fee6be4b74713dcf4cd70f8a1b883977ebcf5a931920a4f02b9da0",
+   "durasi_dtk": 11.827,
+   "onset_dtk": 0.074,
+   "offset_dtk": 11.731,
+   "rms_dbfs": -21.67,
+   "peak_dbfs": -2.34,
+   "kata_kanon": 29,
+   "kata_tts": 29,
+   "pace": 2.452,
+   "laju_naskah": 2.452,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.07,
+     "selesai_s": 0.338,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 1,
+     "mulai_s": 0.338,
+     "selesai_s": 0.892,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 2,
+     "mulai_s": 0.892,
+     "selesai_s": 1.16,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 3,
+     "mulai_s": 1.3,
+     "selesai_s": 1.544,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "old",
+     "i": 4,
+     "mulai_s": 1.544,
+     "selesai_s": 1.804,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "score",
+     "i": 5,
+     "mulai_s": 1.804,
+     "selesai_s": 2.082,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 6,
+     "mulai_s": 2.082,
+     "selesai_s": 2.359,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 2.359,
+     "selesai_s": 2.619,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin.",
+     "i": 8,
+     "mulai_s": 2.619,
+     "selesai_s": 2.88,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tradition",
+     "i": 9,
+     "mulai_s": 3.55,
+     "selesai_s": 4.346,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "said",
+     "i": 10,
+     "mulai_s": 4.346,
+     "selesai_s": 4.617,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 11,
+     "mulai_s": 4.617,
+     "selesai_s": 4.853,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 12,
+     "mulai_s": 4.853,
+     "selesai_s": 5.124,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor",
+     "i": 13,
+     "mulai_s": 5.124,
+     "selesai_s": 5.903,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 14,
+     "mulai_s": 5.903,
+     "selesai_s": 6.174,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 15,
+     "mulai_s": 6.174,
+     "selesai_s": 6.445,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "nailed",
+     "i": 16,
+     "mulai_s": 6.445,
+     "selesai_s": 6.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 17,
+     "mulai_s": 6.97,
+     "selesai_s": 7.206,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 18,
+     "mulai_s": 7.206,
+     "selesai_s": 7.748,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khan,",
+     "i": 19,
+     "mulai_s": 7.748,
+     "selesai_s": 8.037,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 20,
+     "mulai_s": 8.037,
+     "selesai_s": 8.273,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 21,
+     "mulai_s": 8.273,
+     "selesai_s": 8.815,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruler,",
+     "i": 22,
+     "mulai_s": 8.815,
+     "selesai_s": 9.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 23,
+     "mulai_s": 9.57,
+     "selesai_s": 9.86,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 24,
+     "mulai_s": 9.86,
+     "selesai_s": 10.13,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wooden",
+     "i": 25,
+     "mulai_s": 10.13,
+     "selesai_s": 10.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "frame",
+     "i": 26,
+     "mulai_s": 10.73,
+     "selesai_s": 11.06,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 27,
+     "mulai_s": 11.18,
+     "selesai_s": 11.415,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "die.",
+     "i": 28,
+     "mulai_s": 11.415,
+     "selesai_s": 11.65,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "B17-09",
+   "babak": "BABAK III",
+   "teks_kanon": "In 1210, a Jin envoy told Genghis Khan to bow to Yongji. He is said to have turned to the south, spat, and ridden away.",
+   "teks_tts": "In 1210, a Jin envoy told Genghis Khan to bow to Yongji. He is said to have turned to the south, spat, and ridden away.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-09.mp3",
+   "sha256": "4116ad44ca472483b84efd3e15a7d2c985177e62c4adad77bd93501a2f55737a",
+   "durasi_dtk": 10.418,
+   "onset_dtk": 0.089,
+   "offset_dtk": 10.315,
+   "rms_dbfs": -22.28,
+   "peak_dbfs": -1.01,
+   "kata_kanon": 25,
+   "kata_tts": 25,
+   "pace": 2.4,
+   "laju_naskah": 2.4,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.357,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1210,",
+     "i": 1,
+     "mulai_s": 0.357,
+     "selesai_s": 1.6,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 2,
+     "mulai_s": 1.6,
+     "selesai_s": 1.848,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 3,
+     "mulai_s": 1.848,
+     "selesai_s": 2.134,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "envoy",
+     "i": 4,
+     "mulai_s": 2.134,
+     "selesai_s": 2.668,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "told",
+     "i": 5,
+     "mulai_s": 2.668,
+     "selesai_s": 2.973,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Genghis",
+     "i": 6,
+     "mulai_s": 2.973,
+     "selesai_s": 3.563,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan",
+     "i": 7,
+     "mulai_s": 3.563,
+     "selesai_s": 3.867,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 3.867,
+     "selesai_s": 4.134,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bow",
+     "i": 9,
+     "mulai_s": 4.134,
+     "selesai_s": 4.42,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 10,
+     "mulai_s": 4.42,
+     "selesai_s": 4.687,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Yongji.",
+     "i": 11,
+     "mulai_s": 4.687,
+     "selesai_s": 5.24,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 12,
+     "mulai_s": 5.87,
+     "selesai_s": 6.082,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "is",
+     "i": 13,
+     "mulai_s": 6.082,
+     "selesai_s": 6.293,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "said",
+     "i": 14,
+     "mulai_s": 6.293,
+     "selesai_s": 6.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 15,
+     "mulai_s": 6.52,
+     "selesai_s": 6.731,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "have",
+     "i": 16,
+     "mulai_s": 6.731,
+     "selesai_s": 6.958,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "turned",
+     "i": 17,
+     "mulai_s": 6.958,
+     "selesai_s": 7.411,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 18,
+     "mulai_s": 7.411,
+     "selesai_s": 7.622,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 19,
+     "mulai_s": 7.622,
+     "selesai_s": 7.849,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "south,",
+     "i": 20,
+     "mulai_s": 7.849,
+     "selesai_s": 8.09,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "spat,",
+     "i": 21,
+     "mulai_s": 8.23,
+     "selesai_s": 8.598,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 22,
+     "mulai_s": 8.598,
+     "selesai_s": 8.944,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ridden",
+     "i": 23,
+     "mulai_s": 8.944,
+     "selesai_s": 9.636,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "away.",
+     "i": 24,
+     "mulai_s": 9.636,
+     "selesai_s": 10.26,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u011",
+   "id_baris": "B17-10",
+   "babak": "BABAK III",
+   "teks_kanon": "In 1211, Genghis Khan led his armies through the mountain passes into the Jin north.",
+   "teks_tts": "In 1211, Genghis Khan led his armies through the mountain passes into the Jin north.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-10.mp3",
+   "sha256": "4cc4c0bc566aa8b925abdc5681b0af4e51a834e63304d036e8ec66f4d8909886",
+   "durasi_dtk": 7.008,
+   "onset_dtk": 0.112,
+   "offset_dtk": 6.835,
+   "rms_dbfs": -21.28,
+   "peak_dbfs": -1.8,
+   "kata_kanon": 15,
+   "kata_tts": 15,
+   "pace": 2.14,
+   "laju_naskah": 2.14,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.358,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1211,",
+     "i": 1,
+     "mulai_s": 0.358,
+     "selesai_s": 1.51,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Genghis",
+     "i": 2,
+     "mulai_s": 1.63,
+     "selesai_s": 2.214,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan",
+     "i": 3,
+     "mulai_s": 2.214,
+     "selesai_s": 2.515,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "led",
+     "i": 4,
+     "mulai_s": 2.515,
+     "selesai_s": 2.797,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 5,
+     "mulai_s": 2.797,
+     "selesai_s": 3.08,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "armies",
+     "i": 6,
+     "mulai_s": 3.08,
+     "selesai_s": 3.626,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "through",
+     "i": 7,
+     "mulai_s": 3.626,
+     "selesai_s": 3.964,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 3.964,
+     "selesai_s": 4.247,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "mountain",
+     "i": 9,
+     "mulai_s": 4.247,
+     "selesai_s": 4.812,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "passes",
+     "i": 10,
+     "mulai_s": 4.812,
+     "selesai_s": 5.377,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "into",
+     "i": 11,
+     "mulai_s": 5.377,
+     "selesai_s": 5.905,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 5.905,
+     "selesai_s": 6.188,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 13,
+     "mulai_s": 6.188,
+     "selesai_s": 6.471,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "north.",
+     "i": 14,
+     "mulai_s": 6.471,
+     "selesai_s": 6.79,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u012",
+   "id_baris": "B17-11",
+   "babak": "BABAK III",
+   "teks_kanon": "Two years earlier, the Jin had left Western Xia to face the Mongols alone. Now the Jin faced them alone.",
+   "teks_tts": "Two years earlier, the Jin had left Western Xia to face the Mongols alone. Now the Jin faced them alone.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-11.mp3",
+   "sha256": "06a16c5d66c57030bdf9ad9bde1a2e946ccac7bc026ebc9d17dbe40a7b00b0cc",
+   "durasi_dtk": 8.008,
+   "onset_dtk": 0.092,
+   "offset_dtk": 7.904,
+   "rms_dbfs": -21.82,
+   "peak_dbfs": -1.86,
+   "kata_kanon": 20,
+   "kata_tts": 20,
+   "pace": 2.498,
+   "laju_naskah": 2.498,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Two",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years",
+     "i": 1,
+     "mulai_s": 0.37,
+     "selesai_s": 0.651,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "earlier,",
+     "i": 2,
+     "mulai_s": 0.651,
+     "selesai_s": 1.193,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.193,
+     "selesai_s": 1.474,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 4,
+     "mulai_s": 1.474,
+     "selesai_s": 1.754,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 5,
+     "mulai_s": 1.754,
+     "selesai_s": 2.034,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "left",
+     "i": 6,
+     "mulai_s": 2.034,
+     "selesai_s": 2.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Western",
+     "i": 7,
+     "mulai_s": 2.333,
+     "selesai_s": 2.912,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Xia",
+     "i": 8,
+     "mulai_s": 2.912,
+     "selesai_s": 3.174,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 9,
+     "mulai_s": 3.174,
+     "selesai_s": 3.436,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "face",
+     "i": 10,
+     "mulai_s": 3.436,
+     "selesai_s": 3.716,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 3.716,
+     "selesai_s": 3.997,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 12,
+     "mulai_s": 3.997,
+     "selesai_s": 4.576,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alone.",
+     "i": 13,
+     "mulai_s": 4.576,
+     "selesai_s": 5.1,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Now",
+     "i": 14,
+     "mulai_s": 5.62,
+     "selesai_s": 5.903,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 5.903,
+     "selesai_s": 6.187,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 16,
+     "mulai_s": 6.187,
+     "selesai_s": 6.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "faced",
+     "i": 17,
+     "mulai_s": 6.47,
+     "selesai_s": 7.018,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 18,
+     "mulai_s": 7.018,
+     "selesai_s": 7.32,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alone.",
+     "i": 19,
+     "mulai_s": 7.32,
+     "selesai_s": 7.85,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u013",
+   "id_baris": "B17-12",
+   "babak": "BABAK III",
+   "teks_kanon": "Year after year, the Mongols broke the Jin armies and plundered the north.",
+   "teks_tts": "Year after year, the Mongols broke the Jin armies and plundered the north.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-12.mp3",
+   "sha256": "486a0cd235de045ce093bf32cdeea77535fb9a195f8ab07d505a0fa055a699b7",
+   "durasi_dtk": 5.508,
+   "onset_dtk": 0.084,
+   "offset_dtk": 5.395,
+   "rms_dbfs": -20.27,
+   "peak_dbfs": -2.77,
+   "kata_kanon": 13,
+   "kata_tts": 13,
+   "pace": 2.36,
+   "laju_naskah": 2.36,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Year",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.363,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "after",
+     "i": 1,
+     "mulai_s": 0.363,
+     "selesai_s": 0.948,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "year,",
+     "i": 2,
+     "mulai_s": 0.948,
+     "selesai_s": 1.231,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.231,
+     "selesai_s": 1.533,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 4,
+     "mulai_s": 1.533,
+     "selesai_s": 2.158,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "broke",
+     "i": 5,
+     "mulai_s": 2.158,
+     "selesai_s": 2.48,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 2.61,
+     "selesai_s": 2.882,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 7,
+     "mulai_s": 2.882,
+     "selesai_s": 3.154,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "armies",
+     "i": 8,
+     "mulai_s": 3.154,
+     "selesai_s": 3.681,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 9,
+     "mulai_s": 3.681,
+     "selesai_s": 3.953,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "plundered",
+     "i": 10,
+     "mulai_s": 3.953,
+     "selesai_s": 4.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 4.77,
+     "selesai_s": 5.042,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "north.",
+     "i": 12,
+     "mulai_s": 5.042,
+     "selesai_s": 5.35,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u014",
+   "id_baris": "B17-13",
+   "babak": "BABAK III",
+   "teks_kanon": "In 1213, a Jin general murdered Yongji. Yongji was the emperor Genghis Khan had refused to bow to.",
+   "teks_tts": "In 1213, a Jin general murdered Yongji. Yongji was the emperor Genghis Khan had refused to bow to.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-13.mp3",
+   "sha256": "241fc0576414a67ae629794adf7803ea493d48286a8d49974d8790633ac21131",
+   "durasi_dtk": 9.008,
+   "onset_dtk": 0.095,
+   "offset_dtk": 8.929,
+   "rms_dbfs": -20.9,
+   "peak_dbfs": -2.01,
+   "kata_kanon": 18,
+   "kata_tts": 18,
+   "pace": 1.998,
+   "laju_naskah": 1.998,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.345,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1213,",
+     "i": 1,
+     "mulai_s": 0.345,
+     "selesai_s": 1.534,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 2,
+     "mulai_s": 1.534,
+     "selesai_s": 1.771,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 3,
+     "mulai_s": 1.771,
+     "selesai_s": 2.045,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "general",
+     "i": 4,
+     "mulai_s": 2.045,
+     "selesai_s": 2.829,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "murdered",
+     "i": 5,
+     "mulai_s": 2.829,
+     "selesai_s": 3.631,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Yongji.",
+     "i": 6,
+     "mulai_s": 3.631,
+     "selesai_s": 4.16,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Yongji",
+     "i": 7,
+     "mulai_s": 4.44,
+     "selesai_s": 4.953,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 8,
+     "mulai_s": 4.953,
+     "selesai_s": 5.218,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 5.218,
+     "selesai_s": 5.483,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor",
+     "i": 10,
+     "mulai_s": 5.483,
+     "selesai_s": 6.244,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Genghis",
+     "i": 11,
+     "mulai_s": 6.244,
+     "selesai_s": 6.791,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan",
+     "i": 12,
+     "mulai_s": 6.791,
+     "selesai_s": 7.074,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 13,
+     "mulai_s": 7.074,
+     "selesai_s": 7.339,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused",
+     "i": 14,
+     "mulai_s": 7.339,
+     "selesai_s": 8.099,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 15,
+     "mulai_s": 8.099,
+     "selesai_s": 8.347,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bow",
+     "i": 16,
+     "mulai_s": 8.347,
+     "selesai_s": 8.612,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to.",
+     "i": 17,
+     "mulai_s": 8.612,
+     "selesai_s": 8.86,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u015",
+   "id_baris": "B17-14",
+   "babak": "BABAK III",
+   "teks_kanon": "In 1214, the Mongols reached Zhongdu, the Jin capital. The next emperor, Xuanzong, offered gold, silk, and Yongji's daughter for peace.",
+   "teks_tts": "In 1214, the Mongols reached Zhongdu, the Jin capital. The next emperor, Xuanzong, offered gold, silk, and Yongji's daughter for peace.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-14.mp3",
+   "sha256": "ce754c45ca343ca278c09239f43f7eca59d7aa659e966e09546694ccc8e7a2d1",
+   "durasi_dtk": 12.054,
+   "onset_dtk": 0.09,
+   "offset_dtk": 11.939,
+   "rms_dbfs": -20.85,
+   "peak_dbfs": -1.78,
+   "kata_kanon": 21,
+   "kata_tts": 21,
+   "pace": 1.742,
+   "laju_naskah": 1.742,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.352,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1214,",
+     "i": 1,
+     "mulai_s": 0.352,
+     "selesai_s": 1.57,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.69,
+     "selesai_s": 1.976,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 3,
+     "mulai_s": 1.976,
+     "selesai_s": 2.567,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reached",
+     "i": 4,
+     "mulai_s": 2.567,
+     "selesai_s": 3.139,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zhongdu,",
+     "i": 5,
+     "mulai_s": 3.139,
+     "selesai_s": 3.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 3.9,
+     "selesai_s": 4.144,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 7,
+     "mulai_s": 4.144,
+     "selesai_s": 4.389,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "capital.",
+     "i": 8,
+     "mulai_s": 4.389,
+     "selesai_s": 5.09,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 9,
+     "mulai_s": 5.63,
+     "selesai_s": 5.9,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "next",
+     "i": 10,
+     "mulai_s": 5.9,
+     "selesai_s": 6.188,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor,",
+     "i": 11,
+     "mulai_s": 6.188,
+     "selesai_s": 6.962,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Xuanzong,",
+     "i": 12,
+     "mulai_s": 6.962,
+     "selesai_s": 7.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offered",
+     "i": 13,
+     "mulai_s": 7.94,
+     "selesai_s": 8.884,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gold,",
+     "i": 14,
+     "mulai_s": 8.884,
+     "selesai_s": 9.235,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "silk,",
+     "i": 15,
+     "mulai_s": 9.235,
+     "selesai_s": 9.585,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 16,
+     "mulai_s": 9.585,
+     "selesai_s": 9.914,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Yongji's",
+     "i": 17,
+     "mulai_s": 9.914,
+     "selesai_s": 10.572,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "daughter",
+     "i": 18,
+     "mulai_s": 10.572,
+     "selesai_s": 11.252,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 19,
+     "mulai_s": 11.252,
+     "selesai_s": 11.581,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "peace.",
+     "i": 20,
+     "mulai_s": 11.581,
+     "selesai_s": 11.91,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u016",
+   "id_baris": "B17-15",
+   "babak": "BABAK III",
+   "teks_kanon": "Then Xuanzong moved his court south to Kaifeng, the old Song capital, out of Mongol reach. Genghis Khan called it a betrayal of the peace, and revolts near Zhongdu gave him his opening to return.",
+   "teks_tts": "Then Xuanzong moved his court south to Kaifeng, the old Song capital, out of Mongol reach. Genghis Khan called it a betrayal of the peace, and revolts near Zhongdu gave him his opening to return.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-15.mp3",
+   "sha256": "82040f0e0cc91c5ae74f0893fc7129a9e97de493d9a3bccddf78c75742d96332",
+   "durasi_dtk": 14.736,
+   "onset_dtk": 0.078,
+   "offset_dtk": 14.608,
+   "rms_dbfs": -20.93,
+   "peak_dbfs": -1.16,
+   "kata_kanon": 35,
+   "kata_tts": 35,
+   "pace": 2.375,
+   "laju_naskah": 2.375,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Then",
+     "i": 0,
+     "mulai_s": 0.07,
+     "selesai_s": 0.424,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Xuanzong",
+     "i": 1,
+     "mulai_s": 0.424,
+     "selesai_s": 1.111,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "moved",
+     "i": 2,
+     "mulai_s": 1.111,
+     "selesai_s": 1.754,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 3,
+     "mulai_s": 1.754,
+     "selesai_s": 2.086,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "court",
+     "i": 4,
+     "mulai_s": 2.086,
+     "selesai_s": 2.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "south",
+     "i": 5,
+     "mulai_s": 2.44,
+     "selesai_s": 2.794,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 6,
+     "mulai_s": 2.794,
+     "selesai_s": 3.105,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaifeng,",
+     "i": 7,
+     "mulai_s": 3.105,
+     "selesai_s": 3.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 3.91,
+     "selesai_s": 4.134,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "old",
+     "i": 9,
+     "mulai_s": 4.134,
+     "selesai_s": 4.358,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Song",
+     "i": 10,
+     "mulai_s": 4.358,
+     "selesai_s": 4.597,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "capital,",
+     "i": 11,
+     "mulai_s": 4.597,
+     "selesai_s": 5.24,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "out",
+     "i": 12,
+     "mulai_s": 5.36,
+     "selesai_s": 5.631,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 13,
+     "mulai_s": 5.631,
+     "selesai_s": 5.902,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 14,
+     "mulai_s": 5.902,
+     "selesai_s": 6.481,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reach.",
+     "i": 15,
+     "mulai_s": 6.481,
+     "selesai_s": 6.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Genghis",
+     "i": 16,
+     "mulai_s": 7.37,
+     "selesai_s": 7.918,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan",
+     "i": 17,
+     "mulai_s": 7.918,
+     "selesai_s": 8.201,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 18,
+     "mulai_s": 8.201,
+     "selesai_s": 8.732,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 19,
+     "mulai_s": 8.732,
+     "selesai_s": 8.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 20,
+     "mulai_s": 8.98,
+     "selesai_s": 9.21,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "betrayal",
+     "i": 21,
+     "mulai_s": 9.21,
+     "selesai_s": 9.741,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 22,
+     "mulai_s": 9.741,
+     "selesai_s": 9.989,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 23,
+     "mulai_s": 9.989,
+     "selesai_s": 10.255,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "peace,",
+     "i": 24,
+     "mulai_s": 10.255,
+     "selesai_s": 10.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 25,
+     "mulai_s": 10.91,
+     "selesai_s": 11.156,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "revolts",
+     "i": 26,
+     "mulai_s": 11.156,
+     "selesai_s": 11.663,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "near",
+     "i": 27,
+     "mulai_s": 11.663,
+     "selesai_s": 11.909,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zhongdu",
+     "i": 28,
+     "mulai_s": 11.909,
+     "selesai_s": 12.416,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gave",
+     "i": 29,
+     "mulai_s": 12.416,
+     "selesai_s": 12.662,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 30,
+     "mulai_s": 12.662,
+     "selesai_s": 12.908,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 31,
+     "mulai_s": 12.908,
+     "selesai_s": 13.154,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "opening",
+     "i": 32,
+     "mulai_s": 13.154,
+     "selesai_s": 13.859,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 33,
+     "mulai_s": 13.859,
+     "selesai_s": 14.089,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "return.",
+     "i": 34,
+     "mulai_s": 14.089,
+     "selesai_s": 14.58,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u017",
+   "id_baris": "B17-16",
+   "babak": "BABAK III",
+   "teks_kanon": "At the end of May 1215, Zhongdu surrendered. Today, we call it Beijing.",
+   "teks_tts": "At the end of May 1215, Zhongdu surrendered. Today, we call it Beijing.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-16.mp3",
+   "sha256": "fd7a56eaecbfab82cf0870d180e30a941f2d746720a752d0e2eb130743d87cf1",
+   "durasi_dtk": 6.327,
+   "onset_dtk": 0.109,
+   "offset_dtk": 6.191,
+   "rms_dbfs": -22.4,
+   "peak_dbfs": -1.35,
+   "kata_kanon": 13,
+   "kata_tts": 13,
+   "pace": 2.055,
+   "laju_naskah": 2.055,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "At",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.333,
+     "selesai_s": 0.571,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "end",
+     "i": 2,
+     "mulai_s": 0.571,
+     "selesai_s": 0.809,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 3,
+     "mulai_s": 0.809,
+     "selesai_s": 1.032,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "May",
+     "i": 4,
+     "mulai_s": 1.032,
+     "selesai_s": 1.254,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1215,",
+     "i": 5,
+     "mulai_s": 1.254,
+     "selesai_s": 2.29,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zhongdu",
+     "i": 6,
+     "mulai_s": 2.45,
+     "selesai_s": 2.891,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "surrendered.",
+     "i": 7,
+     "mulai_s": 2.891,
+     "selesai_s": 3.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Today,",
+     "i": 8,
+     "mulai_s": 4.17,
+     "selesai_s": 4.692,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "we",
+     "i": 9,
+     "mulai_s": 4.692,
+     "selesai_s": 4.953,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "call",
+     "i": 10,
+     "mulai_s": 4.953,
+     "selesai_s": 5.251,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 11,
+     "mulai_s": 5.251,
+     "selesai_s": 5.512,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Beijing.",
+     "i": 12,
+     "mulai_s": 5.512,
+     "selesai_s": 6.07,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u018",
+   "id_baris": "B17-17",
+   "babak": "BABAK III",
+   "teks_kanon": "Far to the south, the Song watched the Jin bleed. This was the same Jin who had beaten them only seven years before.",
+   "teks_tts": "Far to the south, the Song watched the Jin bleed. This was the same Jin who had beaten them only seven years before.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-17.mp3",
+   "sha256": "b49ed2d72bfe981df32062cd69f489963c809f0503eff23f0a9bf1f7fd838a4f",
+   "durasi_dtk": 8.554,
+   "onset_dtk": 0.046,
+   "offset_dtk": 8.462,
+   "rms_dbfs": -22.2,
+   "peak_dbfs": -1.74,
+   "kata_kanon": 23,
+   "kata_tts": 23,
+   "pace": 2.689,
+   "laju_naskah": 2.689,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Far",
+     "i": 0,
+     "mulai_s": 0.06,
+     "selesai_s": 0.411,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 1,
+     "mulai_s": 0.411,
+     "selesai_s": 0.739,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.739,
+     "selesai_s": 1.09,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "south,",
+     "i": 3,
+     "mulai_s": 1.09,
+     "selesai_s": 1.464,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 1.464,
+     "selesai_s": 1.815,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Song",
+     "i": 5,
+     "mulai_s": 1.815,
+     "selesai_s": 2.189,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "watched",
+     "i": 6,
+     "mulai_s": 2.189,
+     "selesai_s": 2.914,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 2.914,
+     "selesai_s": 3.265,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 8,
+     "mulai_s": 3.265,
+     "selesai_s": 3.616,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bleed.",
+     "i": 9,
+     "mulai_s": 3.616,
+     "selesai_s": 3.99,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "This",
+     "i": 10,
+     "mulai_s": 4.56,
+     "selesai_s": 4.806,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 11,
+     "mulai_s": 4.806,
+     "selesai_s": 5.037,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 5.037,
+     "selesai_s": 5.268,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "same",
+     "i": 13,
+     "mulai_s": 5.268,
+     "selesai_s": 5.499,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 14,
+     "mulai_s": 5.499,
+     "selesai_s": 5.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "who",
+     "i": 15,
+     "mulai_s": 5.73,
+     "selesai_s": 5.96,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 16,
+     "mulai_s": 5.96,
+     "selesai_s": 6.191,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "beaten",
+     "i": 17,
+     "mulai_s": 6.191,
+     "selesai_s": 6.638,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 18,
+     "mulai_s": 6.638,
+     "selesai_s": 6.884,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "only",
+     "i": 19,
+     "mulai_s": 6.884,
+     "selesai_s": 7.316,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "seven",
+     "i": 20,
+     "mulai_s": 7.316,
+     "selesai_s": 7.762,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years",
+     "i": 21,
+     "mulai_s": 7.762,
+     "selesai_s": 7.993,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "before.",
+     "i": 22,
+     "mulai_s": 7.993,
+     "selesai_s": 8.44,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u019",
+   "id_baris": "B17-18",
+   "babak": "BABAK III",
+   "teks_kanon": "Years later, the Song would join the Mongols to finish the Jin. Then the Mongols turned on the Song. Within half a century of joining them, the Song had fallen to the ally they had helped.",
+   "teks_tts": "Years later, the Song would join the Mongols to finish the Jin. Then the Mongols turned on the Song. Within half a century of joining them, the Song had fallen to the ally they had helped.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-18.mp3",
+   "sha256": "773b814c0f2ab94baef159544195583829a5bb15eabd9c235ef02d739f308d83",
+   "durasi_dtk": 13.418,
+   "onset_dtk": 0.109,
+   "offset_dtk": 13.33,
+   "rms_dbfs": -21.17,
+   "peak_dbfs": -1.24,
+   "kata_kanon": 36,
+   "kata_tts": 36,
+   "pace": 2.683,
+   "laju_naskah": 2.683,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Years",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.391,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "later,",
+     "i": 1,
+     "mulai_s": 0.391,
+     "selesai_s": 0.934,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.934,
+     "selesai_s": 1.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Song",
+     "i": 3,
+     "mulai_s": 1.215,
+     "selesai_s": 1.514,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 4,
+     "mulai_s": 1.514,
+     "selesai_s": 1.813,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "join",
+     "i": 5,
+     "mulai_s": 1.813,
+     "selesai_s": 2.094,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 2.094,
+     "selesai_s": 2.375,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 7,
+     "mulai_s": 2.375,
+     "selesai_s": 2.954,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 2.954,
+     "selesai_s": 3.217,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "finish",
+     "i": 9,
+     "mulai_s": 3.217,
+     "selesai_s": 3.778,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 10,
+     "mulai_s": 3.778,
+     "selesai_s": 4.059,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin.",
+     "i": 11,
+     "mulai_s": 4.059,
+     "selesai_s": 4.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Then",
+     "i": 12,
+     "mulai_s": 4.82,
+     "selesai_s": 5.127,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 13,
+     "mulai_s": 5.127,
+     "selesai_s": 5.415,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols",
+     "i": 14,
+     "mulai_s": 5.415,
+     "selesai_s": 6.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "turned",
+     "i": 15,
+     "mulai_s": 6.15,
+     "selesai_s": 6.59,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 16,
+     "mulai_s": 6.59,
+     "selesai_s": 6.796,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 17,
+     "mulai_s": 6.796,
+     "selesai_s": 7.016,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Song.",
+     "i": 18,
+     "mulai_s": 7.016,
+     "selesai_s": 7.25,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Within",
+     "i": 19,
+     "mulai_s": 7.79,
+     "selesai_s": 8.184,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "half",
+     "i": 20,
+     "mulai_s": 8.184,
+     "selesai_s": 8.394,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 21,
+     "mulai_s": 8.394,
+     "selesai_s": 8.566,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "century",
+     "i": 22,
+     "mulai_s": 8.566,
+     "selesai_s": 9.131,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 23,
+     "mulai_s": 9.131,
+     "selesai_s": 9.316,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "joining",
+     "i": 24,
+     "mulai_s": 9.316,
+     "selesai_s": 9.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them,",
+     "i": 25,
+     "mulai_s": 9.71,
+     "selesai_s": 9.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 26,
+     "mulai_s": 10.37,
+     "selesai_s": 10.598,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Song",
+     "i": 27,
+     "mulai_s": 10.598,
+     "selesai_s": 10.84,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 28,
+     "mulai_s": 10.84,
+     "selesai_s": 11.068,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fallen",
+     "i": 29,
+     "mulai_s": 11.068,
+     "selesai_s": 11.523,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 30,
+     "mulai_s": 11.523,
+     "selesai_s": 11.736,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 31,
+     "mulai_s": 11.736,
+     "selesai_s": 11.964,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ally",
+     "i": 32,
+     "mulai_s": 11.964,
+     "selesai_s": 12.389,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "they",
+     "i": 33,
+     "mulai_s": 12.389,
+     "selesai_s": 12.617,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 34,
+     "mulai_s": 12.617,
+     "selesai_s": 12.845,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "helped.",
+     "i": 35,
+     "mulai_s": 12.845,
+     "selesai_s": 13.3,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u020",
+   "id_baris": "B17-19",
+   "babak": "BABAK III",
+   "teks_kanon": "Back around 1215, a later Persian account says, a visitor came to Zhongdu: an envoy from Muhammad, shah of Khwarezm, far west. A shah was that land's ruler.",
+   "teks_tts": "Back around 1215, a later Persian account says, a visitor came to Zhongdu: an envoy from Muhammad, shah of Khwarezm, far west. A shah was that land's ruler.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-19.mp3",
+   "sha256": "9044c63327189d5183830a0b0b9af9ad73b52ef4a72b8198ee04530fbba1189c",
+   "durasi_dtk": 14.736,
+   "onset_dtk": 0.095,
+   "offset_dtk": 14.67,
+   "rms_dbfs": -21.22,
+   "peak_dbfs": -1.04,
+   "kata_kanon": 28,
+   "kata_tts": 28,
+   "pace": 1.9,
+   "laju_naskah": 1.9,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Back",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.392,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "around",
+     "i": 1,
+     "mulai_s": 0.392,
+     "selesai_s": 0.941,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1215,",
+     "i": 2,
+     "mulai_s": 0.941,
+     "selesai_s": 2.175,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 3,
+     "mulai_s": 2.175,
+     "selesai_s": 2.422,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "later",
+     "i": 4,
+     "mulai_s": 2.422,
+     "selesai_s": 2.971,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Persian",
+     "i": 5,
+     "mulai_s": 2.971,
+     "selesai_s": 3.539,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "account",
+     "i": 6,
+     "mulai_s": 3.539,
+     "selesai_s": 4.106,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "says,",
+     "i": 7,
+     "mulai_s": 4.106,
+     "selesai_s": 4.39,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 8,
+     "mulai_s": 4.89,
+     "selesai_s": 5.124,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "visitor",
+     "i": 9,
+     "mulai_s": 5.124,
+     "selesai_s": 5.895,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "came",
+     "i": 10,
+     "mulai_s": 5.895,
+     "selesai_s": 6.164,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 11,
+     "mulai_s": 6.164,
+     "selesai_s": 6.415,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zhongdu:",
+     "i": 12,
+     "mulai_s": 6.415,
+     "selesai_s": 6.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 13,
+     "mulai_s": 7.23,
+     "selesai_s": 7.5,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "envoy",
+     "i": 14,
+     "mulai_s": 7.62,
+     "selesai_s": 8.107,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 15,
+     "mulai_s": 8.107,
+     "selesai_s": 8.385,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Muhammad,",
+     "i": 16,
+     "mulai_s": 8.385,
+     "selesai_s": 9.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shah",
+     "i": 17,
+     "mulai_s": 9.31,
+     "selesai_s": 9.693,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 18,
+     "mulai_s": 9.693,
+     "selesai_s": 10.03,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khwarezm,",
+     "i": 19,
+     "mulai_s": 10.03,
+     "selesai_s": 10.797,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "far",
+     "i": 20,
+     "mulai_s": 10.797,
+     "selesai_s": 11.157,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "west.",
+     "i": 21,
+     "mulai_s": 11.157,
+     "selesai_s": 11.54,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "A",
+     "i": 22,
+     "mulai_s": 12.1,
+     "selesai_s": 12.408,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shah",
+     "i": 23,
+     "mulai_s": 12.408,
+     "selesai_s": 12.785,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 24,
+     "mulai_s": 12.785,
+     "selesai_s": 13.138,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 25,
+     "mulai_s": 13.138,
+     "selesai_s": 13.515,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land's",
+     "i": 26,
+     "mulai_s": 13.515,
+     "selesai_s": 13.915,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruler.",
+     "i": 27,
+     "mulai_s": 13.915,
+     "selesai_s": 14.6,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u021",
+   "id_baris": "B17-20",
+   "babak": "BABAK III",
+   "teks_kanon": "A Persian chronicler, writing decades later, says the envoy saw a white hill outside the city. He was told it was made of human bones. If it happened, the shah had been warned.",
+   "teks_tts": "A Persian chronicler, writing decades later, says the envoy saw a white hill outside the city. He was told it was made of human bones. If it happened, the shah had been warned.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B17-20.mp3",
+   "sha256": "3c51c9347c1ad9e34dcf86319d0400f4a80b997b809c25b4d90a12c5e4753942",
+   "durasi_dtk": 13.236,
+   "onset_dtk": 0.119,
+   "offset_dtk": 13.122,
+   "rms_dbfs": -22.31,
+   "peak_dbfs": -0.97,
+   "kata_kanon": 33,
+   "kata_tts": 33,
+   "pace": 2.493,
+   "laju_naskah": 2.493,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "A",
+     "i": 0,
+     "mulai_s": 0.12,
+     "selesai_s": 0.324,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Persian",
+     "i": 1,
+     "mulai_s": 0.324,
+     "selesai_s": 0.794,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chronicler,",
+     "i": 2,
+     "mulai_s": 0.794,
+     "selesai_s": 1.515,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "writing",
+     "i": 3,
+     "mulai_s": 1.515,
+     "selesai_s": 2.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "decades",
+     "i": 4,
+     "mulai_s": 2.15,
+     "selesai_s": 2.7,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "later,",
+     "i": 5,
+     "mulai_s": 2.7,
+     "selesai_s": 3.07,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "says",
+     "i": 6,
+     "mulai_s": 3.49,
+     "selesai_s": 3.757,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 3.757,
+     "selesai_s": 4.025,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "envoy",
+     "i": 8,
+     "mulai_s": 4.025,
+     "selesai_s": 4.525,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "saw",
+     "i": 9,
+     "mulai_s": 4.525,
+     "selesai_s": 4.793,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 10,
+     "mulai_s": 4.793,
+     "selesai_s": 5.025,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "white",
+     "i": 11,
+     "mulai_s": 5.025,
+     "selesai_s": 5.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "hill",
+     "i": 12,
+     "mulai_s": 5.31,
+     "selesai_s": 5.595,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "outside",
+     "i": 13,
+     "mulai_s": 5.595,
+     "selesai_s": 6.112,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 14,
+     "mulai_s": 6.112,
+     "selesai_s": 6.38,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city.",
+     "i": 15,
+     "mulai_s": 6.38,
+     "selesai_s": 6.88,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 16,
+     "mulai_s": 7.39,
+     "selesai_s": 7.608,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 17,
+     "mulai_s": 7.608,
+     "selesai_s": 7.84,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "told",
+     "i": 18,
+     "mulai_s": 7.84,
+     "selesai_s": 8.088,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 19,
+     "mulai_s": 8.088,
+     "selesai_s": 8.306,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 20,
+     "mulai_s": 8.306,
+     "selesai_s": 8.539,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "made",
+     "i": 21,
+     "mulai_s": 8.539,
+     "selesai_s": 8.772,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 22,
+     "mulai_s": 8.772,
+     "selesai_s": 8.989,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "human",
+     "i": 23,
+     "mulai_s": 8.989,
+     "selesai_s": 9.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bones.",
+     "i": 24,
+     "mulai_s": 9.44,
+     "selesai_s": 9.89,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "If",
+     "i": 25,
+     "mulai_s": 10.48,
+     "selesai_s": 10.701,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 26,
+     "mulai_s": 10.701,
+     "selesai_s": 10.922,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "happened,",
+     "i": 27,
+     "mulai_s": 10.922,
+     "selesai_s": 11.616,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 28,
+     "mulai_s": 11.616,
+     "selesai_s": 11.852,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shah",
+     "i": 29,
+     "mulai_s": 11.852,
+     "selesai_s": 12.104,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 30,
+     "mulai_s": 12.104,
+     "selesai_s": 12.341,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "been",
+     "i": 31,
+     "mulai_s": 12.341,
+     "selesai_s": 12.577,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "warned.",
+     "i": 32,
+     "mulai_s": 12.577,
+     "selesai_s": 13.05,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3322 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B10/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN9",
+  "B10-01",
+  "B10-02",
+  "B10-03",
+  "B10-04",
+  "B10-05",
+  "B10-06",
+  "B10-07",
+  "B10-08",
+  "B10-09",
+  "B10-10",
+  "B10-11",
+  "B10-12",
+  "B10-13",
+  "B10-14",
+  "B10-15",
+  "B10-16",
+  "B10-17"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 18,
+  "total_kata_kanon": 358,
+  "total_kata_tts": 358,
+  "total_durasi_dtk": 158.746,
+  "pace_agregat": 2.255,
+  "laju_naskah_agregat": 2.255,
+  "total_jeda_rancang_dtk": 3.6,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 162.346,
+  "estimasi_wpm_film_batas_atas": 132.3,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN9",
+   "babak": "BABAK II",
+   "teks_kanon": "Tamar kept what she built, and her kin kept Trebizond. John faced the same danger in the west, losing lands his family had held for generations.",
+   "teks_tts": "Tamar kept what she built, and her kin kept Trebizond. John faced the same danger in the west, losing lands his family had held for generations.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN9.mp3",
+   "sha256": "35cdb30c4165dc307308e1853c00512e67feaf51f1c311f8cc121f8c0e6cec2a",
+   "durasi_dtk": 10.281,
+   "onset_dtk": 0.09,
+   "offset_dtk": 10.194,
+   "rms_dbfs": -21.44,
+   "peak_dbfs": -1.05,
+   "kata_kanon": 26,
+   "kata_tts": 26,
+   "pace": 2.529,
+   "laju_naskah": 2.529,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Tamar",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.678,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kept",
+     "i": 1,
+     "mulai_s": 0.678,
+     "selesai_s": 0.996,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "what",
+     "i": 2,
+     "mulai_s": 0.996,
+     "selesai_s": 1.314,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "she",
+     "i": 3,
+     "mulai_s": 1.314,
+     "selesai_s": 1.612,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "built,",
+     "i": 4,
+     "mulai_s": 1.612,
+     "selesai_s": 1.93,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 5,
+     "mulai_s": 1.93,
+     "selesai_s": 2.229,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 6,
+     "mulai_s": 2.229,
+     "selesai_s": 2.528,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kin",
+     "i": 7,
+     "mulai_s": 2.528,
+     "selesai_s": 2.826,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kept",
+     "i": 8,
+     "mulai_s": 2.826,
+     "selesai_s": 3.144,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Trebizond.",
+     "i": 9,
+     "mulai_s": 3.144,
+     "selesai_s": 4.04,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John",
+     "i": 10,
+     "mulai_s": 4.6,
+     "selesai_s": 4.847,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "faced",
+     "i": 11,
+     "mulai_s": 4.847,
+     "selesai_s": 5.296,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 5.296,
+     "selesai_s": 5.528,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "same",
+     "i": 13,
+     "mulai_s": 5.528,
+     "selesai_s": 5.76,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "danger",
+     "i": 14,
+     "mulai_s": 5.76,
+     "selesai_s": 6.224,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 15,
+     "mulai_s": 6.224,
+     "selesai_s": 6.441,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 16,
+     "mulai_s": 6.441,
+     "selesai_s": 6.673,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "west,",
+     "i": 17,
+     "mulai_s": 6.673,
+     "selesai_s": 6.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "losing",
+     "i": 18,
+     "mulai_s": 7.07,
+     "selesai_s": 7.518,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 19,
+     "mulai_s": 7.518,
+     "selesai_s": 7.772,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 20,
+     "mulai_s": 7.772,
+     "selesai_s": 7.996,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "family",
+     "i": 21,
+     "mulai_s": 7.996,
+     "selesai_s": 8.625,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 22,
+     "mulai_s": 8.625,
+     "selesai_s": 8.849,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 23,
+     "mulai_s": 8.849,
+     "selesai_s": 9.088,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 24,
+     "mulai_s": 9.088,
+     "selesai_s": 9.312,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "generations.",
+     "i": 25,
+     "mulai_s": 9.312,
+     "selesai_s": 10.18,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B10-01",
+   "babak": "BABAK II",
+   "teks_kanon": "In the spring of 1204, Philip, king of France, was taking a second empire apart: the lands John held across the sea.",
+   "teks_tts": "In the spring of 1204, Philip, king of France, was taking a second empire apart: the lands John held across the sea.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-01.mp3",
+   "sha256": "ad1a090af14f6a17b5d6292bcc94eaf2e56c00c32d3e58f0420fc47de0a5a441",
+   "durasi_dtk": 9.463,
+   "onset_dtk": 0.117,
+   "offset_dtk": 9.363,
+   "rms_dbfs": -20.94,
+   "peak_dbfs": -2.88,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.325,
+   "laju_naskah": 2.325,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.34,
+     "selesai_s": 0.586,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "spring",
+     "i": 2,
+     "mulai_s": 0.586,
+     "selesai_s": 0.88,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 3,
+     "mulai_s": 0.88,
+     "selesai_s": 1.109,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 4,
+     "mulai_s": 1.109,
+     "selesai_s": 2.178,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Philip,",
+     "i": 5,
+     "mulai_s": 2.178,
+     "selesai_s": 2.67,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "king",
+     "i": 6,
+     "mulai_s": 2.85,
+     "selesai_s": 3.136,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 7,
+     "mulai_s": 3.136,
+     "selesai_s": 3.387,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "France,",
+     "i": 8,
+     "mulai_s": 3.387,
+     "selesai_s": 3.69,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 9,
+     "mulai_s": 4.1,
+     "selesai_s": 4.356,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "taking",
+     "i": 10,
+     "mulai_s": 4.356,
+     "selesai_s": 4.867,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 11,
+     "mulai_s": 4.867,
+     "selesai_s": 5.089,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "second",
+     "i": 12,
+     "mulai_s": 5.089,
+     "selesai_s": 5.601,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "empire",
+     "i": 13,
+     "mulai_s": 5.601,
+     "selesai_s": 6.095,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "apart:",
+     "i": 14,
+     "mulai_s": 6.095,
+     "selesai_s": 6.59,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 6.83,
+     "selesai_s": 7.133,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 16,
+     "mulai_s": 7.133,
+     "selesai_s": 7.475,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John",
+     "i": 17,
+     "mulai_s": 7.475,
+     "selesai_s": 7.797,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 18,
+     "mulai_s": 7.797,
+     "selesai_s": 8.119,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "across",
+     "i": 19,
+     "mulai_s": 8.119,
+     "selesai_s": 8.725,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 20,
+     "mulai_s": 8.725,
+     "selesai_s": 9.027,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sea.",
+     "i": 21,
+     "mulai_s": 9.027,
+     "selesai_s": 9.31,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B10-02",
+   "babak": "BABAK II",
+   "teks_kanon": "Eight months earlier, in August 1203, John tried to save Château Gaillard, his brother Richard's great castle, sending soldiers by road and food boats up the Seine.",
+   "teks_tts": "Eight months earlier, in August 1203, John tried to save Château Gaillard, his brother Richard's great castle, sending soldiers by road and food boats up the Seine.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-02.mp3",
+   "sha256": "b50c70593b8dfd6323c3b21419ac45d7ab49c5442d1af0e0a2897d785c24ba8c",
+   "durasi_dtk": 12.645,
+   "onset_dtk": 0.089,
+   "offset_dtk": 12.539,
+   "rms_dbfs": -20.69,
+   "peak_dbfs": -1.1,
+   "kata_kanon": 27,
+   "kata_tts": 27,
+   "pace": 2.135,
+   "laju_naskah": 2.135,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Eight",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.374,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "months",
+     "i": 1,
+     "mulai_s": 0.374,
+     "selesai_s": 0.692,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "earlier,",
+     "i": 2,
+     "mulai_s": 0.692,
+     "selesai_s": 1.208,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 3,
+     "mulai_s": 1.208,
+     "selesai_s": 1.457,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "August",
+     "i": 4,
+     "mulai_s": 1.457,
+     "selesai_s": 1.972,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1203,",
+     "i": 5,
+     "mulai_s": 1.972,
+     "selesai_s": 3.13,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John",
+     "i": 6,
+     "mulai_s": 3.55,
+     "selesai_s": 3.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tried",
+     "i": 7,
+     "mulai_s": 3.92,
+     "selesai_s": 4.29,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 4.29,
+     "selesai_s": 4.615,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "save",
+     "i": 9,
+     "mulai_s": 4.615,
+     "selesai_s": 4.962,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Château",
+     "i": 10,
+     "mulai_s": 4.962,
+     "selesai_s": 5.332,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Gaillard,",
+     "i": 11,
+     "mulai_s": 5.332,
+     "selesai_s": 6.05,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 12,
+     "mulai_s": 6.2,
+     "selesai_s": 6.466,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother",
+     "i": 13,
+     "mulai_s": 6.466,
+     "selesai_s": 7.016,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Richard's",
+     "i": 14,
+     "mulai_s": 7.016,
+     "selesai_s": 7.584,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 15,
+     "mulai_s": 7.584,
+     "selesai_s": 7.867,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "castle,",
+     "i": 16,
+     "mulai_s": 7.867,
+     "selesai_s": 8.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sending",
+     "i": 17,
+     "mulai_s": 8.87,
+     "selesai_s": 9.491,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "soldiers",
+     "i": 18,
+     "mulai_s": 9.491,
+     "selesai_s": 10.113,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 19,
+     "mulai_s": 10.113,
+     "selesai_s": 10.394,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "road",
+     "i": 20,
+     "mulai_s": 10.394,
+     "selesai_s": 10.695,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 21,
+     "mulai_s": 10.695,
+     "selesai_s": 10.996,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "food",
+     "i": 22,
+     "mulai_s": 10.996,
+     "selesai_s": 11.297,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "boats",
+     "i": 23,
+     "mulai_s": 11.297,
+     "selesai_s": 11.617,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "up",
+     "i": 24,
+     "mulai_s": 11.617,
+     "selesai_s": 11.898,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 25,
+     "mulai_s": 11.898,
+     "selesai_s": 12.199,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Seine.",
+     "i": 26,
+     "mulai_s": 12.199,
+     "selesai_s": 12.5,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B10-03",
+   "babak": "BABAK II",
+   "teks_kanon": "The tide held the boats back. The French beat his soldiers first, and his boats after.",
+   "teks_tts": "The tide held the boats back. The French beat his soldiers first, and his boats after.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-03.mp3",
+   "sha256": "b404a8e534f027d0185afc847a99a30578612327ea23f6f6a16338e88d934b71",
+   "durasi_dtk": 6.418,
+   "onset_dtk": 0.085,
+   "offset_dtk": 6.307,
+   "rms_dbfs": -21.04,
+   "peak_dbfs": -1.78,
+   "kata_kanon": 16,
+   "kata_tts": 16,
+   "pace": 2.493,
+   "laju_naskah": 2.493,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.379,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tide",
+     "i": 1,
+     "mulai_s": 0.379,
+     "selesai_s": 0.668,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 2,
+     "mulai_s": 0.668,
+     "selesai_s": 0.976,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 0.976,
+     "selesai_s": 1.264,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "boats",
+     "i": 4,
+     "mulai_s": 1.264,
+     "selesai_s": 1.572,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "back.",
+     "i": 5,
+     "mulai_s": 1.572,
+     "selesai_s": 1.88,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 6,
+     "mulai_s": 2.21,
+     "selesai_s": 2.513,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "French",
+     "i": 7,
+     "mulai_s": 2.513,
+     "selesai_s": 2.875,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "beat",
+     "i": 8,
+     "mulai_s": 2.875,
+     "selesai_s": 3.178,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 9,
+     "mulai_s": 3.178,
+     "selesai_s": 3.482,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "soldiers",
+     "i": 10,
+     "mulai_s": 3.482,
+     "selesai_s": 4.107,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first,",
+     "i": 11,
+     "mulai_s": 4.107,
+     "selesai_s": 4.45,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 12,
+     "mulai_s": 4.82,
+     "selesai_s": 5.11,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 13,
+     "mulai_s": 5.11,
+     "selesai_s": 5.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "boats",
+     "i": 14,
+     "mulai_s": 5.4,
+     "selesai_s": 5.709,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "after.",
+     "i": 15,
+     "mulai_s": 5.709,
+     "selesai_s": 6.27,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B10-04",
+   "babak": "BABAK II",
+   "teks_kanon": "John had added a chapel to the castle. A French chronicle says Philip's soldiers climbed in through its window.",
+   "teks_tts": "John had added a chapel to the castle. A French chronicle says Philip's soldiers climbed in through its window.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-04.mp3",
+   "sha256": "39370034e19629fc0187f1aa1e5d1a7380fe80599cca235509577fff77e7be19",
+   "durasi_dtk": 7.827,
+   "onset_dtk": 0.082,
+   "offset_dtk": 7.717,
+   "rms_dbfs": -21.8,
+   "peak_dbfs": -1.09,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 2.427,
+   "laju_naskah": 2.427,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "John",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.353,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 1,
+     "mulai_s": 0.353,
+     "selesai_s": 0.609,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "added",
+     "i": 2,
+     "mulai_s": 0.609,
+     "selesai_s": 1.106,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 3,
+     "mulai_s": 1.106,
+     "selesai_s": 1.328,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chapel",
+     "i": 4,
+     "mulai_s": 1.328,
+     "selesai_s": 1.841,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 5,
+     "mulai_s": 1.841,
+     "selesai_s": 2.081,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 2.081,
+     "selesai_s": 2.337,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "castle.",
+     "i": 7,
+     "mulai_s": 2.337,
+     "selesai_s": 2.85,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "A",
+     "i": 8,
+     "mulai_s": 3.32,
+     "selesai_s": 3.538,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "French",
+     "i": 9,
+     "mulai_s": 3.538,
+     "selesai_s": 3.839,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chronicle",
+     "i": 10,
+     "mulai_s": 3.839,
+     "selesai_s": 4.592,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "says",
+     "i": 11,
+     "mulai_s": 4.592,
+     "selesai_s": 4.843,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Philip's",
+     "i": 12,
+     "mulai_s": 4.843,
+     "selesai_s": 5.361,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "soldiers",
+     "i": 13,
+     "mulai_s": 5.361,
+     "selesai_s": 5.88,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "climbed",
+     "i": 14,
+     "mulai_s": 6.02,
+     "selesai_s": 6.491,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 15,
+     "mulai_s": 6.491,
+     "selesai_s": 6.704,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "through",
+     "i": 16,
+     "mulai_s": 6.704,
+     "selesai_s": 6.976,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "its",
+     "i": 17,
+     "mulai_s": 6.976,
+     "selesai_s": 7.204,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "window.",
+     "i": 18,
+     "mulai_s": 7.204,
+     "selesai_s": 7.66,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B10-05",
+   "babak": "BABAK II",
+   "teks_kanon": "In March 1204, Château Gaillard fell. The road to Rouen, Normandy's chief city, lay open.",
+   "teks_tts": "In March 1204, Château Gaillard fell. The road to Rouen, Normandy's chief city, lay open.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-05.mp3",
+   "sha256": "3a63e7fd99fdc53a3087118542cf30c105d0c0b08af4ebc6ae7fb3a57edee6c8",
+   "durasi_dtk": 7.918,
+   "onset_dtk": 0.091,
+   "offset_dtk": 7.808,
+   "rms_dbfs": -21.48,
+   "peak_dbfs": -3.3,
+   "kata_kanon": 15,
+   "kata_tts": 15,
+   "pace": 1.894,
+   "laju_naskah": 1.894,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.38,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "March",
+     "i": 1,
+     "mulai_s": 0.38,
+     "selesai_s": 0.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 2,
+     "mulai_s": 0.73,
+     "selesai_s": 2.079,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Château",
+     "i": 3,
+     "mulai_s": 2.079,
+     "selesai_s": 2.409,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Gaillard",
+     "i": 4,
+     "mulai_s": 2.409,
+     "selesai_s": 3.05,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fell.",
+     "i": 5,
+     "mulai_s": 3.05,
+     "selesai_s": 3.38,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 6,
+     "mulai_s": 3.94,
+     "selesai_s": 4.263,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "road",
+     "i": 7,
+     "mulai_s": 4.263,
+     "selesai_s": 4.586,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 4.586,
+     "selesai_s": 4.887,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Rouen,",
+     "i": 9,
+     "mulai_s": 4.887,
+     "selesai_s": 5.21,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Normandy's",
+     "i": 10,
+     "mulai_s": 5.34,
+     "selesai_s": 6.022,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chief",
+     "i": 11,
+     "mulai_s": 6.022,
+     "selesai_s": 6.265,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city,",
+     "i": 12,
+     "mulai_s": 6.265,
+     "selesai_s": 6.69,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lay",
+     "i": 13,
+     "mulai_s": 6.89,
+     "selesai_s": 7.18,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "open.",
+     "i": 14,
+     "mulai_s": 7.31,
+     "selesai_s": 7.78,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B10-06",
+   "babak": "BABAK II",
+   "teks_kanon": "At the turn of April 1204, days before Constantinople fell, John's mother Eleanor of Aquitaine died. She had held his southern lands, and once Mirebeau against Arthur.",
+   "teks_tts": "At the turn of April 1204, days before Constantinople fell, John's mother Eleanor of Aquitaine died. She had held his southern lands, and once Mirebeau against Arthur.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-06.mp3",
+   "sha256": "a4c93e69d3c1d036405f79b260c427270d53218092146f5c22becf0b3441c421",
+   "durasi_dtk": 12.736,
+   "onset_dtk": 0.091,
+   "offset_dtk": 12.602,
+   "rms_dbfs": -21.53,
+   "peak_dbfs": -2.8,
+   "kata_kanon": 27,
+   "kata_tts": 27,
+   "pace": 2.12,
+   "laju_naskah": 2.12,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "At",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.302,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.302,
+     "selesai_s": 0.518,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "turn",
+     "i": 2,
+     "mulai_s": 0.518,
+     "selesai_s": 0.749,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 3,
+     "mulai_s": 0.749,
+     "selesai_s": 0.951,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "April",
+     "i": 4,
+     "mulai_s": 0.951,
+     "selesai_s": 1.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 5,
+     "mulai_s": 1.37,
+     "selesai_s": 2.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "days",
+     "i": 6,
+     "mulai_s": 2.52,
+     "selesai_s": 2.74,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "before",
+     "i": 7,
+     "mulai_s": 2.74,
+     "selesai_s": 3.167,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 8,
+     "mulai_s": 3.167,
+     "selesai_s": 4.255,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fell,",
+     "i": 9,
+     "mulai_s": 4.255,
+     "selesai_s": 4.49,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John's",
+     "i": 10,
+     "mulai_s": 4.96,
+     "selesai_s": 5.296,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "mother",
+     "i": 11,
+     "mulai_s": 5.296,
+     "selesai_s": 5.89,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Eleanor",
+     "i": 12,
+     "mulai_s": 6.03,
+     "selesai_s": 6.714,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 13,
+     "mulai_s": 6.714,
+     "selesai_s": 6.942,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Aquitaine",
+     "i": 14,
+     "mulai_s": 6.942,
+     "selesai_s": 7.626,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "died.",
+     "i": 15,
+     "mulai_s": 7.626,
+     "selesai_s": 7.87,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "She",
+     "i": 16,
+     "mulai_s": 8.4,
+     "selesai_s": 8.696,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 17,
+     "mulai_s": 8.696,
+     "selesai_s": 8.992,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 18,
+     "mulai_s": 8.992,
+     "selesai_s": 9.308,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 19,
+     "mulai_s": 9.308,
+     "selesai_s": 9.604,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "southern",
+     "i": 20,
+     "mulai_s": 9.604,
+     "selesai_s": 10.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands,",
+     "i": 21,
+     "mulai_s": 10.215,
+     "selesai_s": 10.55,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 22,
+     "mulai_s": 10.69,
+     "selesai_s": 10.902,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 23,
+     "mulai_s": 10.902,
+     "selesai_s": 11.115,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mirebeau",
+     "i": 24,
+     "mulai_s": 11.115,
+     "selesai_s": 11.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "against",
+     "i": 25,
+     "mulai_s": 11.71,
+     "selesai_s": 12.135,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Arthur.",
+     "i": 26,
+     "mulai_s": 12.135,
+     "selesai_s": 12.56,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B10-07",
+   "babak": "BABAK II",
+   "teks_kanon": "Without her, John began to lose Poitou, part of her own inheritance, which she had held for him. His parents' lands were splitting at both ends.",
+   "teks_tts": "Without her, John began to lose Poitou, part of her own inheritance, which she had held for him. His parents' lands were splitting at both ends.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-07.mp3",
+   "sha256": "ca2c738ccfc379e8e6693b9b885cb9f969755697c72f98a28d874710ef3db9e8",
+   "durasi_dtk": 10.463,
+   "onset_dtk": 0.085,
+   "offset_dtk": 10.34,
+   "rms_dbfs": -21.96,
+   "peak_dbfs": -2.83,
+   "kata_kanon": 26,
+   "kata_tts": 26,
+   "pace": 2.485,
+   "laju_naskah": 2.485,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Without",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.759,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her,",
+     "i": 1,
+     "mulai_s": 0.759,
+     "selesai_s": 1.088,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John",
+     "i": 2,
+     "mulai_s": 1.088,
+     "selesai_s": 1.439,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "began",
+     "i": 3,
+     "mulai_s": 1.439,
+     "selesai_s": 2.077,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 4,
+     "mulai_s": 2.077,
+     "selesai_s": 2.385,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lose",
+     "i": 5,
+     "mulai_s": 2.385,
+     "selesai_s": 2.714,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Poitou,",
+     "i": 6,
+     "mulai_s": 2.714,
+     "selesai_s": 3.33,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "part",
+     "i": 7,
+     "mulai_s": 3.53,
+     "selesai_s": 3.766,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 8,
+     "mulai_s": 3.766,
+     "selesai_s": 3.972,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 9,
+     "mulai_s": 3.972,
+     "selesai_s": 4.193,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own",
+     "i": 10,
+     "mulai_s": 4.193,
+     "selesai_s": 4.414,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "inheritance,",
+     "i": 11,
+     "mulai_s": 4.414,
+     "selesai_s": 5.27,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "which",
+     "i": 12,
+     "mulai_s": 5.27,
+     "selesai_s": 5.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "she",
+     "i": 13,
+     "mulai_s": 5.52,
+     "selesai_s": 5.741,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 14,
+     "mulai_s": 5.741,
+     "selesai_s": 5.962,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 15,
+     "mulai_s": 5.962,
+     "selesai_s": 6.198,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 16,
+     "mulai_s": 6.198,
+     "selesai_s": 6.419,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him.",
+     "i": 17,
+     "mulai_s": 6.419,
+     "selesai_s": 6.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "His",
+     "i": 18,
+     "mulai_s": 7.3,
+     "selesai_s": 7.587,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "parents'",
+     "i": 19,
+     "mulai_s": 7.587,
+     "selesai_s": 8.179,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 20,
+     "mulai_s": 8.179,
+     "selesai_s": 8.504,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 21,
+     "mulai_s": 8.504,
+     "selesai_s": 8.791,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "splitting",
+     "i": 22,
+     "mulai_s": 8.791,
+     "selesai_s": 9.421,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 23,
+     "mulai_s": 9.421,
+     "selesai_s": 9.689,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "both",
+     "i": 24,
+     "mulai_s": 9.689,
+     "selesai_s": 9.994,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ends.",
+     "i": 25,
+     "mulai_s": 9.994,
+     "selesai_s": 10.3,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B10-08",
+   "babak": "BABAK II",
+   "teks_kanon": "In June, Rouen surrendered. Normandy belonged to Philip now, cut off from England.",
+   "teks_tts": "In June, Rouen surrendered. Normandy belonged to Philip now, cut off from England.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-08.mp3",
+   "sha256": "35f4e3f6be2c49e661feccfa6613ca92c971a0597af936e929342ff70b6c27be",
+   "durasi_dtk": 6.554,
+   "onset_dtk": 0.09,
+   "offset_dtk": 6.418,
+   "rms_dbfs": -21.45,
+   "peak_dbfs": -1.29,
+   "kata_kanon": 13,
+   "kata_tts": 13,
+   "pace": 1.984,
+   "laju_naskah": 1.984,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.416,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "June,",
+     "i": 1,
+     "mulai_s": 0.416,
+     "selesai_s": 0.753,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Rouen",
+     "i": 2,
+     "mulai_s": 0.753,
+     "selesai_s": 1.091,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "surrendered.",
+     "i": 3,
+     "mulai_s": 1.091,
+     "selesai_s": 2.42,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Normandy",
+     "i": 4,
+     "mulai_s": 2.78,
+     "selesai_s": 3.362,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "belonged",
+     "i": 5,
+     "mulai_s": 3.362,
+     "selesai_s": 3.945,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 6,
+     "mulai_s": 3.945,
+     "selesai_s": 4.13,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Philip",
+     "i": 7,
+     "mulai_s": 4.26,
+     "selesai_s": 4.707,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "now,",
+     "i": 8,
+     "mulai_s": 4.707,
+     "selesai_s": 4.93,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "cut",
+     "i": 9,
+     "mulai_s": 5.24,
+     "selesai_s": 5.464,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "off",
+     "i": 10,
+     "mulai_s": 5.464,
+     "selesai_s": 5.688,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 11,
+     "mulai_s": 5.688,
+     "selesai_s": 5.927,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "England.",
+     "i": 12,
+     "mulai_s": 5.927,
+     "selesai_s": 6.39,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "B10-09",
+   "babak": "BABAK II",
+   "teks_kanon": "Philip needed no single great battle. He used the law first, declaring John's French lands forfeit. Then he took the land town by town, castle by castle.",
+   "teks_tts": "Philip needed no single great battle. He used the law first, declaring John's French lands forfeit. Then he took the land town by town, castle by castle.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-09.mp3",
+   "sha256": "07b90c1d51b59fb6d4a2f713f5c2be3f25d6fd96e045bb518f0610d3fefa086b",
+   "durasi_dtk": 11.554,
+   "onset_dtk": 0.079,
+   "offset_dtk": 11.469,
+   "rms_dbfs": -22.25,
+   "peak_dbfs": -1.9,
+   "kata_kanon": 27,
+   "kata_tts": 27,
+   "pace": 2.337,
+   "laju_naskah": 2.337,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Philip",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.615,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "needed",
+     "i": 1,
+     "mulai_s": 0.615,
+     "selesai_s": 1.104,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 2,
+     "mulai_s": 1.104,
+     "selesai_s": 1.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "single",
+     "i": 3,
+     "mulai_s": 1.34,
+     "selesai_s": 1.846,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 4,
+     "mulai_s": 1.846,
+     "selesai_s": 2.115,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "battle.",
+     "i": 5,
+     "mulai_s": 2.115,
+     "selesai_s": 2.62,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 6,
+     "mulai_s": 2.95,
+     "selesai_s": 3.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "used",
+     "i": 7,
+     "mulai_s": 3.215,
+     "selesai_s": 3.745,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 3.745,
+     "selesai_s": 4.029,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "law",
+     "i": 9,
+     "mulai_s": 4.029,
+     "selesai_s": 4.312,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first,",
+     "i": 10,
+     "mulai_s": 4.312,
+     "selesai_s": 4.633,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "declaring",
+     "i": 11,
+     "mulai_s": 4.633,
+     "selesai_s": 5.483,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John's",
+     "i": 12,
+     "mulai_s": 5.483,
+     "selesai_s": 5.804,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "French",
+     "i": 13,
+     "mulai_s": 5.804,
+     "selesai_s": 6.143,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 14,
+     "mulai_s": 6.143,
+     "selesai_s": 6.463,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "forfeit.",
+     "i": 15,
+     "mulai_s": 6.463,
+     "selesai_s": 7.03,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Then",
+     "i": 16,
+     "mulai_s": 7.53,
+     "selesai_s": 7.803,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 17,
+     "mulai_s": 7.803,
+     "selesai_s": 8.043,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "took",
+     "i": 18,
+     "mulai_s": 8.043,
+     "selesai_s": 8.3,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 19,
+     "mulai_s": 8.3,
+     "selesai_s": 8.557,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land",
+     "i": 20,
+     "mulai_s": 8.557,
+     "selesai_s": 8.83,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "town",
+     "i": 21,
+     "mulai_s": 8.97,
+     "selesai_s": 9.296,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 22,
+     "mulai_s": 9.296,
+     "selesai_s": 9.583,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "town,",
+     "i": 23,
+     "mulai_s": 9.583,
+     "selesai_s": 9.909,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "castle",
+     "i": 24,
+     "mulai_s": 9.909,
+     "selesai_s": 10.521,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 25,
+     "mulai_s": 10.521,
+     "selesai_s": 10.808,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "castle.",
+     "i": 26,
+     "mulai_s": 10.808,
+     "selesai_s": 11.42,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u011",
+   "id_baris": "B10-10",
+   "babak": "BABAK II",
+   "teks_kanon": "Philip's own land had been a small ring around Paris. Now he was becoming France's king in fact.",
+   "teks_tts": "Philip's own land had been a small ring around Paris. Now he was becoming France's king in fact.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-10.mp3",
+   "sha256": "120b4218d23081a37fa62bfce1aeb9967ed2f9c88af2b21b8c5656fccaf21450",
+   "durasi_dtk": 7.827,
+   "onset_dtk": 0.067,
+   "offset_dtk": 7.719,
+   "rms_dbfs": -22.34,
+   "peak_dbfs": -1.23,
+   "kata_kanon": 18,
+   "kata_tts": 18,
+   "pace": 2.3,
+   "laju_naskah": 2.3,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Philip's",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.701,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own",
+     "i": 1,
+     "mulai_s": 0.701,
+     "selesai_s": 0.987,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land",
+     "i": 2,
+     "mulai_s": 0.987,
+     "selesai_s": 1.292,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 1.292,
+     "selesai_s": 1.579,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "been",
+     "i": 4,
+     "mulai_s": 1.579,
+     "selesai_s": 1.865,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 1.865,
+     "selesai_s": 2.114,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "small",
+     "i": 6,
+     "mulai_s": 2.114,
+     "selesai_s": 2.437,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ring",
+     "i": 7,
+     "mulai_s": 2.437,
+     "selesai_s": 2.742,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "around",
+     "i": 8,
+     "mulai_s": 2.742,
+     "selesai_s": 3.296,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Paris.",
+     "i": 9,
+     "mulai_s": 3.296,
+     "selesai_s": 3.85,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Now",
+     "i": 10,
+     "mulai_s": 4.4,
+     "selesai_s": 4.7,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 11,
+     "mulai_s": 4.7,
+     "selesai_s": 4.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 12,
+     "mulai_s": 4.98,
+     "selesai_s": 5.28,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "becoming",
+     "i": 13,
+     "mulai_s": 5.28,
+     "selesai_s": 6.161,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "France's",
+     "i": 14,
+     "mulai_s": 6.161,
+     "selesai_s": 6.78,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "king",
+     "i": 15,
+     "mulai_s": 6.78,
+     "selesai_s": 7.1,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 16,
+     "mulai_s": 7.1,
+     "selesai_s": 7.38,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fact.",
+     "i": 17,
+     "mulai_s": 7.38,
+     "selesai_s": 7.7,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u012",
+   "id_baris": "B10-11",
+   "babak": "BABAK II",
+   "teks_kanon": "Some lords now had two kings. William Marshal, one of John's leading barons, did homage to Philip for his Norman lands. He would not fight Philip for John.",
+   "teks_tts": "Some lords now had two kings. William Marshal, one of John's leading barons, did homage to Philip for his Norman lands. He would not fight Philip for John.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-11.mp3",
+   "sha256": "505cdafa0d7646ad73dc416eb56aa0408b9722af4eb0aa7666a9701c90b8578a",
+   "durasi_dtk": 12.054,
+   "onset_dtk": 0.111,
+   "offset_dtk": 11.951,
+   "rms_dbfs": -21.15,
+   "peak_dbfs": -1.78,
+   "kata_kanon": 28,
+   "kata_tts": 28,
+   "pace": 2.323,
+   "laju_naskah": 2.323,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Some",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.408,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lords",
+     "i": 1,
+     "mulai_s": 0.408,
+     "selesai_s": 0.744,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "now",
+     "i": 2,
+     "mulai_s": 0.744,
+     "selesai_s": 1.042,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 1.042,
+     "selesai_s": 1.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "two",
+     "i": 4,
+     "mulai_s": 1.46,
+     "selesai_s": 1.859,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kings.",
+     "i": 5,
+     "mulai_s": 1.859,
+     "selesai_s": 2.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "William",
+     "i": 6,
+     "mulai_s": 2.73,
+     "selesai_s": 3.301,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Marshal,",
+     "i": 7,
+     "mulai_s": 3.301,
+     "selesai_s": 3.891,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "one",
+     "i": 8,
+     "mulai_s": 3.891,
+     "selesai_s": 4.158,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 9,
+     "mulai_s": 4.158,
+     "selesai_s": 4.425,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John's",
+     "i": 10,
+     "mulai_s": 4.425,
+     "selesai_s": 4.748,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "leading",
+     "i": 11,
+     "mulai_s": 4.748,
+     "selesai_s": 5.319,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "barons,",
+     "i": 12,
+     "mulai_s": 5.319,
+     "selesai_s": 5.89,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "did",
+     "i": 13,
+     "mulai_s": 6.32,
+     "selesai_s": 6.576,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "homage",
+     "i": 14,
+     "mulai_s": 6.576,
+     "selesai_s": 7.072,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 15,
+     "mulai_s": 7.072,
+     "selesai_s": 7.312,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Philip",
+     "i": 16,
+     "mulai_s": 7.312,
+     "selesai_s": 7.825,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 17,
+     "mulai_s": 7.825,
+     "selesai_s": 8.081,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 18,
+     "mulai_s": 8.081,
+     "selesai_s": 8.337,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Norman",
+     "i": 19,
+     "mulai_s": 8.337,
+     "selesai_s": 8.85,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands.",
+     "i": 20,
+     "mulai_s": 8.85,
+     "selesai_s": 9.14,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 21,
+     "mulai_s": 9.55,
+     "selesai_s": 9.82,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 22,
+     "mulai_s": 9.82,
+     "selesai_s": 10.128,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 23,
+     "mulai_s": 10.128,
+     "selesai_s": 10.418,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fight",
+     "i": 24,
+     "mulai_s": 10.418,
+     "selesai_s": 10.744,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Philip",
+     "i": 25,
+     "mulai_s": 10.744,
+     "selesai_s": 11.323,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 26,
+     "mulai_s": 11.323,
+     "selesai_s": 11.612,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John.",
+     "i": 27,
+     "mulai_s": 11.612,
+     "selesai_s": 11.92,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u013",
+   "id_baris": "B10-12",
+   "babak": "BABAK II",
+   "teks_kanon": "In June 1205, John gathered a great fleet at Portsmouth, in England, to sail across and win Normandy back. His barons held back.",
+   "teks_tts": "In June 1205, John gathered a great fleet at Portsmouth, in England, to sail across and win Normandy back. His barons held back.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-12.mp3",
+   "sha256": "9b5cefdad611236fb38211ab4627f06418f1ca86e4e3fc074d1a3073db77a892",
+   "durasi_dtk": 10.69,
+   "onset_dtk": 0.09,
+   "offset_dtk": 10.625,
+   "rms_dbfs": -22.1,
+   "peak_dbfs": -3.6,
+   "kata_kanon": 23,
+   "kata_tts": 23,
+   "pace": 2.152,
+   "laju_naskah": 2.152,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.337,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "June",
+     "i": 1,
+     "mulai_s": 0.337,
+     "selesai_s": 0.602,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1205,",
+     "i": 2,
+     "mulai_s": 0.602,
+     "selesai_s": 1.752,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John",
+     "i": 3,
+     "mulai_s": 1.752,
+     "selesai_s": 2.034,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gathered",
+     "i": 4,
+     "mulai_s": 2.034,
+     "selesai_s": 2.81,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 2.93,
+     "selesai_s": 3.153,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 6,
+     "mulai_s": 3.153,
+     "selesai_s": 3.425,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fleet",
+     "i": 7,
+     "mulai_s": 3.425,
+     "selesai_s": 3.698,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 8,
+     "mulai_s": 3.698,
+     "selesai_s": 3.938,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Portsmouth,",
+     "i": 9,
+     "mulai_s": 3.938,
+     "selesai_s": 4.5,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 10,
+     "mulai_s": 4.65,
+     "selesai_s": 4.856,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "England,",
+     "i": 11,
+     "mulai_s": 4.856,
+     "selesai_s": 5.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 12,
+     "mulai_s": 5.71,
+     "selesai_s": 5.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sail",
+     "i": 13,
+     "mulai_s": 5.95,
+     "selesai_s": 6.207,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "across",
+     "i": 14,
+     "mulai_s": 6.207,
+     "selesai_s": 6.72,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 15,
+     "mulai_s": 6.72,
+     "selesai_s": 6.977,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "win",
+     "i": 16,
+     "mulai_s": 6.977,
+     "selesai_s": 7.233,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Normandy",
+     "i": 17,
+     "mulai_s": 7.233,
+     "selesai_s": 7.987,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "back.",
+     "i": 18,
+     "mulai_s": 7.987,
+     "selesai_s": 8.26,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "His",
+     "i": 19,
+     "mulai_s": 8.83,
+     "selesai_s": 9.161,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "barons",
+     "i": 20,
+     "mulai_s": 9.161,
+     "selesai_s": 9.824,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 21,
+     "mulai_s": 9.824,
+     "selesai_s": 10.177,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "back.",
+     "i": 22,
+     "mulai_s": 10.177,
+     "selesai_s": 10.53,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u014",
+   "id_baris": "B10-13",
+   "babak": "BABAK II",
+   "teks_kanon": "He sailed with few followers, then turned back.",
+   "teks_tts": "He sailed with few followers, then turned back.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-13.mp3",
+   "sha256": "624c8e07f54aea97a1b3840287b2d14ff96d1df7b3a6f31b24a8bc897f523739",
+   "durasi_dtk": 3.509,
+   "onset_dtk": 0.088,
+   "offset_dtk": 3.379,
+   "rms_dbfs": -21.35,
+   "peak_dbfs": -1.69,
+   "kata_kanon": 8,
+   "kata_tts": 8,
+   "pace": 2.28,
+   "laju_naskah": 2.28,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.342,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sailed",
+     "i": 1,
+     "mulai_s": 0.342,
+     "selesai_s": 0.863,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 2,
+     "mulai_s": 0.863,
+     "selesai_s": 1.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "few",
+     "i": 3,
+     "mulai_s": 1.15,
+     "selesai_s": 1.419,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "followers,",
+     "i": 4,
+     "mulai_s": 1.419,
+     "selesai_s": 2.227,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "then",
+     "i": 5,
+     "mulai_s": 2.227,
+     "selesai_s": 2.514,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "turned",
+     "i": 6,
+     "mulai_s": 2.514,
+     "selesai_s": 3.053,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "back.",
+     "i": 7,
+     "mulai_s": 3.053,
+     "selesai_s": 3.34,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u015",
+   "id_baris": "B10-14",
+   "babak": "BABAK II",
+   "teks_kanon": "John Lackland came home to a bill, and England would pay it.",
+   "teks_tts": "John Lackland came home to a bill, and England would pay it.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-14.mp3",
+   "sha256": "b6985fb2ff937eeba7d2654f6983245a856afcd497b4faa4dd4768b3ea10d270",
+   "durasi_dtk": 4.736,
+   "onset_dtk": 0.072,
+   "offset_dtk": 4.673,
+   "rms_dbfs": -21.72,
+   "peak_dbfs": -1.17,
+   "kata_kanon": 12,
+   "kata_tts": 12,
+   "pace": 2.534,
+   "laju_naskah": 2.534,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "John",
+     "i": 0,
+     "mulai_s": 0.07,
+     "selesai_s": 0.472,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Lackland",
+     "i": 1,
+     "mulai_s": 0.472,
+     "selesai_s": 1.275,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "came",
+     "i": 2,
+     "mulai_s": 1.275,
+     "selesai_s": 1.651,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "home",
+     "i": 3,
+     "mulai_s": 1.651,
+     "selesai_s": 2.028,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 4,
+     "mulai_s": 2.028,
+     "selesai_s": 2.381,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 2.381,
+     "selesai_s": 2.708,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bill,",
+     "i": 6,
+     "mulai_s": 2.708,
+     "selesai_s": 3.11,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 7,
+     "mulai_s": 3.28,
+     "selesai_s": 3.5,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "England",
+     "i": 8,
+     "mulai_s": 3.5,
+     "selesai_s": 3.954,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 9,
+     "mulai_s": 3.954,
+     "selesai_s": 4.189,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pay",
+     "i": 10,
+     "mulai_s": 4.189,
+     "selesai_s": 4.394,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 11,
+     "mulai_s": 4.394,
+     "selesai_s": 4.6,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u016",
+   "id_baris": "B10-15",
+   "babak": "BABAK II",
+   "teks_kanon": "He squeezed barons with heavy inheritance fees and fines. Across his reign, he demanded shield-money, payment instead of service, eleven times.",
+   "teks_tts": "He squeezed barons with heavy inheritance fees and fines. Across his reign, he demanded shield-money, payment instead of service, eleven times.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-15.mp3",
+   "sha256": "d31721178d71371229fb8281dfa5dca445aeb64a4fc034a58dc8affaa6d5d158",
+   "durasi_dtk": 11.372,
+   "onset_dtk": 0.09,
+   "offset_dtk": 11.25,
+   "rms_dbfs": -22.02,
+   "peak_dbfs": -1.27,
+   "kata_kanon": 21,
+   "kata_tts": 21,
+   "pace": 1.847,
+   "laju_naskah": 1.847,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.336,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "squeezed",
+     "i": 1,
+     "mulai_s": 0.336,
+     "selesai_s": 0.863,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "barons",
+     "i": 2,
+     "mulai_s": 0.863,
+     "selesai_s": 1.389,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 3,
+     "mulai_s": 1.389,
+     "selesai_s": 1.67,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "heavy",
+     "i": 4,
+     "mulai_s": 1.79,
+     "selesai_s": 2.289,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "inheritance",
+     "i": 5,
+     "mulai_s": 2.289,
+     "selesai_s": 3.321,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fees",
+     "i": 6,
+     "mulai_s": 3.321,
+     "selesai_s": 3.587,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 7,
+     "mulai_s": 3.587,
+     "selesai_s": 3.854,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fines.",
+     "i": 8,
+     "mulai_s": 3.854,
+     "selesai_s": 4.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Across",
+     "i": 9,
+     "mulai_s": 4.99,
+     "selesai_s": 5.504,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 10,
+     "mulai_s": 5.504,
+     "selesai_s": 5.761,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reign,",
+     "i": 11,
+     "mulai_s": 5.761,
+     "selesai_s": 6.035,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 12,
+     "mulai_s": 6.035,
+     "selesai_s": 6.275,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "demanded",
+     "i": 13,
+     "mulai_s": 6.275,
+     "selesai_s": 7.029,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shield-money,",
+     "i": 14,
+     "mulai_s": 7.029,
+     "selesai_s": 7.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "payment",
+     "i": 15,
+     "mulai_s": 8.17,
+     "selesai_s": 8.574,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "instead",
+     "i": 16,
+     "mulai_s": 8.574,
+     "selesai_s": 8.978,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 17,
+     "mulai_s": 8.978,
+     "selesai_s": 9.166,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "service,",
+     "i": 18,
+     "mulai_s": 9.166,
+     "selesai_s": 9.57,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "eleven",
+     "i": 19,
+     "mulai_s": 9.93,
+     "selesai_s": 10.699,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "times.",
+     "i": 20,
+     "mulai_s": 10.699,
+     "selesai_s": 11.23,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u017",
+   "id_baris": "B10-16",
+   "babak": "BABAK II",
+   "teks_kanon": "In effect, recovering Normandy was billed to the men who had held back from sailing for it.",
+   "teks_tts": "In effect, recovering Normandy was billed to the men who had held back from sailing for it.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-16.mp3",
+   "sha256": "1db9c08d0166939089f38d3a6e3eb4d013ff2103792cbfbb5d873ec00bdb2c31",
+   "durasi_dtk": 6.236,
+   "onset_dtk": 0.113,
+   "offset_dtk": 6.062,
+   "rms_dbfs": -20.38,
+   "peak_dbfs": -1.04,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 2.726,
+   "laju_naskah": 2.726,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "effect,",
+     "i": 1,
+     "mulai_s": 0.333,
+     "selesai_s": 0.812,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "recovering",
+     "i": 2,
+     "mulai_s": 0.812,
+     "selesai_s": 1.737,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Normandy",
+     "i": 3,
+     "mulai_s": 1.737,
+     "selesai_s": 2.438,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 4,
+     "mulai_s": 2.438,
+     "selesai_s": 2.677,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "billed",
+     "i": 5,
+     "mulai_s": 2.677,
+     "selesai_s": 3.156,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 6,
+     "mulai_s": 3.156,
+     "selesai_s": 3.379,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 3.379,
+     "selesai_s": 3.618,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "men",
+     "i": 8,
+     "mulai_s": 3.618,
+     "selesai_s": 3.857,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "who",
+     "i": 9,
+     "mulai_s": 3.857,
+     "selesai_s": 4.096,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 10,
+     "mulai_s": 4.096,
+     "selesai_s": 4.335,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 11,
+     "mulai_s": 4.335,
+     "selesai_s": 4.59,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "back",
+     "i": 12,
+     "mulai_s": 4.59,
+     "selesai_s": 4.845,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 13,
+     "mulai_s": 4.845,
+     "selesai_s": 5.099,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sailing",
+     "i": 14,
+     "mulai_s": 5.099,
+     "selesai_s": 5.577,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 15,
+     "mulai_s": 5.577,
+     "selesai_s": 5.817,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 16,
+     "mulai_s": 5.817,
+     "selesai_s": 6.04,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u018",
+   "id_baris": "B10-17",
+   "babak": "BABAK II",
+   "teks_kanon": "Then, in effect, the bill travelled downward, to towns, knights, and free tenants.",
+   "teks_tts": "Then, in effect, the bill travelled downward, to towns, knights, and free tenants.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B10-17.mp3",
+   "sha256": "489bf278481275890a6ba6590f983885d5b9e64508ccb024dfe348ce992a7e09",
+   "durasi_dtk": 6.463,
+   "onset_dtk": 0.086,
+   "offset_dtk": 6.353,
+   "rms_dbfs": -21.66,
+   "peak_dbfs": -2.16,
+   "kata_kanon": 13,
+   "kata_tts": 13,
+   "pace": 2.011,
+   "laju_naskah": 2.011,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Then,",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 1,
+     "mulai_s": 0.67,
+     "selesai_s": 0.96,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "effect,",
+     "i": 2,
+     "mulai_s": 0.96,
+     "selesai_s": 1.58,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.58,
+     "selesai_s": 1.89,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bill",
+     "i": 4,
+     "mulai_s": 1.89,
+     "selesai_s": 2.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "travelled",
+     "i": 5,
+     "mulai_s": 2.22,
+     "selesai_s": 3.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "downward,",
+     "i": 6,
+     "mulai_s": 3.34,
+     "selesai_s": 4.007,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 7,
+     "mulai_s": 4.007,
+     "selesai_s": 4.299,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "towns,",
+     "i": 8,
+     "mulai_s": 4.299,
+     "selesai_s": 4.653,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "knights,",
+     "i": 9,
+     "mulai_s": 4.653,
+     "selesai_s": 5.048,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 10,
+     "mulai_s": 5.048,
+     "selesai_s": 5.361,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "free",
+     "i": 11,
+     "mulai_s": 5.361,
+     "selesai_s": 5.674,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tenants.",
+     "i": 12,
+     "mulai_s": 5.674,
+     "selesai_s": 6.32,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

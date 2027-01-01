@@ -1,0 +1,1506 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B03/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN2",
+  "B3-01",
+  "B3-02",
+  "B3-03",
+  "B3-04",
+  "B3-05",
+  "B3-06",
+  "B3-07"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 8,
+  "total_kata_kanon": 158,
+  "total_kata_tts": 158,
+  "total_durasi_dtk": 74.203,
+  "pace_agregat": 2.129,
+  "laju_naskah_agregat": 2.129,
+  "total_jeda_rancang_dtk": 1.8,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 76.003,
+  "estimasi_wpm_film_batas_atas": 124.7,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN2",
+   "babak": "BABAK I",
+   "teks_kanon": "The man Temujin called father was dead, and one great tribe was his. At Zara, the crusaders still needed money, so an emperor's son could offer them a price.",
+   "teks_tts": "The man Temujin called father was dead, and one great tribe was his. At Zara, the crusaders still needed money, so an emperor's son could offer them a price.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN2.mp3",
+   "sha256": "bea0928b78cb86f587bd639e90185e4149ec367484f93588239e15cbd39e4c8e",
+   "durasi_dtk": 13.008,
+   "onset_dtk": 0.078,
+   "offset_dtk": 12.863,
+   "rms_dbfs": -20.99,
+   "peak_dbfs": -1.13,
+   "kata_kanon": 29,
+   "kata_tts": 29,
+   "pace": 2.229,
+   "laju_naskah": 2.229,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.372,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "man",
+     "i": 1,
+     "mulai_s": 0.372,
+     "selesai_s": 0.645,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin",
+     "i": 2,
+     "mulai_s": 0.645,
+     "selesai_s": 1.426,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 3,
+     "mulai_s": 1.426,
+     "selesai_s": 1.971,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father",
+     "i": 4,
+     "mulai_s": 1.971,
+     "selesai_s": 2.515,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 5,
+     "mulai_s": 2.515,
+     "selesai_s": 2.788,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "dead,",
+     "i": 6,
+     "mulai_s": 2.788,
+     "selesai_s": 3.06,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 7,
+     "mulai_s": 3.19,
+     "selesai_s": 3.476,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "one",
+     "i": 8,
+     "mulai_s": 3.476,
+     "selesai_s": 3.744,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 9,
+     "mulai_s": 3.744,
+     "selesai_s": 4.049,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribe",
+     "i": 10,
+     "mulai_s": 4.049,
+     "selesai_s": 4.354,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 11,
+     "mulai_s": 4.354,
+     "selesai_s": 4.641,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his.",
+     "i": 12,
+     "mulai_s": 4.641,
+     "selesai_s": 4.927,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "At",
+     "i": 13,
+     "mulai_s": 4.927,
+     "selesai_s": 5.195,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zara,",
+     "i": 14,
+     "mulai_s": 5.195,
+     "selesai_s": 5.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 6.45,
+     "selesai_s": 6.758,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusaders",
+     "i": 16,
+     "mulai_s": 6.758,
+     "selesai_s": 7.682,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "still",
+     "i": 17,
+     "mulai_s": 7.682,
+     "selesai_s": 8.031,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "needed",
+     "i": 18,
+     "mulai_s": 8.031,
+     "selesai_s": 8.627,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "money,",
+     "i": 19,
+     "mulai_s": 8.627,
+     "selesai_s": 9.203,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "so",
+     "i": 20,
+     "mulai_s": 9.203,
+     "selesai_s": 9.491,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 21,
+     "mulai_s": 9.491,
+     "selesai_s": 9.779,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor's",
+     "i": 22,
+     "mulai_s": 9.779,
+     "selesai_s": 10.683,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "son",
+     "i": 23,
+     "mulai_s": 10.683,
+     "selesai_s": 10.991,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "could",
+     "i": 24,
+     "mulai_s": 10.991,
+     "selesai_s": 11.32,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offer",
+     "i": 25,
+     "mulai_s": 11.32,
+     "selesai_s": 11.916,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 26,
+     "mulai_s": 11.916,
+     "selesai_s": 12.244,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 27,
+     "mulai_s": 12.244,
+     "selesai_s": 12.512,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "price.",
+     "i": 28,
+     "mulai_s": 12.512,
+     "selesai_s": 12.84,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B3-01",
+   "babak": "BABAK I",
+   "teks_kanon": "At Zara, in January 1203, the crusaders still owed Venice, so Alexios Angelos's offer reached them. He wanted his father's throne back.",
+   "teks_tts": "At Zara, in January 1203, the crusaders still owed Venice, so Alexios Angelos's offer reached them. He wanted his father's throne back.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B3-01.mp3",
+   "sha256": "3949dfb62d6d08091e761e1674ccfdee93d7a5854af92d2fef69c99c7a915bae",
+   "durasi_dtk": 10.781,
+   "onset_dtk": 0.097,
+   "offset_dtk": 10.658,
+   "rms_dbfs": -22.07,
+   "peak_dbfs": -1.1,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.041,
+   "laju_naskah": 2.041,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "At",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.321,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zara,",
+     "i": 1,
+     "mulai_s": 0.321,
+     "selesai_s": 0.783,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 2,
+     "mulai_s": 0.783,
+     "selesai_s": 1.014,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "January",
+     "i": 3,
+     "mulai_s": 1.014,
+     "selesai_s": 1.706,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1203,",
+     "i": 4,
+     "mulai_s": 1.706,
+     "selesai_s": 2.78,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 5,
+     "mulai_s": 3.27,
+     "selesai_s": 3.503,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusaders",
+     "i": 6,
+     "mulai_s": 3.503,
+     "selesai_s": 4.204,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "still",
+     "i": 7,
+     "mulai_s": 4.204,
+     "selesai_s": 4.467,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "owed",
+     "i": 8,
+     "mulai_s": 4.467,
+     "selesai_s": 4.904,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Venice,",
+     "i": 9,
+     "mulai_s": 4.904,
+     "selesai_s": 5.355,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "so",
+     "i": 10,
+     "mulai_s": 5.355,
+     "selesai_s": 5.574,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Alexios",
+     "i": 11,
+     "mulai_s": 5.574,
+     "selesai_s": 6.228,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Angelos's",
+     "i": 12,
+     "mulai_s": 6.228,
+     "selesai_s": 6.913,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offer",
+     "i": 13,
+     "mulai_s": 6.913,
+     "selesai_s": 7.365,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reached",
+     "i": 14,
+     "mulai_s": 7.365,
+     "selesai_s": 7.831,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them.",
+     "i": 15,
+     "mulai_s": 7.831,
+     "selesai_s": 8.08,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 16,
+     "mulai_s": 8.69,
+     "selesai_s": 8.909,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wanted",
+     "i": 17,
+     "mulai_s": 8.909,
+     "selesai_s": 9.378,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 18,
+     "mulai_s": 9.378,
+     "selesai_s": 9.612,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father's",
+     "i": 19,
+     "mulai_s": 9.612,
+     "selesai_s": 10.096,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "throne",
+     "i": 20,
+     "mulai_s": 10.096,
+     "selesai_s": 10.36,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "back.",
+     "i": 21,
+     "mulai_s": 10.36,
+     "selesai_s": 10.61,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B3-02",
+   "babak": "BABAK I",
+   "teks_kanon": "His father Isaac had been emperor of Constantinople. Eight years earlier, Isaac's brother had deposed and blinded him.",
+   "teks_tts": "His father Isaac had been emperor of Constantinople. Eight years earlier, Isaac's brother had deposed and blinded him.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B3-02.mp3",
+   "sha256": "8e2291606d4c7ae0b6115e52eba70e478220a3a0536585daf4b21ebfa8af165f",
+   "durasi_dtk": 8.872,
+   "onset_dtk": 0.091,
+   "offset_dtk": 8.781,
+   "rms_dbfs": -20.9,
+   "peak_dbfs": -1.07,
+   "kata_kanon": 18,
+   "kata_tts": 18,
+   "pace": 2.029,
+   "laju_naskah": 2.029,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "His",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.329,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father",
+     "i": 1,
+     "mulai_s": 0.329,
+     "selesai_s": 0.767,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Isaac",
+     "i": 2,
+     "mulai_s": 0.767,
+     "selesai_s": 1.177,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 1.177,
+     "selesai_s": 1.396,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "been",
+     "i": 4,
+     "mulai_s": 1.396,
+     "selesai_s": 1.615,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor",
+     "i": 5,
+     "mulai_s": 1.615,
+     "selesai_s": 2.244,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 6,
+     "mulai_s": 2.244,
+     "selesai_s": 2.449,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople.",
+     "i": 7,
+     "mulai_s": 2.449,
+     "selesai_s": 3.53,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Eight",
+     "i": 8,
+     "mulai_s": 4.15,
+     "selesai_s": 4.457,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years",
+     "i": 9,
+     "mulai_s": 4.457,
+     "selesai_s": 4.745,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "earlier,",
+     "i": 10,
+     "mulai_s": 4.745,
+     "selesai_s": 5.302,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Isaac's",
+     "i": 11,
+     "mulai_s": 5.302,
+     "selesai_s": 5.86,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother",
+     "i": 12,
+     "mulai_s": 5.86,
+     "selesai_s": 6.454,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 13,
+     "mulai_s": 6.454,
+     "selesai_s": 6.742,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "deposed",
+     "i": 14,
+     "mulai_s": 6.742,
+     "selesai_s": 7.569,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 15,
+     "mulai_s": 7.569,
+     "selesai_s": 7.857,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "blinded",
+     "i": 16,
+     "mulai_s": 7.857,
+     "selesai_s": 8.452,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him.",
+     "i": 17,
+     "mulai_s": 8.452,
+     "selesai_s": 8.74,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B3-03",
+   "babak": "BABAK I",
+   "teks_kanon": "Alexios offered two hundred thousand silver marks, more than five times the Venetian debt, plus ten thousand soldiers and his church's submission to the pope.",
+   "teks_tts": "Alexios offered two hundred thousand silver marks, more than five times the Venetian debt, plus ten thousand soldiers and his church's submission to the pope.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B3-03.mp3",
+   "sha256": "561ed76e5a958a522208937505e2bb189f9bd545d81a4353de914416e06c2009",
+   "durasi_dtk": 11.463,
+   "onset_dtk": 0.083,
+   "offset_dtk": 11.345,
+   "rms_dbfs": -21.62,
+   "peak_dbfs": -1.97,
+   "kata_kanon": 25,
+   "kata_tts": 25,
+   "pace": 2.181,
+   "laju_naskah": 2.181,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Alexios",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.796,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offered",
+     "i": 1,
+     "mulai_s": 0.796,
+     "selesai_s": 1.65,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "two",
+     "i": 2,
+     "mulai_s": 1.65,
+     "selesai_s": 1.905,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "hundred",
+     "i": 3,
+     "mulai_s": 1.905,
+     "selesai_s": 2.433,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "thousand",
+     "i": 4,
+     "mulai_s": 2.433,
+     "selesai_s": 2.96,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "silver",
+     "i": 5,
+     "mulai_s": 2.96,
+     "selesai_s": 3.471,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "marks,",
+     "i": 6,
+     "mulai_s": 3.471,
+     "selesai_s": 3.76,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "more",
+     "i": 7,
+     "mulai_s": 3.95,
+     "selesai_s": 4.198,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "than",
+     "i": 8,
+     "mulai_s": 4.198,
+     "selesai_s": 4.461,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "five",
+     "i": 9,
+     "mulai_s": 4.461,
+     "selesai_s": 4.709,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "times",
+     "i": 10,
+     "mulai_s": 4.709,
+     "selesai_s": 5.188,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 5.188,
+     "selesai_s": 5.436,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Venetian",
+     "i": 12,
+     "mulai_s": 5.436,
+     "selesai_s": 6.146,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "debt,",
+     "i": 13,
+     "mulai_s": 6.146,
+     "selesai_s": 6.41,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "plus",
+     "i": 14,
+     "mulai_s": 6.87,
+     "selesai_s": 7.2,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ten",
+     "i": 15,
+     "mulai_s": 7.35,
+     "selesai_s": 7.625,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "thousand",
+     "i": 16,
+     "mulai_s": 7.625,
+     "selesai_s": 8.193,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "soldiers",
+     "i": 17,
+     "mulai_s": 8.193,
+     "selesai_s": 8.761,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 18,
+     "mulai_s": 8.761,
+     "selesai_s": 9.036,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 19,
+     "mulai_s": 9.036,
+     "selesai_s": 9.311,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "church's",
+     "i": 20,
+     "mulai_s": 9.311,
+     "selesai_s": 9.658,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "submission",
+     "i": 21,
+     "mulai_s": 9.658,
+     "selesai_s": 10.483,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 22,
+     "mulai_s": 10.483,
+     "selesai_s": 10.74,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 23,
+     "mulai_s": 10.74,
+     "selesai_s": 11.015,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pope.",
+     "i": 24,
+     "mulai_s": 11.015,
+     "selesai_s": 11.29,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B3-04",
+   "babak": "BABAK I",
+   "teks_kanon": "In return, the crusade would put him on his father's throne.",
+   "teks_tts": "In return, the crusade would put him on his father's throne.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B3-04.mp3",
+   "sha256": "b3bf974ff9687f175acef6e44965312470b50f8ae03520c4cdbd8c1c066ff801",
+   "durasi_dtk": 4.281,
+   "onset_dtk": 0.093,
+   "offset_dtk": 4.16,
+   "rms_dbfs": -21.55,
+   "peak_dbfs": -2.78,
+   "kata_kanon": 11,
+   "kata_tts": 11,
+   "pace": 2.569,
+   "laju_naskah": 2.569,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.12,
+     "selesai_s": 0.385,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "return,",
+     "i": 1,
+     "mulai_s": 0.385,
+     "selesai_s": 0.953,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.953,
+     "selesai_s": 1.237,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade",
+     "i": 3,
+     "mulai_s": 1.237,
+     "selesai_s": 1.804,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 4,
+     "mulai_s": 1.804,
+     "selesai_s": 2.106,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "put",
+     "i": 5,
+     "mulai_s": 2.106,
+     "selesai_s": 2.39,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 6,
+     "mulai_s": 2.39,
+     "selesai_s": 2.674,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 7,
+     "mulai_s": 2.674,
+     "selesai_s": 2.939,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 8,
+     "mulai_s": 2.939,
+     "selesai_s": 3.223,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father's",
+     "i": 9,
+     "mulai_s": 3.223,
+     "selesai_s": 3.809,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "throne.",
+     "i": 10,
+     "mulai_s": 3.809,
+     "selesai_s": 4.13,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B3-05",
+   "babak": "BABAK I",
+   "teks_kanon": "The leaders agreed to his terms: Constantinople first, Egypt after.",
+   "teks_tts": "The leaders agreed to his terms: Constantinople first, Egypt after.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B3-05.mp3",
+   "sha256": "8896de1ebc9b247a77fc81ed27692a65066d0c508c60c26a4d8238e38ed49173",
+   "durasi_dtk": 5.054,
+   "onset_dtk": 0.104,
+   "offset_dtk": 4.99,
+   "rms_dbfs": -21.63,
+   "peak_dbfs": -3.84,
+   "kata_kanon": 10,
+   "kata_tts": 10,
+   "pace": 1.979,
+   "laju_naskah": 1.979,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.341,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "leaders",
+     "i": 1,
+     "mulai_s": 0.341,
+     "selesai_s": 0.804,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "agreed",
+     "i": 2,
+     "mulai_s": 0.804,
+     "selesai_s": 1.251,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 3,
+     "mulai_s": 1.251,
+     "selesai_s": 1.467,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 4,
+     "mulai_s": 1.467,
+     "selesai_s": 1.699,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "terms:",
+     "i": 5,
+     "mulai_s": 1.699,
+     "selesai_s": 1.96,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 6,
+     "mulai_s": 2.25,
+     "selesai_s": 3.446,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first,",
+     "i": 7,
+     "mulai_s": 3.446,
+     "selesai_s": 3.72,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Egypt",
+     "i": 8,
+     "mulai_s": 4.04,
+     "selesai_s": 4.495,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "after.",
+     "i": 9,
+     "mulai_s": 4.495,
+     "selesai_s": 4.95,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B3-06",
+   "babak": "BABAK I",
+   "teks_kanon": "That February, the pope conditionally lifted the crusaders' excommunication for Zara. Venice, which had proposed the attack, stayed excommunicated, cut off from the Church.",
+   "teks_tts": "That February, the pope conditionally lifted the crusaders' excommunication for Zara. Venice, which had proposed the attack, stayed excommunicated, cut off from the Church.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B3-06.mp3",
+   "sha256": "9ecd4a48e50b2a5cbfe55e0082045c43f0d0d2a86205b3ac8e9a3cdc040ff013",
+   "durasi_dtk": 12.463,
+   "onset_dtk": 0.081,
+   "offset_dtk": 12.354,
+   "rms_dbfs": -21.41,
+   "peak_dbfs": -1.06,
+   "kata_kanon": 24,
+   "kata_tts": 24,
+   "pace": 1.926,
+   "laju_naskah": 1.926,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "That",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "February,",
+     "i": 1,
+     "mulai_s": 0.333,
+     "selesai_s": 0.987,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.987,
+     "selesai_s": 1.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pope",
+     "i": 3,
+     "mulai_s": 1.215,
+     "selesai_s": 1.443,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "conditionally",
+     "i": 4,
+     "mulai_s": 1.443,
+     "selesai_s": 2.539,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lifted",
+     "i": 5,
+     "mulai_s": 2.539,
+     "selesai_s": 2.995,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 2.995,
+     "selesai_s": 3.223,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusaders'",
+     "i": 7,
+     "mulai_s": 3.223,
+     "selesai_s": 3.907,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "excommunication",
+     "i": 8,
+     "mulai_s": 3.907,
+     "selesai_s": 5.216,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 9,
+     "mulai_s": 5.216,
+     "selesai_s": 5.444,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Zara.",
+     "i": 10,
+     "mulai_s": 5.444,
+     "selesai_s": 5.87,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Venice,",
+     "i": 11,
+     "mulai_s": 6.51,
+     "selesai_s": 6.994,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "which",
+     "i": 12,
+     "mulai_s": 6.994,
+     "selesai_s": 7.276,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 13,
+     "mulai_s": 7.276,
+     "selesai_s": 7.526,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "proposed",
+     "i": 14,
+     "mulai_s": 7.526,
+     "selesai_s": 8.26,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 8.26,
+     "selesai_s": 8.51,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "attack,",
+     "i": 16,
+     "mulai_s": 8.51,
+     "selesai_s": 9.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stayed",
+     "i": 17,
+     "mulai_s": 9.3,
+     "selesai_s": 9.55,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "excommunicated,",
+     "i": 18,
+     "mulai_s": 9.55,
+     "selesai_s": 10.9,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "cut",
+     "i": 19,
+     "mulai_s": 11.06,
+     "selesai_s": 11.298,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "off",
+     "i": 20,
+     "mulai_s": 11.298,
+     "selesai_s": 11.535,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 21,
+     "mulai_s": 11.535,
+     "selesai_s": 11.788,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 22,
+     "mulai_s": 11.788,
+     "selesai_s": 12.026,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Church.",
+     "i": 23,
+     "mulai_s": 12.026,
+     "selesai_s": 12.31,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B3-07",
+   "babak": "BABAK I",
+   "teks_kanon": "The leaders hid that from their army. If the men knew, they might refuse to sail beside excommunicated Venetians.",
+   "teks_tts": "The leaders hid that from their army. If the men knew, they might refuse to sail beside excommunicated Venetians.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B3-07.mp3",
+   "sha256": "7b45b449e64e69ba4c483dc3fc1fbf6ade468cb78459d09701cf29bd80e5e9c5",
+   "durasi_dtk": 8.281,
+   "onset_dtk": 0.096,
+   "offset_dtk": 8.224,
+   "rms_dbfs": -21.22,
+   "peak_dbfs": -2.86,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 2.294,
+   "laju_naskah": 2.294,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.318,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "leaders",
+     "i": 1,
+     "mulai_s": 0.318,
+     "selesai_s": 0.775,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "hid",
+     "i": 2,
+     "mulai_s": 0.775,
+     "selesai_s": 1.003,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 3,
+     "mulai_s": 1.003,
+     "selesai_s": 1.247,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 4,
+     "mulai_s": 1.247,
+     "selesai_s": 1.49,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 5,
+     "mulai_s": 1.49,
+     "selesai_s": 1.733,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army.",
+     "i": 6,
+     "mulai_s": 1.733,
+     "selesai_s": 2.16,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "If",
+     "i": 7,
+     "mulai_s": 2.61,
+     "selesai_s": 2.902,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 2.902,
+     "selesai_s": 3.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "men",
+     "i": 9,
+     "mulai_s": 3.215,
+     "selesai_s": 3.527,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "knew,",
+     "i": 10,
+     "mulai_s": 3.527,
+     "selesai_s": 3.86,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "they",
+     "i": 11,
+     "mulai_s": 4.18,
+     "selesai_s": 4.438,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "might",
+     "i": 12,
+     "mulai_s": 4.438,
+     "selesai_s": 4.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refuse",
+     "i": 13,
+     "mulai_s": 4.73,
+     "selesai_s": 5.23,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 14,
+     "mulai_s": 5.23,
+     "selesai_s": 5.472,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sail",
+     "i": 15,
+     "mulai_s": 5.472,
+     "selesai_s": 5.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "beside",
+     "i": 16,
+     "mulai_s": 5.73,
+     "selesai_s": 6.23,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "excommunicated",
+     "i": 17,
+     "mulai_s": 6.35,
+     "selesai_s": 7.554,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Venetians.",
+     "i": 18,
+     "mulai_s": 7.554,
+     "selesai_s": 8.17,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

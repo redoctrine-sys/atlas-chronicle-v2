@@ -1,0 +1,5662 @@
+{
+ "blok": "B6",
+ "episode": 3,
+ "episode_id": "konstantinopel-1198-1215",
+ "tahun_episode": [
+  1198,
+  1215
+ ],
+ "fps": 24,
+ "jalur_renderer": "render_frame_peta.py",
+ "subtitle_dibakar_di": "07-assembly",
+ "subtitle_terbakar": false,
+ "mode_uji": false,
+ "status_kunci": {
+  "mask": "TEST",
+  "banner": "UJI"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "vo_manifest": "skill/02-voice-over/vo-production/result/20270101-konstantinopel-vo-production-vo-manifest-v3-blok06-v0.1.0.json",
+ "aset_manifest": "skill/03-raw-asset/{environment,rel-timeline,banner-label,shield,city-pin,still,data-sheets}/result/MANIFEST.json",
+ "baris_wajib": [
+  "JN5",
+  "B6-01",
+  "B6-02",
+  "B6-03",
+  "B6-04",
+  "B6-05",
+  "B6-06",
+  "B6-07",
+  "B6-08",
+  "B6-09",
+  "B6-10",
+  "B6-11",
+  "B6-12",
+  "B6-13",
+  "B6-14",
+  "B6-15",
+  "B6-16"
+ ],
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "map": "pass",
+  "pending_skipper": true,
+  "_bukti": "diisi Kowalski auto 2027-01-01 dari bukti ada, BUKAN vonis Skipper: background=parchment Rel Thumbnail terkunci Skipper 2026-12-26; rel=data episode-03 + collage UJI + still-card blok01 + world Mercator UJI terpasang di B1-R (UJI tetap UJI); script=naskah v3/hilir 373 baris checker FAIL 0 dikunci Kowalski auto, bukan vonis kata-per-kata Skipper; still=asli B1-08/B1-18 + 6 pengganti Baghdad UJI + scroll gambar Baghdad UJI (UJI tetap UJI, lane still). pass = masukan tersedia/tercek untuk render uji, bukan aset final terkunci."
+ },
+ "jn_hening": [],
+ "catatan": "FINAL Kowalski auto 2027-01-01 perintah Skipper langsung final; aset UJI dikunci LOCKED Kowalski auto, bukan vonis mata Skipper, dapat dibatalkan. Dari RENCANA-VISUAL.json v3.",
+ "beats": [
+  {
+   "kode": "B6-R",
+   "baris": [
+    "JN5"
+   ],
+   "vo": "In Lahore, a slave general kept power after his master's death and founded a dynasty. At Constantinople, a living prince still had to pay for the throne he claimed.",
+   "peran": "rel",
+   "durasi_detik": 15.04,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "In Lahore, a slave general kept power after his master's death",
+     "mulai_detik": 1.2,
+     "selesai_detik": 5.556
+    },
+    {
+     "teks": "and founded a dynasty.",
+     "mulai_detik": 5.556,
+     "selesai_detik": 7.96
+    },
+    {
+     "teks": "At Constantinople,",
+     "mulai_detik": 7.96,
+     "selesai_detik": 9.57
+    },
+    {
+     "teks": "a living prince still had to pay for the throne he claimed.",
+     "mulai_detik": 9.57,
+     "selesai_detik": 13.39
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "peta_jenis": "peta",
+   "aset_ref": [
+    "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+    "still-card/20270101-konstantinopel-rel-timeline-still-card-blok06.png",
+    "base-map/20270101-konstantinopel-environment-base-map-world-mercator-uji.png"
+   ],
+   "urutan_blok": [
+    "rel-timeline",
+    "match-zoom-tile-blok",
+    "buka-still-landscape",
+    "still-layar-penuh",
+    "world-non-wash"
+   ],
+   "rel_blok": {
+    "timeline_ref": "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+    "tile_ref": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok06.png",
+    "tile_rect_collage": [
+     671,
+     665,
+     795,
+     814
+    ],
+    "world_ref": "base-map/20270101-konstantinopel-environment-base-map-world-mercator-uji.png",
+    "world_proyeksi": "mercator",
+    "world_resep": "palet-v4",
+    "tanda": [
+     {
+      "teks": "Constantinople",
+      "kelas": "kota-penting",
+      "lonlat": [
+       28.98,
+       41.01
+      ]
+     },
+     {
+      "teks": "Lahore",
+      "kelas": "kota-penting",
+      "lonlat": [
+       74.34,
+       31.55
+      ]
+     },
+     {
+      "teks": "BLACK SEA",
+      "kelas": "negara",
+      "lonlat": [
+       34.0,
+       48.695
+      ]
+     },
+     {
+      "teks": "DELHI SULTANATE",
+      "kelas": "negara",
+      "lonlat": [
+       76,
+       28.5
+      ]
+     }
+    ],
+    "fase": [
+     {
+      "nama": "rel-timeline",
+      "durasi_detik": 1.3
+     },
+     {
+      "nama": "match-zoom-tile-blok",
+      "durasi_detik": 3.2
+     },
+     {
+      "nama": "buka-still-landscape",
+      "durasi_detik": 1.0
+     },
+     {
+      "nama": "still-layar-penuh",
+      "durasi_detik": 2.0
+     },
+     {
+      "nama": "world-non-wash",
+      "durasi_detik": 7.54
+     }
+    ]
+   },
+   "furniture": [
+    "subtitle",
+    "border"
+   ],
+   "vo_mulai_detik": 1.2,
+   "tahun_layar": 1206,
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-konstantinopel-environment-base-map-world-mercator-uji.png"
+     ],
+     "trigger": "beat: peta dunia pembuka",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "dipakai",
+     "ref": [
+      "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+      "still-card/20270101-konstantinopel-rel-timeline-still-card-blok06.png"
+     ],
+     "trigger": "beat: pembuka blok",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "Pembuka blok 6 membawa JN5."
+  },
+  {
+   "kode": "B6-01",
+   "baris": [
+    "B6-01"
+   ],
+   "vo": "In 1203, young Alexios was still alive, sailing with the crusade toward Constantinople to claim his father's throne.",
+   "peran": "peta",
+   "durasi_detik": 9.563,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "In 1203, young Alexios was still alive, sailing with the",
+     "mulai_detik": 0.3,
+     "selesai_detik": 5.256
+    },
+    {
+     "teks": "crusade toward Constantinople to claim his father's throne.",
+     "mulai_detik": 5.256,
+     "selesai_detik": 9.263
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "wash": [],
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span64-uji.png",
+    "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span40-uji.png"
+   ],
+   "frame_km": 3720,
+   "kanvas": {
+    "id": "v3-B6-01",
+    "frame_km": 3720
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 64,
+    "ke": 40,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Constantinople",
+    "dari_km": 5952,
+    "ke_km": 3720,
+    "mulai_detik": 0.5,
+    "durasi_detik": 8.0,
+    "selesai_detik": 8.5,
+    "hanyut_sampai_detik": 9.563
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span64-uji.png",
+     "bbox": [
+      -6.009521484375,
+      25.487290005499645,
+      57.98583984375,
+      52.782831142515136
+     ],
+     "span_deg": 64,
+     "frame_km": 5952,
+     "anchor_lonlat": [
+      26.0,
+      40.5
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span64-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span40-uji.png",
+     "bbox": [
+      5.99853515625,
+      31.416651238629335,
+      45.9942626953125,
+      48.50568710818978
+     ],
+     "span_deg": 40,
+     "frame_km": 3720,
+     "anchor_lonlat": [
+      26.0,
+      40.5
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span40-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Venice",
+     "lonlat": [
+      12.34,
+      45.44
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Zara",
+     "lonlat": [
+      15.23,
+      44.11
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Nicaea",
+     "lonlat": [
+      29.72,
+      40.43
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Adrianople",
+     "lonlat": [
+      26.56,
+      41.68
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Euphrates R.",
+     "lonlat": [
+      38.992,
+      35.936
+     ],
+     "set": "bersama",
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Danube R.",
+     "lonlat": [
+      23.484,
+      43.881
+     ],
+     "set": "bersama",
+     "tampil_sejak_span": 70
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "tinggi": 58,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Venice",
+     "lonlat": [
+      12.34,
+      45.44
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Zara",
+     "lonlat": [
+      15.23,
+      44.11
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Nicaea",
+     "lonlat": [
+      29.72,
+      40.43
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Adrianople",
+     "lonlat": [
+      26.56,
+      41.68
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": "Constantinople",
+    "kota_regional": [
+     "Venice",
+     "Zara",
+     "Thessalonica",
+     "Athens",
+     "Nicaea",
+     "Adrianople",
+     "Tarnovo"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {
+     "Constantinople": -1
+    },
+    "label_wilayah_wajib": [],
+    "label_wilayah_koordinat": {},
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-constantinople",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border",
+    "kompas"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Constantinople",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Aegean Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1203,
+   "pusat": "Constantinople",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Constantinople",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 7.46
+   },
+   "aksi_cerita": {
+    "pelaku": "Constantinople",
+    "tindakan": "Alexios berlayar bersama crusade ke Konstantinopel",
+    "sasaran": "Constantinople",
+    "akibat": "Alexios berlayar bersama crusade ke Konstantinopel"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": [
+      "pin kota tier terkunci"
+     ],
+     "trigger": "beat: kota disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span64-uji.png [UJI]",
+      "base-map/20270101-v3-2600-4050-environment-base-map-panel-dem-span40-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    }
+   },
+   "catatan": "Alexios berlayar bersama crusade ke Konstantinopel",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "Alexios berlayar bersama crusade ke Konstantinopel",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "In Lahore, a slave general kept power after his master's death and founded a dynasty. At Constantinople, a living prince still had to pay for the throne he claimed.",
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ],
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+   }
+  },
+  {
+   "kode": "B6-02",
+   "baris": [
+    "B6-02"
+   ],
+   "vo": "He had promised the crusaders a fortune for that throne. His uncle, the man who blinded his father, still sat on it.",
+   "peran": "still",
+   "durasi_detik": 9.018,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "He had promised the crusaders a fortune for that throne.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.38
+    },
+    {
+     "teks": "His uncle, the man who blinded his father, still sat on it.",
+     "mulai_detik": 4.38,
+     "selesai_detik": 8.718
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-alexios-iii-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-alexios-iii-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: janji kekayaan, paman masih di takhta",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: janji kekayaan, paman masih di takhta",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-03",
+   "baris": [
+    "B6-03"
+   ],
+   "vo": "In June, the fleet arrived, and the crusaders rowed him along the walls, calling people to welcome their rightful lord. No welcome came; the walls taunted him.",
+   "peran": "peta",
+   "durasi_detik": 12.245,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "In June, the fleet arrived,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 2.51
+    },
+    {
+     "teks": "and the crusaders rowed him along the walls,",
+     "mulai_detik": 2.51,
+     "selesai_detik": 5.37
+    },
+    {
+     "teks": "calling people to welcome their rightful lord.",
+     "mulai_detik": 5.37,
+     "selesai_detik": 8.81
+    },
+    {
+     "teks": "No welcome came; the walls taunted him.",
+     "mulai_detik": 8.81,
+     "selesai_detik": 11.945
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "wash": []
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png"
+   ],
+   "frame_km": 2232,
+   "kanvas": {
+    "id": "v3-B6-03",
+    "frame_km": 2232
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 12,
+    "ke": 24,
+    "gerak": "zoom-out",
+    "kata_pemicu": "crusaders",
+    "dari_km": 1116,
+    "ke_km": 2232,
+    "mulai_detik": 0.5,
+    "durasi_detik": 10.6,
+    "selesai_detik": 11.1,
+    "hanyut_sampai_detik": 12.245
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+     "bbox": [
+      20.4290771484375,
+      37.98412194168221,
+      32.42889404296875,
+      43.1090040242731
+     ],
+     "span_deg": 12,
+     "frame_km": 1116,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png",
+     "bbox": [
+      14.425048828125,
+      35.27897825479309,
+      38.4246826171875,
+      45.52559248776562
+     ],
+     "span_deg": 24,
+     "frame_km": 2232,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Danube R.",
+     "lonlat": [
+      24.705,
+      43.744
+     ],
+     "set": "bersama",
+     "tampil_sejak_span": 30
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "tinggi": 58,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": "Constantinople",
+    "kota_regional": [
+     "Thessalonica",
+     "Philippopolis"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [],
+    "label_wilayah_koordinat": {},
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-constantinople",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Constantinople",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Aegean Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1203,
+   "pusat": "Constantinople",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Constantinople",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 10.14
+   },
+   "aksi_cerita": {
+    "pelaku": "Constantinople",
+    "tindakan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "sasaran": "Constantinople",
+    "akibat": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": [
+      "pin kota tier terkunci"
+     ],
+     "trigger": "beat: kota disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png [UJI]",
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "dipakai",
+     "ref": [
+      "ship/result/20261226-umum-ship-single-generatif-alpha.png"
+     ],
+     "trigger": "beat: armada disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel span12; ditambah pin regional hidup zaman itu dari fakta peta Tarnovo (1185-1393), Athens (1182-1458), Varna (1201-1390).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "He had promised the crusaders a fortune for that throne. His uncle, the man who blinded his father, still sat on it.",
+   "simbol": [
+    {
+     "jenis": "kapal",
+     "aset_ref": "20261226-umum-ship-single-generatif-alpha.png",
+     "kata_pemicu": "fleet",
+     "armada": [
+      [
+       27.9,
+       40.79
+      ]
+     ],
+     "tinggi_frac": 0.045,
+     "pihak": "netral"
+    }
+   ]
+  },
+  {
+   "kode": "B6-04",
+   "baris": [
+    "B6-04"
+   ],
+   "vo": "So in July, they attacked: the French by land, the Venetians from the water.",
+   "peran": "still",
+   "durasi_detik": 6.518,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "So in July, they attacked: the French by land,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.39
+    },
+    {
+     "teks": "the Venetians from the water.",
+     "mulai_detik": 4.39,
+     "selesai_detik": 6.218
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-micro-konstantinopel-1204.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-micro-konstantinopel-1204.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still serangan Juli: Prancis darat, Venesia air (api nol)",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still serangan Juli: Prancis darat, Venesia air (api nol)",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-05",
+   "baris": [
+    "B6-05"
+   ],
+   "vo": "Dandolo, Venice's ruler, blind or nearly so, had taken the cross. Now he stood at his galley's bow, his warship, and ordered men to put him ashore. Seeing his banner ashore, other Venetians followed.",
+   "peran": "still",
+   "durasi_detik": 16.154,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "Dandolo, Venice's ruler, blind or nearly so,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.55
+    },
+    {
+     "teks": "had taken the cross.",
+     "mulai_detik": 4.55,
+     "selesai_detik": 6.15
+    },
+    {
+     "teks": "Now he stood at his galley's bow, his warship,",
+     "mulai_detik": 6.15,
+     "selesai_detik": 9.9
+    },
+    {
+     "teks": "and ordered men to put him ashore.",
+     "mulai_detik": 9.9,
+     "selesai_detik": 12.25
+    },
+    {
+     "teks": "Seeing his banner ashore, other Venetians followed.",
+     "mulai_detik": 12.25,
+     "selesai_detik": 15.854
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B06-05.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B06-05.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: Dandolo buta di haluan galai memerintahkan mendarat",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: Dandolo buta di haluan galai memerintahkan mendarat",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-06",
+   "baris": [
+    "B6-06"
+   ],
+   "vo": "The land attack failed, but Venetians seized harbor towers and set fires. That night, the uncle took gold and jewels and fled.",
+   "peran": "peta",
+   "durasi_detik": 11.018,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "The land attack failed,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 1.96
+    },
+    {
+     "teks": "but Venetians seized harbor towers and set fires.",
+     "mulai_detik": 1.96,
+     "selesai_detik": 6.39
+    },
+    {
+     "teks": "That night, the uncle took gold and jewels and fled.",
+     "mulai_detik": 6.39,
+     "selesai_detik": 10.718
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "wash": [
+     {
+      "border": "tebal-tinta-warna-area",
+      "garis_temu": "satu-border-bersama-tinta-gelap-netral",
+      "negara": "venice",
+      "rgb": [
+       150,
+       45,
+       35
+      ],
+      "model": "opsi-c",
+      "tint": 0.2,
+      "reveal": "sesudah-kamera-settle",
+      "giliran": "bergantian-sesuai-vo",
+      "penuh_detik": 6.1,
+      "hilang_mulai_detik": 9.1,
+      "hilang_setelah_detik": 3.0
+     }
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png",
+    "mask/20270101-konstantinopel-environment-mask-venice-1203-mercator-v3-2643-4060-span24.png"
+   ],
+   "frame_km": 2232,
+   "kanvas": {
+    "id": "v3-B6-06",
+    "frame_km": 2232
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 12,
+    "ke": 24,
+    "gerak": "zoom-out",
+    "kata_pemicu": "Venetians",
+    "dari_km": 1116,
+    "ke_km": 2232,
+    "mulai_detik": 0.5,
+    "durasi_detik": 4.8,
+    "selesai_detik": 5.3,
+    "hanyut_sampai_detik": 11.018
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+     "bbox": [
+      20.4290771484375,
+      37.98412194168221,
+      32.42889404296875,
+      43.1090040242731
+     ],
+     "span_deg": 12,
+     "frame_km": 1116,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png",
+     "bbox": [
+      14.425048828125,
+      35.27897825479309,
+      38.4246826171875,
+      45.52559248776562
+     ],
+     "span_deg": 24,
+     "frame_km": 2232,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Danube R.",
+     "lonlat": [
+      24.705,
+      43.744
+     ],
+     "set": "bersama",
+     "tampil_sejak_span": 30
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "tinggi": 58,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": "Constantinople",
+    "kota_regional": [
+     "Thessalonica",
+     "Philippopolis"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [],
+    "label_wilayah_koordinat": {},
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-constantinople",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [
+    "venice"
+   ],
+   "mask": [
+    "venice"
+   ],
+   "identitas_pihak": [
+    {
+     "pihak": "venice",
+     "cara": "banner-nama",
+     "alasan": "disebut narasi baris ini"
+    }
+   ],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Constantinople",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Aegean Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1203,
+   "pusat": "Constantinople",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Constantinople",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 5.3
+   },
+   "aksi_cerita": {
+    "pelaku": "Constantinople",
+    "tindakan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "sasaran": "Constantinople",
+    "akibat": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": [
+      "pin kota tier terkunci"
+     ],
+     "trigger": "beat: kota disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png [UJI]",
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel span12; ditambah pin regional hidup zaman itu dari fakta peta Tarnovo (1185-1393), Athens (1182-1458), Varna (1201-1390).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "Dandolo, Venice's ruler, blind or nearly so, had taken the cross. Now he stood at his galley's bow, his warship, and ordered men to put him ashore. Seeing his banner ashore, other Venetians followed.",
+   "mask_ref": [
+    {
+     "negara": "venice",
+     "tahun": 1203,
+     "kata_pemicu_wash": "Venetians",
+     "ref": "mask/20270101-konstantinopel-environment-mask-venice-1203-mercator-v3-2643-4060-span24.png",
+     "mask_panel_ref": [
+      null,
+      "mask/20270101-konstantinopel-environment-mask-venice-1203-mercator-v3-2643-4060-span24.png"
+     ]
+    }
+   ],
+   "world_furniture": {
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+   },
+   "wash_rencana": [
+    "venice"
+   ]
+  },
+  {
+   "kode": "B6-07",
+   "baris": [
+    "B6-07"
+   ],
+   "vo": "Palace officials freed Isaac and put him back on the throne. Asked to honour his son's promise, he said he could not see how, then agreed.",
+   "peran": "still",
+   "durasi_detik": 12.227,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "Palace officials freed Isaac and put him back on the throne.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.51
+    },
+    {
+     "teks": "Asked to honour his son's promise,",
+     "mulai_detik": 4.51,
+     "selesai_detik": 7.221
+    },
+    {
+     "teks": "he said he could not see how, then agreed.",
+     "mulai_detik": 7.221,
+     "selesai_detik": 10.127
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-isaac-ii-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-isaac-ii-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: Isaac dibebaskan kembali ke takhta, menyetujui janji",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: Isaac dibebaskan kembali ke takhta, menyetujui janji",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-08",
+   "baris": [
+    "B6-08"
+   ],
+   "vo": "In August, Alexios was crowned beside his father. Now the promise came due: two hundred thousand silver marks.",
+   "peran": "still",
+   "durasi_detik": 9.654,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "In August, Alexios was crowned beside his father.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.39
+    },
+    {
+     "teks": "Now the promise came due: two hundred thousand silver marks.",
+     "mulai_detik": 4.39,
+     "selesai_detik": 9.354
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-alexios-angelos-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-alexios-angelos-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: Alexios dimahkotai di samping ayah, janji jatuh tempo",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: Alexios dimahkotai di samping ayah, janji jatuh tempo",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-09",
+   "baris": [
+    "B6-09"
+   ],
+   "vo": "The treasury could not cover it, so he turned to the churches. Icons, holy images, were hacked apart for their metal and holy vessels melted down. A Greek historian called it the turning point in the empire's decline.",
+   "peran": "still",
+   "durasi_detik": 16.927,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "The treasury could not cover it, so he turned to the churches.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.61
+    },
+    {
+     "teks": "Icons, holy images, were hacked apart for their metal and holy",
+     "mulai_detik": 4.61,
+     "selesai_detik": 10.027
+    },
+    {
+     "teks": "vessels melted down.",
+     "mulai_detik": 10.027,
+     "selesai_detik": 12.0
+    },
+    {
+     "teks": "A Greek historian called it the turning point in the empire's decline.",
+     "mulai_detik": 12.0,
+     "selesai_detik": 16.627
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B06-09.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B06-09.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: ikon dihancurkan, bejana suci dilebur untuk membayar",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: ikon dihancurkan, bejana suci dilebur untuk membayar",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-10",
+   "baris": [
+    "B6-10"
+   ],
+   "vo": "Even after that, the crusaders got only about half of it.",
+   "peran": "data",
+   "durasi_detik": 4.79,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [
+    "HALF PAID"
+   ],
+   "subtitle_kartu": [
+    {
+     "teks": "Even after that, the crusaders got only about half of it.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.49
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "keluarga_data": "peristiwa",
+   "kartu": {
+    "varian": "scroll",
+    "border": "r2c3",
+    "peletakan": "tengah",
+    "deskripsi": {
+     "teks": "About 100,000 of the 200,000 marks were raised.",
+     "sumber": [
+      "https://en.wikipedia.org/wiki/Fourth_Crusade"
+     ]
+    },
+    "still_ref": "scene-still/20270101-konstantinopel-still-episode-1204-gulung-tanpahalo-kartu-alexios-angelos-nama.png"
+   },
+   "aset_ref": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
+   "rute_aset": "generate",
+   "furniture": [
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "peristiwa",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "dipakai",
+     "ref": [
+      "scroll-fact r2c3"
+     ],
+     "trigger": "beat: isi data",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-gulung-tanpahalo-kartu-alexios-angelos-nama.png"
+     ],
+     "trigger": "beat: gambar di dalam scroll",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "judul+isi+subtitle"
+     ],
+     "trigger": "beat: scroll",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "scroll hanya separuh terbayar",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "scroll hanya separuh terbayar",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-11",
+   "baris": [
+    "B6-11"
+   ],
+   "vo": "He had to keep them: Greeks hated him for bringing a foreign army against their city and promising their church to the pope. Without it, he would lose throne and life, so asked them to stay until spring.",
+   "peran": "still",
+   "durasi_detik": 14.336,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "He had to keep them: Greeks hated him for bringing a foreign",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.082
+    },
+    {
+     "teks": "army against their city and promising their church to the pope.",
+     "mulai_detik": 4.082,
+     "selesai_detik": 8.34
+    },
+    {
+     "teks": "Without it, he would lose throne and life,",
+     "mulai_detik": 8.34,
+     "selesai_detik": 11.115
+    },
+    {
+     "teks": "so asked them to stay until spring.",
+     "mulai_detik": 11.115,
+     "selesai_detik": 14.036
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-niketas-choniates-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-niketas-choniates-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: still ganda per blok kartu-alexios-angelos-nama diganti kartu-niketas-choniates-nama (tokoh/pihak kedua kalimat atau versi tegak berbingkai tokoh sama).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: still ganda per blok kartu-alexios-angelos-n",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-12",
+   "baris": [
+    "B6-12"
+   ],
+   "vo": "That August, men from the crusader camp crossed the harbour to plunder a mosque, a Muslim place of prayer, and Greeks ran to defend it.",
+   "peran": "peta",
+   "durasi_detik": 10.336,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "That August, men from the crusader camp crossed the harbour to",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.499
+    },
+    {
+     "teks": "plunder a mosque, a Muslim place of prayer,",
+     "mulai_detik": 4.499,
+     "selesai_detik": 7.74
+    },
+    {
+     "teks": "and Greeks ran to defend it.",
+     "mulai_detik": 7.74,
+     "selesai_detik": 10.036
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "wash": []
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png"
+   ],
+   "frame_km": 2232,
+   "kanvas": {
+    "id": "v3-B6-12",
+    "frame_km": 2232
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 12,
+    "ke": 24,
+    "gerak": "zoom-out",
+    "kata_pemicu": "crusader",
+    "dari_km": 1116,
+    "ke_km": 2232,
+    "mulai_detik": 0.5,
+    "durasi_detik": 8.7,
+    "selesai_detik": 9.2,
+    "hanyut_sampai_detik": 10.336
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+     "bbox": [
+      20.4290771484375,
+      37.98412194168221,
+      32.42889404296875,
+      43.1090040242731
+     ],
+     "span_deg": 12,
+     "frame_km": 1116,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png",
+     "bbox": [
+      14.425048828125,
+      35.27897825479309,
+      38.4246826171875,
+      45.52559248776562
+     ],
+     "span_deg": 24,
+     "frame_km": 2232,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Danube R.",
+     "lonlat": [
+      24.705,
+      43.744
+     ],
+     "set": "bersama",
+     "tampil_sejak_span": 30
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "tinggi": 58,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": "Constantinople",
+    "kota_regional": [
+     "Thessalonica",
+     "Philippopolis"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [],
+    "label_wilayah_koordinat": {},
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-constantinople",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Constantinople",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Aegean Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1203,
+   "pusat": "Constantinople",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Constantinople",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 8.24
+   },
+   "aksi_cerita": {
+    "pelaku": "Constantinople",
+    "tindakan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "sasaran": "Constantinople",
+    "akibat": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": [
+      "pin kota tier terkunci"
+     ],
+     "trigger": "beat: kota disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png [UJI]",
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel span12; ditambah pin regional hidup zaman itu dari fakta peta Tarnovo (1185-1393), Athens (1182-1458), Varna (1201-1390).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "He had to keep them: Greeks hated him for bringing a foreign army against their city and promising their church to the pope. Without it, he would lose throne and life, so asked them to stay until spring."
+  },
+  {
+   "kode": "B6-13",
+   "baris": [
+    "B6-13"
+   ],
+   "vo": "Pushed back, the attackers set fires to cover their retreat, and a great part of the city burned for two days.",
+   "peran": "still",
+   "durasi_detik": 8.108,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "Pushed back, the attackers set fires to cover their retreat,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.45
+    },
+    {
+     "teks": "and a great part of the city burned for two days.",
+     "mulai_detik": 4.45,
+     "selesai_detik": 7.808
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-P03.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-P03.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: kebakaran besar dua hari, sisa kota terbakar tanpa api menyala",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: kebakaran besar dua hari, sisa kota terbakar tanpa api menyala",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-14",
+   "baris": [
+    "B6-14"
+   ],
+   "vo": "Western merchants and families had lived there generations; Greeks called them Latins. Now, fearing revenge, they fled across the water to the crusader camp.",
+   "peran": "peta",
+   "durasi_detik": 11.836,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "Western merchants and families had lived there generations;",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.17
+    },
+    {
+     "teks": "Greeks called them Latins.",
+     "mulai_detik": 4.17,
+     "selesai_detik": 6.47
+    },
+    {
+     "teks": "Now, fearing revenge,",
+     "mulai_detik": 6.47,
+     "selesai_detik": 7.844
+    },
+    {
+     "teks": "they fled across the water to the crusader camp.",
+     "mulai_detik": 7.844,
+     "selesai_detik": 11.536
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "wash": []
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+    "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png"
+   ],
+   "frame_km": 2232,
+   "kanvas": {
+    "id": "v3-B6-14",
+    "frame_km": 2232
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 12,
+    "ke": 24,
+    "gerak": "zoom-out",
+    "kata_pemicu": "generations",
+    "dari_km": 1116,
+    "ke_km": 2232,
+    "mulai_detik": 0.5,
+    "durasi_detik": 10.2,
+    "selesai_detik": 10.7,
+    "hanyut_sampai_detik": 11.836
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png",
+     "bbox": [
+      20.4290771484375,
+      37.98412194168221,
+      32.42889404296875,
+      43.1090040242731
+     ],
+     "span_deg": 12,
+     "frame_km": 1116,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png",
+     "bbox": [
+      14.425048828125,
+      35.27897825479309,
+      38.4246826171875,
+      45.52559248776562
+     ],
+     "span_deg": 24,
+     "frame_km": 2232,
+     "anchor_lonlat": [
+      26.43,
+      40.595
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Danube R.",
+     "lonlat": [
+      24.705,
+      43.744
+     ],
+     "set": "bersama",
+     "tampil_sejak_span": 30
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "teks": "Constantinople",
+     "lonlat": [
+      28.98,
+      41.01
+     ],
+     "tinggi": 58,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Thessalonica",
+     "lonlat": [
+      22.94,
+      40.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Philippopolis",
+     "lonlat": [
+      24.75,
+      42.15
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Tarnovo",
+     "lonlat": [
+      25.62,
+      43.08
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "teks": "Athens",
+     "lonlat": [
+      23.73,
+      37.98
+     ],
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Varna",
+     "lonlat": [
+      27.91,
+      43.21
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Durazzo",
+     "lonlat": [
+      19.45,
+      41.31
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Ragusa",
+     "lonlat": [
+      18.11,
+      42.64
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sinope",
+     "lonlat": [
+      35.15,
+      42.03
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Skopje",
+     "lonlat": [
+      21.43,
+      42.0
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Sredets",
+     "lonlat": [
+      23.33,
+      42.7
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 30
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": "Constantinople",
+    "kota_regional": [
+     "Thessalonica",
+     "Philippopolis"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [],
+    "label_wilayah_koordinat": {},
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-constantinople",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Constantinople",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Aegean Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1203,
+   "pusat": "Constantinople",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Constantinople",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 9.74
+   },
+   "aksi_cerita": {
+    "pelaku": "Constantinople",
+    "tindakan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "sasaran": "Constantinople",
+    "akibat": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": [
+      "pin kota tier terkunci"
+     ],
+     "trigger": "beat: kota disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span12-uji.png [UJI]",
+      "base-map/20270101-v3-2643-4060-environment-base-map-panel-dem-span24-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2232
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel span12; ditambah pin regional hidup zaman itu dari fakta peta Tarnovo (1185-1393), Athens (1182-1458), Varna (1201-1390).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: cek_model kota <12 di frame Konstantinopel s",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "Pushed back, the attackers set fires to cover their retreat, and a great part of the city burned for two days."
+  },
+  {
+   "kode": "B6-15",
+   "baris": [
+    "B6-15"
+   ],
+   "vo": "By winter, the payments had stopped. The crusaders sent envoys with an ultimatum: pay what was promised, or they would take it themselves.",
+   "peran": "still",
+   "durasi_detik": 11.199,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "By winter, the payments had stopped.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 3.39
+    },
+    {
+     "teks": "The crusaders sent envoys with an ultimatum:",
+     "mulai_detik": 3.39,
+     "selesai_detik": 7.17
+    },
+    {
+     "teks": "pay what was promised, or they would take it themselves.",
+     "mulai_detik": 7.17,
+     "selesai_detik": 10.899
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-boniface-of-montferrat-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-boniface-of-montferrat-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: utusan ultimatum musim dingin",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: utusan ultimatum musim dingin",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B6-16",
+   "baris": [
+    "B6-16"
+   ],
+   "vo": "He had brought an army to win a throne, but he could not pay that army in full. Every payment made cost him more of his own people.",
+   "peran": "still",
+   "durasi_detik": 11.563,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "He had brought an army to win a throne,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 3.68
+    },
+    {
+     "teks": "but he could not pay that army in full.",
+     "mulai_detik": 3.68,
+     "selesai_detik": 6.8
+    },
+    {
+     "teks": "Every payment made cost him more of his own people.",
+     "mulai_detik": 6.8,
+     "selesai_detik": 10.263
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-enrico-dandolo-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-enrico-dandolo-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: still ganda per blok kartu-alexios-angelos-nama diganti kartu-enrico-dandolo-nama (tokoh/pihak kedua kalimat atau versi tegak berbingkai tokoh sama).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: still ganda per blok kartu-alexios-angelos-n",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  }
+ ],
+ "kunci_kowalski_auto": "LOCKED Kowalski auto 2027-01-01 perintah Skipper 15:14 WIB langsung final; status_kunci header tetap TEST/UJI sesuai gate sah, penguncian aset di MANIFEST 03 + state, bukan vonis mata Skipper, dapat dibatalkan"
+}

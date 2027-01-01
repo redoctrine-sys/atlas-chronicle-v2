@@ -1,0 +1,1826 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B09/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN8",
+  "B9-01",
+  "B9-02",
+  "B9-03",
+  "B9-04",
+  "B9-05",
+  "B9-06",
+  "B9-07",
+  "B9-08",
+  "B9-09"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 10,
+  "total_kata_kanon": 192,
+  "total_kata_tts": 192,
+  "total_durasi_dtk": 91.13,
+  "pace_agregat": 2.107,
+  "laju_naskah_agregat": 2.107,
+  "total_jeda_rancang_dtk": 1.8,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 92.93,
+  "estimasi_wpm_film_batas_atas": 124.0,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN8",
+   "babak": "BABAK II",
+   "teks_kanon": "Because Constantinople now had Latin rulers, the Greeks needed refuges. One began before the city fell, helped by Tamar, queen of Georgia.",
+   "teks_tts": "Because Constantinople now had Latin rulers, the Greeks needed refuges. One began before the city fell, helped by Tamar, queen of Georgia.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN8.mp3",
+   "sha256": "3b9e763339d71915777dac3b9089a1fbf00cf7a1149b95d6b2f5e0ca28a4e18e",
+   "durasi_dtk": 10.781,
+   "onset_dtk": 0.079,
+   "offset_dtk": 10.707,
+   "rms_dbfs": -21.27,
+   "peak_dbfs": -1.2,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.041,
+   "laju_naskah": 2.041,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Because",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.601,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 1,
+     "mulai_s": 0.601,
+     "selesai_s": 1.931,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "now",
+     "i": 2,
+     "mulai_s": 1.931,
+     "selesai_s": 2.201,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 2.201,
+     "selesai_s": 2.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Latin",
+     "i": 4,
+     "mulai_s": 2.47,
+     "selesai_s": 2.992,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rulers,",
+     "i": 5,
+     "mulai_s": 2.992,
+     "selesai_s": 3.531,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 3.531,
+     "selesai_s": 3.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Greeks",
+     "i": 7,
+     "mulai_s": 3.8,
+     "selesai_s": 4.105,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "needed",
+     "i": 8,
+     "mulai_s": 4.105,
+     "selesai_s": 4.627,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refuges.",
+     "i": 9,
+     "mulai_s": 4.627,
+     "selesai_s": 5.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "One",
+     "i": 10,
+     "mulai_s": 5.94,
+     "selesai_s": 6.181,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "began",
+     "i": 11,
+     "mulai_s": 6.181,
+     "selesai_s": 6.679,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "before",
+     "i": 12,
+     "mulai_s": 6.679,
+     "selesai_s": 7.177,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 13,
+     "mulai_s": 7.177,
+     "selesai_s": 7.434,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city",
+     "i": 14,
+     "mulai_s": 7.434,
+     "selesai_s": 7.916,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fell,",
+     "i": 15,
+     "mulai_s": 7.916,
+     "selesai_s": 8.19,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "helped",
+     "i": 16,
+     "mulai_s": 8.39,
+     "selesai_s": 8.912,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 17,
+     "mulai_s": 8.912,
+     "selesai_s": 9.155,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tamar,",
+     "i": 18,
+     "mulai_s": 9.155,
+     "selesai_s": 9.66,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "queen",
+     "i": 19,
+     "mulai_s": 9.81,
+     "selesai_s": 10.03,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 20,
+     "mulai_s": 10.03,
+     "selesai_s": 10.235,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Georgia.",
+     "i": 21,
+     "mulai_s": 10.235,
+     "selesai_s": 10.66,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B9-01",
+   "babak": "BABAK II",
+   "teks_kanon": "That refuge began with Tamar, queen of Georgia. She had held her father's crown against nobles who resisted a woman ruler, and built Georgia. In 1204 she used that strength for two relatives.",
+   "teks_tts": "That refuge began with Tamar, queen of Georgia. She had held her father's crown against nobles who resisted a woman ruler, and built Georgia. In 1204 she used that strength for two relatives.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-01.mp3",
+   "sha256": "831e58ac7d9c83d353af58b563e672452ae8489203a3bd2730f8e32b704b8e1c",
+   "durasi_dtk": 15.327,
+   "onset_dtk": 0.092,
+   "offset_dtk": 15.235,
+   "rms_dbfs": -21.0,
+   "peak_dbfs": -1.09,
+   "kata_kanon": 33,
+   "kata_tts": 33,
+   "pace": 2.153,
+   "laju_naskah": 2.153,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "That",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.381,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refuge",
+     "i": 1,
+     "mulai_s": 0.381,
+     "selesai_s": 0.91,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "began",
+     "i": 2,
+     "mulai_s": 0.91,
+     "selesai_s": 1.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 3,
+     "mulai_s": 1.44,
+     "selesai_s": 1.731,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tamar,",
+     "i": 4,
+     "mulai_s": 1.731,
+     "selesai_s": 2.26,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "queen",
+     "i": 5,
+     "mulai_s": 2.47,
+     "selesai_s": 2.734,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 6,
+     "mulai_s": 2.734,
+     "selesai_s": 2.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Georgia.",
+     "i": 7,
+     "mulai_s": 2.98,
+     "selesai_s": 3.49,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "She",
+     "i": 8,
+     "mulai_s": 4.04,
+     "selesai_s": 4.279,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 9,
+     "mulai_s": 4.279,
+     "selesai_s": 4.518,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 10,
+     "mulai_s": 4.518,
+     "selesai_s": 4.772,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 11,
+     "mulai_s": 4.772,
+     "selesai_s": 5.011,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father's",
+     "i": 12,
+     "mulai_s": 5.011,
+     "selesai_s": 5.504,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crown",
+     "i": 13,
+     "mulai_s": 5.504,
+     "selesai_s": 5.774,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "against",
+     "i": 14,
+     "mulai_s": 5.774,
+     "selesai_s": 6.251,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "nobles",
+     "i": 15,
+     "mulai_s": 6.251,
+     "selesai_s": 6.729,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "who",
+     "i": 16,
+     "mulai_s": 6.729,
+     "selesai_s": 6.968,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "resisted",
+     "i": 17,
+     "mulai_s": 6.968,
+     "selesai_s": 7.668,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 18,
+     "mulai_s": 7.668,
+     "selesai_s": 7.876,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "woman",
+     "i": 19,
+     "mulai_s": 7.876,
+     "selesai_s": 8.338,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruler,",
+     "i": 20,
+     "mulai_s": 8.338,
+     "selesai_s": 8.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 21,
+     "mulai_s": 9.21,
+     "selesai_s": 9.485,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "built",
+     "i": 22,
+     "mulai_s": 9.485,
+     "selesai_s": 9.778,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Georgia.",
+     "i": 23,
+     "mulai_s": 9.778,
+     "selesai_s": 10.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 24,
+     "mulai_s": 10.99,
+     "selesai_s": 11.213,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204",
+     "i": 25,
+     "mulai_s": 11.213,
+     "selesai_s": 12.249,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "she",
+     "i": 26,
+     "mulai_s": 12.249,
+     "selesai_s": 12.488,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "used",
+     "i": 27,
+     "mulai_s": 12.488,
+     "selesai_s": 12.933,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 28,
+     "mulai_s": 12.933,
+     "selesai_s": 13.187,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "strength",
+     "i": 29,
+     "mulai_s": 13.187,
+     "selesai_s": 13.503,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 30,
+     "mulai_s": 13.503,
+     "selesai_s": 13.742,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "two",
+     "i": 31,
+     "mulai_s": 13.742,
+     "selesai_s": 13.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "relatives.",
+     "i": 32,
+     "mulai_s": 14.15,
+     "selesai_s": 15.19,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B9-02",
+   "babak": "BABAK II",
+   "teks_kanon": "Before that, she may also have held a grudge: Georgian tradition linked it to a confiscated gift for monks.",
+   "teks_tts": "Before that, she may also have held a grudge: Georgian tradition linked it to a confiscated gift for monks.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-02.mp3",
+   "sha256": "ddb34cc67451ec16111bdb0f98cda60755e92b6985bcb4987e2b8721f2de74ab",
+   "durasi_dtk": 7.872,
+   "onset_dtk": 0.102,
+   "offset_dtk": 7.775,
+   "rms_dbfs": -21.26,
+   "peak_dbfs": -1.06,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 2.414,
+   "laju_naskah": 2.414,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Before",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.62,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that,",
+     "i": 1,
+     "mulai_s": 0.62,
+     "selesai_s": 0.906,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "she",
+     "i": 2,
+     "mulai_s": 0.906,
+     "selesai_s": 1.175,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "may",
+     "i": 3,
+     "mulai_s": 1.175,
+     "selesai_s": 1.426,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "also",
+     "i": 4,
+     "mulai_s": 1.426,
+     "selesai_s": 1.928,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "have",
+     "i": 5,
+     "mulai_s": 1.928,
+     "selesai_s": 2.197,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 6,
+     "mulai_s": 2.197,
+     "selesai_s": 2.483,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 7,
+     "mulai_s": 2.483,
+     "selesai_s": 2.716,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "grudge:",
+     "i": 8,
+     "mulai_s": 2.716,
+     "selesai_s": 3.02,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Georgian",
+     "i": 9,
+     "mulai_s": 3.44,
+     "selesai_s": 3.952,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tradition",
+     "i": 10,
+     "mulai_s": 3.952,
+     "selesai_s": 4.703,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "linked",
+     "i": 11,
+     "mulai_s": 4.703,
+     "selesai_s": 5.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 12,
+     "mulai_s": 5.215,
+     "selesai_s": 5.454,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 13,
+     "mulai_s": 5.454,
+     "selesai_s": 5.693,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 14,
+     "mulai_s": 5.693,
+     "selesai_s": 5.915,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "confiscated",
+     "i": 15,
+     "mulai_s": 5.915,
+     "selesai_s": 6.922,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gift",
+     "i": 16,
+     "mulai_s": 6.922,
+     "selesai_s": 7.195,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 17,
+     "mulai_s": 7.195,
+     "selesai_s": 7.451,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "monks.",
+     "i": 18,
+     "mulai_s": 7.451,
+     "selesai_s": 7.74,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B9-03",
+   "babak": "BABAK II",
+   "teks_kanon": "The relatives were David Komnenos and another Alexios. They were grandsons of an earlier emperor of Constantinople, then living at her court.",
+   "teks_tts": "The relatives were David Komnenos and another Alexios. They were grandsons of an earlier emperor of Constantinople, then living at her court.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-03.mp3",
+   "sha256": "c75e4408f8986761a00e18583445e47614d38a1af0f2a2f5af3ae06a20688a0f",
+   "durasi_dtk": 11.736,
+   "onset_dtk": 0.097,
+   "offset_dtk": 11.615,
+   "rms_dbfs": -19.36,
+   "peak_dbfs": -1.09,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 1.875,
+   "laju_naskah": 1.875,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.372,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "relatives",
+     "i": 1,
+     "mulai_s": 0.372,
+     "selesai_s": 1.407,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 2,
+     "mulai_s": 1.407,
+     "selesai_s": 1.679,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "David",
+     "i": 3,
+     "mulai_s": 1.679,
+     "selesai_s": 2.206,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Komnenos",
+     "i": 4,
+     "mulai_s": 2.206,
+     "selesai_s": 3.004,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 5,
+     "mulai_s": 3.004,
+     "selesai_s": 3.276,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "another",
+     "i": 6,
+     "mulai_s": 3.276,
+     "selesai_s": 4.057,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Alexios.",
+     "i": 7,
+     "mulai_s": 4.057,
+     "selesai_s": 4.82,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "They",
+     "i": 8,
+     "mulai_s": 5.3,
+     "selesai_s": 5.532,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 9,
+     "mulai_s": 5.532,
+     "selesai_s": 5.765,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "grandsons",
+     "i": 10,
+     "mulai_s": 5.765,
+     "selesai_s": 6.275,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 11,
+     "mulai_s": 6.275,
+     "selesai_s": 6.493,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 12,
+     "mulai_s": 6.493,
+     "selesai_s": 6.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "earlier",
+     "i": 13,
+     "mulai_s": 6.71,
+     "selesai_s": 7.16,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor",
+     "i": 14,
+     "mulai_s": 7.31,
+     "selesai_s": 8.019,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 15,
+     "mulai_s": 8.019,
+     "selesai_s": 8.25,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople,",
+     "i": 16,
+     "mulai_s": 8.25,
+     "selesai_s": 9.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "then",
+     "i": 17,
+     "mulai_s": 9.85,
+     "selesai_s": 10.145,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "living",
+     "i": 18,
+     "mulai_s": 10.145,
+     "selesai_s": 10.699,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 19,
+     "mulai_s": 10.699,
+     "selesai_s": 10.958,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 20,
+     "mulai_s": 10.958,
+     "selesai_s": 11.235,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "court.",
+     "i": 21,
+     "mulai_s": 11.235,
+     "selesai_s": 11.53,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B9-04",
+   "babak": "BABAK II",
+   "teks_kanon": "In April 1204, shortly before Constantinople fell, her troops helped them take Trebizond, a Black Sea port.",
+   "teks_tts": "In April 1204, shortly before Constantinople fell, her troops helped them take Trebizond, a Black Sea port.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-04.mp3",
+   "sha256": "ebb74d56cf19b58c60631e101f1c8a88f058ca490bbffd4bf4ced75726051267",
+   "durasi_dtk": 8.69,
+   "onset_dtk": 0.104,
+   "offset_dtk": 8.563,
+   "rms_dbfs": -21.47,
+   "peak_dbfs": -1.96,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 1.956,
+   "laju_naskah": 1.956,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.331,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "April",
+     "i": 1,
+     "mulai_s": 0.331,
+     "selesai_s": 0.81,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 2,
+     "mulai_s": 0.81,
+     "selesai_s": 1.886,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shortly",
+     "i": 3,
+     "mulai_s": 1.886,
+     "selesai_s": 2.397,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "before",
+     "i": 4,
+     "mulai_s": 2.397,
+     "selesai_s": 2.875,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 5,
+     "mulai_s": 2.875,
+     "selesai_s": 4.096,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fell,",
+     "i": 6,
+     "mulai_s": 4.096,
+     "selesai_s": 4.36,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 7,
+     "mulai_s": 4.88,
+     "selesai_s": 5.157,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "troops",
+     "i": 8,
+     "mulai_s": 5.157,
+     "selesai_s": 5.469,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "helped",
+     "i": 9,
+     "mulai_s": 5.469,
+     "selesai_s": 6.023,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 10,
+     "mulai_s": 6.023,
+     "selesai_s": 6.317,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "take",
+     "i": 11,
+     "mulai_s": 6.317,
+     "selesai_s": 6.594,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Trebizond,",
+     "i": 12,
+     "mulai_s": 6.594,
+     "selesai_s": 7.424,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 13,
+     "mulai_s": 7.424,
+     "selesai_s": 7.664,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Black",
+     "i": 14,
+     "mulai_s": 7.664,
+     "selesai_s": 7.977,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Sea",
+     "i": 15,
+     "mulai_s": 7.977,
+     "selesai_s": 8.235,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "port.",
+     "i": 16,
+     "mulai_s": 8.235,
+     "selesai_s": 8.53,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B9-05",
+   "babak": "BABAK II",
+   "teks_kanon": "After the capital fell, that small conquest became the Empire of Trebizond, a Greek state in exile.",
+   "teks_tts": "After the capital fell, that small conquest became the Empire of Trebizond, a Greek state in exile.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-05.mp3",
+   "sha256": "5810ecc10cb30d28d6e3a1858854f12a5a5cd659e304935237f85d572fc4b795",
+   "durasi_dtk": 8.236,
+   "onset_dtk": 0.096,
+   "offset_dtk": 8.16,
+   "rms_dbfs": -22.72,
+   "peak_dbfs": -1.52,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 2.064,
+   "laju_naskah": 2.064,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "After",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.6,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.6,
+     "selesai_s": 0.864,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "capital",
+     "i": 2,
+     "mulai_s": 0.864,
+     "selesai_s": 1.62,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fell,",
+     "i": 3,
+     "mulai_s": 1.77,
+     "selesai_s": 2.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 4,
+     "mulai_s": 2.12,
+     "selesai_s": 2.42,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "small",
+     "i": 5,
+     "mulai_s": 2.42,
+     "selesai_s": 2.738,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "conquest",
+     "i": 6,
+     "mulai_s": 2.738,
+     "selesai_s": 3.32,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "became",
+     "i": 7,
+     "mulai_s": 3.32,
+     "selesai_s": 3.865,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 3.865,
+     "selesai_s": 4.147,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Empire",
+     "i": 9,
+     "mulai_s": 4.147,
+     "selesai_s": 4.692,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 10,
+     "mulai_s": 4.692,
+     "selesai_s": 4.955,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Trebizond,",
+     "i": 11,
+     "mulai_s": 4.955,
+     "selesai_s": 5.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 12,
+     "mulai_s": 5.99,
+     "selesai_s": 6.265,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Greek",
+     "i": 13,
+     "mulai_s": 6.265,
+     "selesai_s": 6.602,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "state",
+     "i": 14,
+     "mulai_s": 6.602,
+     "selesai_s": 6.938,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 15,
+     "mulai_s": 6.938,
+     "selesai_s": 7.234,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "exile.",
+     "i": 16,
+     "mulai_s": 7.234,
+     "selesai_s": 8.1,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B9-06",
+   "babak": "BABAK II",
+   "teks_kanon": "In effect, it guarded Georgia's flank and her Black Sea trade, with her kin holding it.",
+   "teks_tts": "In effect, it guarded Georgia's flank and her Black Sea trade, with her kin holding it.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-06.mp3",
+   "sha256": "1ca5d77c3ce924e18592e8f5298d4486ea8cbc02c646e961954a17d57a59a115",
+   "durasi_dtk": 6.599,
+   "onset_dtk": 0.097,
+   "offset_dtk": 6.479,
+   "rms_dbfs": -21.81,
+   "peak_dbfs": -1.11,
+   "kata_kanon": 16,
+   "kata_tts": 16,
+   "pace": 2.425,
+   "laju_naskah": 2.425,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.41,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "effect,",
+     "i": 1,
+     "mulai_s": 0.41,
+     "selesai_s": 1.074,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 2,
+     "mulai_s": 1.074,
+     "selesai_s": 1.384,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "guarded",
+     "i": 3,
+     "mulai_s": 1.384,
+     "selesai_s": 2.048,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Georgia's",
+     "i": 4,
+     "mulai_s": 2.048,
+     "selesai_s": 2.712,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "flank",
+     "i": 5,
+     "mulai_s": 2.712,
+     "selesai_s": 3.087,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 6,
+     "mulai_s": 3.087,
+     "selesai_s": 3.419,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 7,
+     "mulai_s": 3.419,
+     "selesai_s": 3.751,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Black",
+     "i": 8,
+     "mulai_s": 3.751,
+     "selesai_s": 4.126,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Sea",
+     "i": 9,
+     "mulai_s": 4.126,
+     "selesai_s": 4.436,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "trade,",
+     "i": 10,
+     "mulai_s": 4.436,
+     "selesai_s": 4.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 11,
+     "mulai_s": 4.96,
+     "selesai_s": 5.222,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 12,
+     "mulai_s": 5.222,
+     "selesai_s": 5.467,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kin",
+     "i": 13,
+     "mulai_s": 5.467,
+     "selesai_s": 5.713,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "holding",
+     "i": 14,
+     "mulai_s": 5.713,
+     "selesai_s": 6.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 15,
+     "mulai_s": 6.22,
+     "selesai_s": 6.45,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B9-07",
+   "babak": "BABAK II",
+   "teks_kanon": "She died in 1213. She had built her kingdom, not lost it.",
+   "teks_tts": "She died in 1213. She had built her kingdom, not lost it.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-07.mp3",
+   "sha256": "a4dd42cca596484ad7aa362a36b608f831f371899d9a5a1ce04e5c71dd6bab56",
+   "durasi_dtk": 5.145,
+   "onset_dtk": 0.103,
+   "offset_dtk": 5.006,
+   "rms_dbfs": -22.61,
+   "peak_dbfs": -4.59,
+   "kata_kanon": 12,
+   "kata_tts": 12,
+   "pace": 2.332,
+   "laju_naskah": 2.332,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "She",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.396,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "died",
+     "i": 1,
+     "mulai_s": 0.396,
+     "selesai_s": 0.681,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 2,
+     "mulai_s": 0.681,
+     "selesai_s": 0.948,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1213.",
+     "i": 3,
+     "mulai_s": 0.948,
+     "selesai_s": 2.19,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "She",
+     "i": 4,
+     "mulai_s": 2.65,
+     "selesai_s": 2.859,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 5,
+     "mulai_s": 2.859,
+     "selesai_s": 3.068,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "built",
+     "i": 6,
+     "mulai_s": 3.068,
+     "selesai_s": 3.29,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her",
+     "i": 7,
+     "mulai_s": 3.29,
+     "selesai_s": 3.499,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kingdom,",
+     "i": 8,
+     "mulai_s": 3.499,
+     "selesai_s": 3.93,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 9,
+     "mulai_s": 4.15,
+     "selesai_s": 4.427,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lost",
+     "i": 10,
+     "mulai_s": 4.427,
+     "selesai_s": 4.721,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 11,
+     "mulai_s": 4.721,
+     "selesai_s": 4.98,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B9-08",
+   "babak": "BABAK II",
+   "teks_kanon": "Her son George the Fourth, called Lasha, succeeded her. Within a generation, Mongol and Khwarezmian armies would break Georgia's power.",
+   "teks_tts": "Her son George the Fourth, called Lasha, succeeded her. Within a generation, Mongol and Khwarezmian armies would break Georgia's power.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-08.mp3",
+   "sha256": "9d0eef7006a851faaeb6e267609cfdcf38bca44d62c7daf6071c4e6248db541c",
+   "durasi_dtk": 9.645,
+   "onset_dtk": 0.067,
+   "offset_dtk": 9.566,
+   "rms_dbfs": -19.04,
+   "peak_dbfs": -0.94,
+   "kata_kanon": 20,
+   "kata_tts": 20,
+   "pace": 2.074,
+   "laju_naskah": 2.074,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Her",
+     "i": 0,
+     "mulai_s": 0.07,
+     "selesai_s": 0.348,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "son",
+     "i": 1,
+     "mulai_s": 0.348,
+     "selesai_s": 0.626,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "George",
+     "i": 2,
+     "mulai_s": 0.626,
+     "selesai_s": 0.922,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 0.922,
+     "selesai_s": 1.199,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Fourth,",
+     "i": 4,
+     "mulai_s": 1.199,
+     "selesai_s": 1.514,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 5,
+     "mulai_s": 1.514,
+     "selesai_s": 2.069,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Lasha,",
+     "i": 6,
+     "mulai_s": 2.069,
+     "selesai_s": 2.607,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "succeeded",
+     "i": 7,
+     "mulai_s": 2.607,
+     "selesai_s": 3.422,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "her.",
+     "i": 8,
+     "mulai_s": 3.422,
+     "selesai_s": 3.7,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Within",
+     "i": 9,
+     "mulai_s": 4.27,
+     "selesai_s": 4.78,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 10,
+     "mulai_s": 4.78,
+     "selesai_s": 5.001,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "generation,",
+     "i": 11,
+     "mulai_s": 5.001,
+     "selesai_s": 5.971,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 12,
+     "mulai_s": 5.971,
+     "selesai_s": 6.481,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 13,
+     "mulai_s": 6.481,
+     "selesai_s": 6.736,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khwarezmian",
+     "i": 14,
+     "mulai_s": 6.736,
+     "selesai_s": 7.517,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "armies",
+     "i": 15,
+     "mulai_s": 7.517,
+     "selesai_s": 8.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 16,
+     "mulai_s": 8.14,
+     "selesai_s": 8.386,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "break",
+     "i": 17,
+     "mulai_s": 8.386,
+     "selesai_s": 8.632,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Georgia's",
+     "i": 18,
+     "mulai_s": 8.632,
+     "selesai_s": 9.093,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "power.",
+     "i": 19,
+     "mulai_s": 9.093,
+     "selesai_s": 9.54,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "B9-09",
+   "babak": "BABAK II",
+   "teks_kanon": "Georgia faded; Trebizond, the state she helped start, lasted two hundred and fifty-seven years.",
+   "teks_tts": "Georgia faded; Trebizond, the state she helped start, lasted two hundred and fifty-seven years.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B9-09.mp3",
+   "sha256": "966a51e2be1d7900189fa395c7bf6ff756c734cdc3c2bff181dbd8b6768ee408",
+   "durasi_dtk": 7.099,
+   "onset_dtk": 0.092,
+   "offset_dtk": 6.944,
+   "rms_dbfs": -21.09,
+   "peak_dbfs": -1.34,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 1.972,
+   "laju_naskah": 1.972,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Georgia",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "faded;",
+     "i": 1,
+     "mulai_s": 0.64,
+     "selesai_s": 1.18,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Trebizond,",
+     "i": 2,
+     "mulai_s": 1.5,
+     "selesai_s": 2.306,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 2.306,
+     "selesai_s": 2.574,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "state",
+     "i": 4,
+     "mulai_s": 2.574,
+     "selesai_s": 2.861,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "she",
+     "i": 5,
+     "mulai_s": 2.861,
+     "selesai_s": 3.129,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "helped",
+     "i": 6,
+     "mulai_s": 3.129,
+     "selesai_s": 3.666,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "start,",
+     "i": 7,
+     "mulai_s": 3.666,
+     "selesai_s": 4.1,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lasted",
+     "i": 8,
+     "mulai_s": 4.34,
+     "selesai_s": 4.82,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "two",
+     "i": 9,
+     "mulai_s": 4.94,
+     "selesai_s": 5.162,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "hundred",
+     "i": 10,
+     "mulai_s": 5.162,
+     "selesai_s": 5.619,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 11,
+     "mulai_s": 5.619,
+     "selesai_s": 5.841,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fifty-seven",
+     "i": 12,
+     "mulai_s": 5.841,
+     "selesai_s": 6.698,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years.",
+     "i": 13,
+     "mulai_s": 6.698,
+     "selesai_s": 6.92,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

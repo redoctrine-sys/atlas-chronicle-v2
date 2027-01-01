@@ -654,7 +654,9 @@ def kota_terkunci():
                     kota.setdefault(nama, peran)
         import fakta_peta
         for nama, k in fakta_peta.data()["kota"].items():
-            kota.setdefault(nama, k["peran"])
+            # fakta peta lebih baru dari data zoom kontinu: peran
+            # fakta menang (Kowalski auto 2027-01-01)
+            kota[nama] = k["peran"]
         _kota_cache = kota
     return _kota_cache
 

@@ -425,5 +425,440 @@
    "versi_repo": "f1eb9cd20630",
    "diperiksa": "gambar gabungan dilihat: 24 entri, label benar"
   }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok01.png",
+  "size": 3966591,
+  "sha256": "fe4f7421912824edd73122a0daba67a5b5db3cd6536755007234145906bc1493",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B01-18.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B01-18, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok02.png",
+  "size": 3903011,
+  "sha256": "8a30ad7c1b0aed38c80d16d1c8a28e5cef853085a98fa65fcd16b8240b40e4dd",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B02-03.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B02-03 (placeholder UJI diganti lane still-mapping 2027-01-01), belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok03.png",
+  "size": 3887278,
+  "sha256": "a402b9804e1ec4a1137cbae135868b6c2b2ffa0e51abad3f2acc8fc5ce57fb1f",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B03-03.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B03-03 (placeholder UJI diganti lane still-mapping 2027-01-01), belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok04.png",
+  "size": 4343739,
+  "sha256": "55903027cc33883cbe4744d77ca785f2378ba6bcdcdc3569ee2be76adc2a6bae",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B04-12.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B04-12, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok05.png",
+  "size": 3985154,
+  "sha256": "5979550243a555f90015a73b75b22381fa184f22b99c7a727c5580b33eb6492a",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B05-05.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B05-05, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok06.png",
+  "size": 4047628,
+  "sha256": "7982177a4f2effc95dc063a744ae2c03567d6d4504af8e96fdcd7bb9d3855ecb",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B06-05.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B06-05, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok07.png",
+  "size": 4638143,
+  "sha256": "a960cf615134a92d9b71e9314e1a6159ce38813e11b9b9bff7e0ae40d2961639",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B07-18.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B07-18 (placeholder UJI diganti lane still-mapping 2027-01-01), belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok08.png",
+  "size": 4435717,
+  "sha256": "4483d7cba877fd86428a247512b9b8229929f6e85b2c6949a5e5a9fcb1dc5398",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B08-09.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B08-09 (placeholder UJI diganti lane still-mapping 2027-01-01), belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok09.png",
+  "size": 3302280,
+  "sha256": "22370539808234d09c5854bf8c1ba91e9fcf6b3d47c3807e33eec703d98076a2",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B09-03.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B09-03, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok10.png",
+  "size": 3905182,
+  "sha256": "fa1c0fc26b446646105181dc1269337ef12472d0780cbc727c64fae6a8fc3b06",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B10-11.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B10-11 (placeholder UJI diganti lane still-mapping 2027-01-01), belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok11.png",
+  "size": 4169125,
+  "sha256": "d01eb07ff1c462fe6dc68b7b4f9129844680e7267d9b9d7abf24ef44e2b2b2ba",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B11-09.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B11-09, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok12.png",
+  "size": 3676349,
+  "sha256": "8b3c9825d61ec9e7ddc230ad062c751860c22519b593c42ee2a46231673b72bb",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B12-07.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B12-07, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok13.png",
+  "size": 4068387,
+  "sha256": "3374729f48852bf5fbcfe33b68d13391c145629dd962ad2013b50c8d38ca76a0",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B13-15.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B13-15 (placeholder UJI diganti lane still-mapping 2027-01-01), belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok14.png",
+  "size": 4178276,
+  "sha256": "8a69b57d603997b149c157111e5c6fde1a56acbbf0acdc981fe6e7c7fde6adba",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B14-14.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B14-14 (placeholder UJI diganti lane still-mapping 2027-01-01), belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok15.png",
+  "size": 4272677,
+  "sha256": "bffde7a7d40cfa3d392de0c9d5299d037e270d09bafc9a7f089c743914659653",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B15-14.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B15-14, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok16.png",
+  "size": 4190105,
+  "sha256": "15a466ce939627082f1d0166d3e5cb8477e78457dbda58e3604554fb8520a809",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B16-10.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B16-10, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok17.png",
+  "size": 4239928,
+  "sha256": "b695f2a8c14a422003ee075e21053968209a6259148b994b68bf7c801f70103c",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B17-06.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B17-06, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok18.png",
+  "size": 4163555,
+  "sha256": "5a6f59d22acc5f8440d60114f5a9aeb1fcd385404dab8676b5ff7bc5ca857432",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B18-08.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B18-08, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok19.png",
+  "size": 4273053,
+  "sha256": "5ed9045c669494a6eae0b4e762f29f52428cb0bfa966fcdf0b3f49113d2d02c1",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B19-06.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B19-06, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok20.png",
+  "size": 4207006,
+  "sha256": "9b88f886422045ae5ad8cb779824efac28819d3903ea29fab3656a78f99217ed",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B20-20.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B20-20, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok21.png",
+  "size": 3997934,
+  "sha256": "99a239405c15181998396bf6d1077b4b9f07639d73441659d4a4f9205d63eedc",
+  "licence": "Project-proprietary (own generated artwork)",
+  "gambar_ai": true,
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "recreate-eps1-auto/stills/S-B21-20.png",
+  "status_sebelum_kunci_kowalski_auto": "test — still-card asli dari S-B21-20, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "collage/20270101-konstantinopel-rel-timeline-collage-alpha-v0.1.0-UJI.png",
+  "size": 1004074,
+  "sha256": "f3cfff1e90fbf1a251accb4bfa50a2672f7f5b644db93706697239b027384c62",
+  "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator UJI (Terrarium/Natural Earth, atribusi di environment MANIFEST)",
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "rel_timeline_collage.py --episode 3 (render ulang lane still-mapping 2027-01-01, still-card asli 21/21)",
+  "status_sebelum_kunci_kowalski_auto": "UJI v0.1.0: 21 still-card asli (placeholder 0, lane still-mapping 2027-01-01), belum vonis Skipper; tidak masuk final",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+  "size": 4893777,
+  "sha256": "4b520660fa5fad6841ffd708848ad87c058772b6c67c8d4ac95a3f1079c66254",
+  "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator UJI (Terrarium/Natural Earth, atribusi di environment MANIFEST)",
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "rel_timeline_collage.py --episode 3 (render ulang lane still-mapping 2027-01-01, still-card asli 21/21)",
+  "status_sebelum_kunci_kowalski_auto": "UJI v0.1.0: 21 still-card asli (placeholder 0, lane still-mapping 2027-01-01), belum vonis Skipper; tidak masuk final",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  }
 ]

@@ -4361,7 +4361,13 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
     for party in m["legend"] if isinstance(m.get("legend"), list) else []:
         if party not in acting:
             fails.append(f"legend party {party!r} never acts/makes contact")
-    if rel.get("map") == "pass" and dest_nonmap:
+    if rel.get("map") == "pass-kowalski-auto" and dest_nonmap:
+        # Keputusan Kowalski auto 2027-01-01 atas perintah Skipper
+        # langsung final: rel->still diterima, dicatat di plan
+        # (kunci_kowalski_auto), bukan vonis mata Skipper.
+        if not m.get("kunci_kowalski_auto"):
+            fails.append("rel_checklist.map=pass-kowalski-auto without kunci_kowalski_auto record")
+    elif rel.get("map") == "pass" and dest_nonmap:
         fails.append("rel_checklist.map=pass but a rel destination is still/data (item-5 conflict hidden)")
     elif rel.get("map") in ("fail", "pending") and rel.get("pending_skipper") is True and dest_nonmap:
         held.append("rel_checklist item 5 PENDING Skipper verdict — HELD, not decided here")

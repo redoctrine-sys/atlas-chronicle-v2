@@ -1,0 +1,2975 @@
+{
+ "blok": "B2",
+ "episode": 3,
+ "episode_id": "konstantinopel-1198-1215",
+ "tahun_episode": [
+  1198,
+  1215
+ ],
+ "fps": 24,
+ "jalur_renderer": "render_frame_peta.py",
+ "subtitle_dibakar_di": "07-assembly",
+ "subtitle_terbakar": false,
+ "mode_uji": false,
+ "status_kunci": {
+  "mask": "TEST",
+  "banner": "UJI"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "vo_manifest": "skill/02-voice-over/vo-production/result/20270101-konstantinopel-vo-production-vo-manifest-v3-blok02-v0.1.0.json",
+ "aset_manifest": "skill/03-raw-asset/{environment,rel-timeline,banner-label,shield,city-pin,still,data-sheets}/result/MANIFEST.json",
+ "baris_wajib": [
+  "JN1",
+  "B2-01",
+  "B2-02",
+  "B2-03",
+  "B2-04",
+  "B2-05",
+  "B2-06",
+  "B2-07",
+  "B2-08",
+  "B2-09"
+ ],
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "map": "pass",
+  "pending_skipper": true,
+  "_bukti": "diisi Kowalski auto 2027-01-01 dari bukti ada, BUKAN vonis Skipper: background=parchment Rel Thumbnail terkunci Skipper 2026-12-26; rel=data episode-03 + collage UJI + still-card blok01 + world Mercator UJI terpasang di B1-R (UJI tetap UJI); script=naskah v3/hilir 373 baris checker FAIL 0 dikunci Kowalski auto, bukan vonis kata-per-kata Skipper; still=asli B1-08/B1-18 + 6 pengganti Baghdad UJI + scroll gambar Baghdad UJI (UJI tetap UJI, lane still). pass = masukan tersedia/tercek untuk render uji, bukan aset final terkunci."
+ },
+ "jn_hening": [],
+ "catatan": "FINAL Kowalski auto 2027-01-01 perintah Skipper langsung final; aset UJI dikunci LOCKED Kowalski auto, bukan vonis mata Skipper, dapat dibatalkan. Dari RENCANA-VISUAL.json v3.",
+ "beats": [
+  {
+   "kode": "B2-R",
+   "baris": [
+    "JN1"
+   ],
+   "vo": "The crusade had paid Venice with a Christian city, not with Egypt. Debt ruled the steppe, but there a man collected it in blood.",
+   "peran": "rel",
+   "durasi_detik": 13.358,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "The crusade had paid Venice with a Christian city,",
+     "mulai_detik": 1.2,
+     "selesai_detik": 5.04
+    },
+    {
+     "teks": "not with Egypt.",
+     "mulai_detik": 5.04,
+     "selesai_detik": 6.39
+    },
+    {
+     "teks": "Debt ruled the steppe, but there a man collected it in blood.",
+     "mulai_detik": 6.39,
+     "selesai_detik": 11.708
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "peta_jenis": "peta",
+   "aset_ref": [
+    "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+    "still-card/20270101-konstantinopel-rel-timeline-still-card-blok02.png",
+    "base-map/20270101-konstantinopel-environment-base-map-world-mercator-uji.png"
+   ],
+   "urutan_blok": [
+    "rel-timeline",
+    "match-zoom-tile-blok",
+    "buka-still-landscape",
+    "still-layar-penuh",
+    "world-non-wash"
+   ],
+   "rel_blok": {
+    "timeline_ref": "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+    "tile_ref": "still-card/20270101-konstantinopel-rel-timeline-still-card-blok02.png",
+    "tile_rect_collage": [
+     542,
+     369,
+     666,
+     518
+    ],
+    "world_ref": "base-map/20270101-konstantinopel-environment-base-map-world-mercator-uji.png",
+    "world_proyeksi": "mercator",
+    "world_resep": "palet-v4",
+    "tanda": [
+     {
+      "teks": "Venice",
+      "kelas": "kota-penting",
+      "lonlat": [
+       12.34,
+       45.44
+      ]
+     },
+     {
+      "teks": "STEPPE",
+      "kelas": "negara",
+      "lonlat": [
+       95,
+       49.5
+      ]
+     },
+     {
+      "teks": "MEDITERRANEAN SEA",
+      "kelas": "negara",
+      "lonlat": [
+       18,
+       35
+      ]
+     }
+    ],
+    "fase": [
+     {
+      "nama": "rel-timeline",
+      "durasi_detik": 1.3
+     },
+     {
+      "nama": "match-zoom-tile-blok",
+      "durasi_detik": 3.2
+     },
+     {
+      "nama": "buka-still-landscape",
+      "durasi_detik": 1.0
+     },
+     {
+      "nama": "still-layar-penuh",
+      "durasi_detik": 2.0
+     },
+     {
+      "nama": "world-non-wash",
+      "durasi_detik": 5.858
+     }
+    ]
+   },
+   "furniture": [
+    "subtitle",
+    "border"
+   ],
+   "vo_mulai_detik": 1.2,
+   "tahun_layar": 1202,
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-konstantinopel-environment-base-map-world-mercator-uji.png"
+     ],
+     "trigger": "beat: peta dunia pembuka",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "dipakai",
+     "ref": [
+      "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+      "still-card/20270101-konstantinopel-rel-timeline-still-card-blok02.png"
+     ],
+     "trigger": "beat: pembuka blok",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "Pembuka blok 2 membawa JN1."
+  },
+  {
+   "kode": "B2-01",
+   "baris": [
+    "B2-01"
+   ],
+   "vo": "Temujin collected that debt himself. In 1202, far east on the steppe, the grassland of the warring tribes, he settled an older account, and his was blood.",
+   "peran": "peta",
+   "durasi_detik": 13.972,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "Temujin collected that debt himself.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 3.5
+    },
+    {
+     "teks": "In 1202, far east on the steppe,",
+     "mulai_detik": 3.5,
+     "selesai_detik": 7.05
+    },
+    {
+     "teks": "the grassland of the warring tribes,",
+     "mulai_detik": 7.05,
+     "selesai_detik": 9.56
+    },
+    {
+     "teks": "he settled an older account, and his was blood.",
+     "mulai_detik": 9.56,
+     "selesai_detik": 13.672
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "wash": [],
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span120-uji.png",
+    "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span64-uji.png"
+   ],
+   "frame_km": 5952,
+   "kanvas": {
+    "id": "v3-B2-01",
+    "frame_km": 5952
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 120,
+    "ke": 64,
+    "gerak": "zoom-in",
+    "kata_pemicu": "collected",
+    "dari_km": 11160,
+    "ke_km": 5952,
+    "mulai_detik": 0.5,
+    "durasi_detik": 12.4,
+    "selesai_detik": 12.9,
+    "hanyut_sampai_detik": 13.972
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span120-uji.png",
+     "bbox": [
+      46.99951171875,
+      20.657201194347376,
+      166.9921875,
+      65.9554260417959
+     ],
+     "span_deg": 120,
+     "frame_km": 11160,
+     "anchor_lonlat": [
+      107.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span120-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span64-uji.png",
+     "bbox": [
+      74.99267578125,
+      34.55576998934544,
+      138.988037109375,
+      58.67693767258692
+     ],
+     "span_deg": 64,
+     "frame_km": 5952,
+     "anchor_lonlat": [
+      107.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span64-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Western Steppe",
+     "lonlat": [
+      95,
+      47
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 126
+    },
+    {
+     "kelas": "negara",
+     "teks": "ORKHON STEPPE",
+     "lonlat": [
+      102.85,
+      47.2
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "tanpa_lambang": true,
+      "lebar_px": 270
+     },
+     "tampil_sejak_span": 126
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Yellow R.",
+     "lonlat": [
+      109.087,
+      40.547
+     ],
+     "set": "bersama",
+     "tampil_sejak_span": 126
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Western Steppe",
+     "lonlat": [
+      95,
+      47
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 126
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": null,
+    "kota_regional": [
+     "Western Steppe"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [
+     "ORKHON STEPPE"
+    ],
+    "label_wilayah_koordinat": {
+     "ORKHON STEPPE": [
+      102.85,
+      47.2
+     ]
+    },
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-orkhon-steppe",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "tahun",
+    "subtitle",
+    "border",
+    "banner-nama",
+    "kompas"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Orkhon Steppe",
+    "jenis": "wilayah-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Yellow Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1202,
+   "pusat": "Orkhon Steppe",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Orkhon Steppe",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 11.87
+   },
+   "aksi_cerita": {
+    "pelaku": "Orkhon Steppe",
+    "tindakan": "keputusan Kowalski auto 2027-01-01: Karakorum didirikan 1220, label kota pra-122",
+    "sasaran": "Orkhon Steppe",
+    "akibat": "keputusan Kowalski auto 2027-01-01: Karakorum didirikan 1220, label kota pra-122"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": [
+      "banner-nama: ORKHON STEPPE"
+     ],
+     "trigger": "beat: negara disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 5952
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span120-uji.png [UJI]",
+      "base-map/20270101-v3-10700-4800-environment-base-map-panel-dem-span64-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 5952,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 5952
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: Karakorum didirikan 1220, label kota pra-1220 anakronistis (fakta peta belum-ada 1200-1219); pin kota dibuang, diganti label wilayah ORKHON STEPPE di koordinat sama, bukan kota.",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: Karakorum didirikan 1220, label kota pra-122",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "The crusade had paid Venice with a Christian city, not with Egypt. Debt ruled the steppe, but there a man collected it in blood.",
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ],
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+   }
+  },
+  {
+   "kode": "B2-02",
+   "baris": [
+    "B2-02"
+   ],
+   "vo": "The steppe had no single ruler or army. Its tribes each followed their own khan, their chief, and often raided each other for horses, women, and revenge.",
+   "peran": "peta",
+   "durasi_detik": 13.381,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "The steppe had no single ruler or army.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.23
+    },
+    {
+     "teks": "Its tribes each followed their own khan, their chief,",
+     "mulai_detik": 4.23,
+     "selesai_detik": 8.23
+    },
+    {
+     "teks": "and often raided each other for horses, women, and revenge.",
+     "mulai_detik": 8.23,
+     "selesai_detik": 13.081
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "wash": []
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji.png",
+    "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji.png"
+   ],
+   "frame_km": 3720,
+   "kanvas": {
+    "id": "v3-B2-02",
+    "frame_km": 3720
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 64,
+    "ke": 40,
+    "gerak": "zoom-in",
+    "kata_pemicu": "followed",
+    "dari_km": 5952,
+    "ke_km": 3720,
+    "mulai_detik": 0.5,
+    "durasi_detik": 11.8,
+    "selesai_detik": 12.3,
+    "hanyut_sampai_detik": 13.381
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji.png",
+     "bbox": [
+      77.991943359375,
+      34.55576998934544,
+      141.9873046875,
+      58.67693767258692
+     ],
+     "span_deg": 64,
+     "frame_km": 5952,
+     "anchor_lonlat": [
+      110.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji.png",
+     "bbox": [
+      90.0,
+      39.92421883365043,
+      129.9957275390625,
+      54.98707007894878
+     ],
+     "span_deg": 40,
+     "frame_km": 3720,
+     "anchor_lonlat": [
+      110.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Western Steppe",
+     "lonlat": [
+      95,
+      47
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "negara",
+     "teks": "STEPPE TRIBES",
+     "lonlat": [
+      108,
+      49
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "tanpa_lambang": true,
+      "lebar_px": 270
+     },
+     "tampil_sejak_span": 70
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Western Steppe",
+     "lonlat": [
+      95,
+      47
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": null,
+    "kota_regional": [
+     "Western Steppe"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [
+     "STEPPE TRIBES"
+    ],
+    "label_wilayah_koordinat": {
+     "STEPPE TRIBES": [
+      108,
+      49
+     ]
+    },
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-steppe-tribes",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "tahun",
+    "subtitle",
+    "border",
+    "banner-nama",
+    "kompas",
+    "banner"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Steppe Tribes",
+    "jenis": "wilayah-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Yellow Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1202,
+   "pusat": "Steppe Tribes",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Steppe Tribes",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 11.28
+   },
+   "aksi_cerita": {
+    "pelaku": "Steppe Tribes",
+    "tindakan": "keputusan Kowalski auto 2027-01-01: cek_model banner-kain B2-02 pasukan bergerak",
+    "sasaran": "Steppe Tribes",
+    "akibat": "keputusan Kowalski auto 2027-01-01: cek_model banner-kain B2-02 pasukan bergerak"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": [
+      "banner kain mongol + jejak"
+     ],
+     "trigger": "beat: pasukan bergerak",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "dipakai",
+     "ref": [
+      "coa/result (PARTIES): mongol"
+     ],
+     "trigger": "beat: lambang banner kain",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji.png [UJI]",
+      "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: cek_model banner-kain B2-02 pasukan bergerak peta lebar tanpa jejak; ditambah jejak banner Mongol antarwilayah STEPPE kata pemicu 'raided' (suku saling menyerbu).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: cek_model banner-kain B2-02 pasukan bergerak",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "Temujin collected that debt himself. In 1202, far east on the steppe, the grassland of the warring tribes, he settled an older account, and his was blood.",
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ],
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+   },
+   "pasukan": [
+    {
+     "gerak": true,
+     "pihak": "mongol",
+     "unit_id": "mongol-0",
+     "wujud": "banner",
+     "banner": {
+      "coa_id": "shield-mongol-flag-coa",
+      "checklist_coa": true,
+      "sumber_coa": "coa",
+      "bentuk": "swallowtail",
+      "coa_centered": true,
+      "margin_px": 29,
+      "layer1_ref": "banner-label/result/20261227-baghdad-banner-label-banner-mongol-swallowtail-layer1-base-alpha-uji-v0.1.0.png",
+      "layer2_ref": "banner-label/result/20261227-baghdad-banner-label-banner-mongol-swallowtail-layer2-coa-alpha-uji-v0.1.0.png"
+     },
+     "posisi": {
+      "lonlat": [
+       95,
+       49
+      ],
+      "tinggi": 150
+     },
+     "jejak": {
+      "dari": {
+       "jenis": "wilayah-naskah",
+       "nama": "STEPPE",
+       "lonlat": [
+        95,
+        49
+       ]
+      },
+      "ke": {
+       "jenis": "wilayah-naskah",
+       "nama": "STEPPE",
+       "lonlat": [
+        108,
+        47.5
+       ]
+      },
+      "kata_pemicu": "raided",
+      "warna_rgb": [
+       150,
+       45,
+       35
+      ]
+     }
+    }
+   ],
+   "pengecualian_model": {
+    "transisi": "tempat baru di luar bingkai sebelumnya, atau zoom masuk ke tempat lain"
+   }
+  },
+  {
+   "kode": "B2-03",
+   "baris": [
+    "B2-03"
+   ],
+   "vo": "Decades earlier, the Tatars had poisoned Temujin's father at a feast. His tribe abandoned the boy, and once held prisoner in a wooden collar.",
+   "peran": "still",
+   "durasi_detik": 11.018,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "Decades earlier,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 1.682
+    },
+    {
+     "teks": "the Tatars had poisoned Temujin's father at a feast.",
+     "mulai_detik": 1.682,
+     "selesai_detik": 5.83
+    },
+    {
+     "teks": "His tribe abandoned the boy,",
+     "mulai_detik": 5.83,
+     "selesai_detik": 7.727
+    },
+    {
+     "teks": "and once held prisoner in a wooden collar.",
+     "mulai_detik": 7.727,
+     "selesai_detik": 10.718
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B02-03.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B02-03.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: ayah diracun Tatar, anak ditinggal, kalung kayu",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: ayah diracun Tatar, anak ditinggal, kalung kayu",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B2-04",
+   "baris": [
+    "B2-04"
+   ],
+   "vo": "He survived by gathering men bound to him personally, not by birth or tribe. In 1202, he crushed the Tatars who had killed his father.",
+   "peran": "peta",
+   "durasi_detik": 10.927,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "He survived by gathering men bound to him personally,",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.14
+    },
+    {
+     "teks": "not by birth or tribe.",
+     "mulai_detik": 4.14,
+     "selesai_detik": 6.35
+    },
+    {
+     "teks": "In 1202, he crushed the Tatars who had killed his father.",
+     "mulai_detik": 6.35,
+     "selesai_detik": 10.627
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "wash": []
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span64-uji.png",
+    "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span40-uji.png"
+   ],
+   "frame_km": 3720,
+   "kanvas": {
+    "id": "v3-B2-04",
+    "frame_km": 3720
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 64,
+    "ke": 40,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Tatars",
+    "dari_km": 5952,
+    "ke_km": 3720,
+    "mulai_detik": 0.5,
+    "durasi_detik": 9.3,
+    "selesai_detik": 9.8,
+    "hanyut_sampai_detik": 10.927
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span64-uji.png",
+     "bbox": [
+      80.9912109375,
+      34.55576998934544,
+      144.986572265625,
+      58.67693767258692
+     ],
+     "span_deg": 64,
+     "frame_km": 5952,
+     "anchor_lonlat": [
+      113.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span64-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span40-uji.png",
+     "bbox": [
+      92.999267578125,
+      39.92421883365043,
+      132.9949951171875,
+      54.98707007894878
+     ],
+     "span_deg": 40,
+     "frame_km": 3720,
+     "anchor_lonlat": [
+      113.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span40-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "negara",
+     "teks": "TATARS",
+     "lonlat": [
+      116,
+      47.5
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "tanpa_lambang": true,
+      "lebar_px": 270
+     },
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "negara",
+     "teks": "STEPPE TRIBES",
+     "lonlat": [
+      108,
+      49
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "tanpa_lambang": true,
+      "lebar_px": 270
+     },
+     "tampil_sejak_span": 70
+    }
+   ],
+   "pin": [],
+   "data_blok": {
+    "subjek_kota": null,
+    "kota_regional": [],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [
+     "TATARS",
+     "STEPPE TRIBES"
+    ],
+    "label_wilayah_koordinat": {
+     "TATARS": [
+      116,
+      47.5
+     ],
+     "STEPPE TRIBES": [
+      108,
+      49
+     ]
+    },
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-tatars",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [
+    "tatars"
+   ],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "tahun",
+    "subtitle",
+    "border",
+    "banner-nama",
+    "kompas"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Tatars",
+    "jenis": "wilayah-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Yellow Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1202,
+   "pusat": "Tatars",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Tatars",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 8.83
+   },
+   "aksi_cerita": {
+    "pelaku": "Tatars",
+    "tindakan": "pengikut pribadi Temujin menghancurkan Tatar 1202",
+    "sasaran": "Tatars",
+    "akibat": "pengikut pribadi Temujin menghancurkan Tatar 1202"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": [
+      "banner-nama: TATARS, STEPPE TRIBES"
+     ],
+     "trigger": "beat: negara disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span64-uji.png [UJI]",
+      "base-map/20270101-v3-11300-4800-environment-base-map-panel-dem-span40-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    }
+   },
+   "catatan": "pengikut pribadi Temujin menghancurkan Tatar 1202",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "pengikut pribadi Temujin menghancurkan Tatar 1202",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "Decades earlier, the Tatars had poisoned Temujin's father at a feast. His tribe abandoned the boy, and once held prisoner in a wooden collar.",
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ],
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+   }
+  },
+  {
+   "kode": "B2-05",
+   "baris": [
+    "B2-05"
+   ],
+   "vo": "Other khans stood. The greatest near him, Toghrul of the Kereit, a steppe people long touched by Nestorian Christianity, had once protected him, and Temujin had called him father.",
+   "peran": "still",
+   "durasi_detik": 14.336,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "Other khans stood.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 1.99
+    },
+    {
+     "teks": "The greatest near him, Toghrul of the Kereit,",
+     "mulai_detik": 1.99,
+     "selesai_detik": 5.73
+    },
+    {
+     "teks": "a steppe people long touched by Nestorian Christianity,",
+     "mulai_detik": 5.73,
+     "selesai_detik": 10.15
+    },
+    {
+     "teks": "had once protected him, and Temujin had called him father.",
+     "mulai_detik": 10.15,
+     "selesai_detik": 14.036
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-toghrul-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-toghrul-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "kartu tokoh: Toghrul pelindung yang dipanggil ayah",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "kartu tokoh: Toghrul pelindung yang dipanggil ayah",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B2-06",
+   "baris": [
+    "B2-06"
+   ],
+   "vo": "A marriage broke them. Temujin proposed a double marriage, his eldest son Jochi to a Kereit bride and his daughter to Toghrul's son Senggum, but Senggum refused. Refusal made them rivals.",
+   "peran": "still",
+   "durasi_detik": 16.472,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "A marriage broke them.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 2.23
+    },
+    {
+     "teks": "Temujin proposed a double marriage, his eldest son Jochi to a",
+     "mulai_detik": 2.23,
+     "selesai_detik": 7.186
+    },
+    {
+     "teks": "Kereit bride and his daughter to Toghrul's son Senggum,",
+     "mulai_detik": 7.186,
+     "selesai_detik": 11.83
+    },
+    {
+     "teks": "but Senggum refused.",
+     "mulai_detik": 11.83,
+     "selesai_detik": 14.14
+    },
+    {
+     "teks": "Refusal made them rivals.",
+     "mulai_detik": 14.14,
+     "selesai_detik": 16.172
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-temujin-genghis-khan-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-temujin-genghis-khan-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: usul perkawinan ganda ditolak Senggum",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: usul perkawinan ganda ditolak Senggum",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B2-07",
+   "baris": [
+    "B2-07"
+   ],
+   "vo": "A Mongol chronicle says the Kereit invited him to the betrothal feast. It was a trap, but warning reached him, and he escaped.",
+   "peran": "still",
+   "durasi_detik": 10.381,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "A Mongol chronicle says the Kereit invited him to the",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.462
+    },
+    {
+     "teks": "betrothal feast.",
+     "mulai_detik": 4.462,
+     "selesai_detik": 6.07
+    },
+    {
+     "teks": "It was a trap, but warning reached him, and he escaped.",
+     "mulai_detik": 6.07,
+     "selesai_detik": 10.081
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B02-07.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-S-B02-07.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "still: undangan pesta jebakan, peringatan, lolos",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "still: undangan pesta jebakan, peringatan, lolos",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  },
+  {
+   "kode": "B2-08",
+   "baris": [
+    "B2-08"
+   ],
+   "vo": "War followed. After first being beaten and regrouping, in autumn 1203 he destroyed the Kereit in battle. Toghrul fled and was killed, and Senggum fled west, alive.",
+   "peran": "peta",
+   "durasi_detik": 14.108,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "War followed.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 1.71
+    },
+    {
+     "teks": "After first being beaten and regrouping,",
+     "mulai_detik": 1.71,
+     "selesai_detik": 4.67
+    },
+    {
+     "teks": "in autumn 1203 he destroyed the Kereit in battle.",
+     "mulai_detik": 4.67,
+     "selesai_detik": 9.08
+    },
+    {
+     "teks": "Toghrul fled and was killed, and Senggum fled west, alive.",
+     "mulai_detik": 9.08,
+     "selesai_detik": 13.808
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "wash": [],
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": [
+    "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji.png",
+    "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji.png"
+   ],
+   "frame_km": 3720,
+   "kanvas": {
+    "id": "v3-B2-08",
+    "frame_km": 3720
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 64,
+    "ke": 40,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Kereit",
+    "dari_km": 5952,
+    "ke_km": 3720,
+    "mulai_detik": 0.5,
+    "durasi_detik": 12.5,
+    "selesai_detik": 13.0,
+    "hanyut_sampai_detik": 14.108
+   },
+   "panel": [
+    {
+     "base_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji.png",
+     "bbox": [
+      77.991943359375,
+      34.55576998934544,
+      141.9873046875,
+      58.67693767258692
+     ],
+     "span_deg": 64,
+     "frame_km": 5952,
+     "anchor_lonlat": [
+      110.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji.png",
+     "bbox": [
+      90.0,
+      39.92421883365043,
+      129.9957275390625,
+      54.98707007894878
+     ],
+     "span_deg": 40,
+     "frame_km": 3720,
+     "anchor_lonlat": [
+      110.0,
+      48.0
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Western Steppe",
+     "lonlat": [
+      95,
+      47
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "negara",
+     "teks": "KEREIT",
+     "lonlat": [
+      107,
+      48.3
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "tanpa_lambang": true,
+      "lebar_px": 270
+     },
+     "tampil_sejak_span": 70
+    },
+    {
+     "kelas": "negara",
+     "teks": "STEPPE TRIBES",
+     "lonlat": [
+      108,
+      49
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "tanpa_lambang": true,
+      "lebar_px": 270
+     },
+     "tampil_sejak_span": 70
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Western Steppe",
+     "lonlat": [
+      95,
+      47
+     ],
+     "tinggi": 30,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 70
+    }
+   ],
+   "data_blok": {
+    "subjek_kota": null,
+    "kota_regional": [
+     "Western Steppe"
+    ],
+    "kota_lokal": [],
+    "prioritas_label": {},
+    "label_wilayah_wajib": [
+     "KEREIT",
+     "STEPPE TRIBES"
+    ],
+    "label_wilayah_koordinat": {
+     "KEREIT": [
+      107,
+      48.3
+     ],
+     "STEPPE TRIBES": [
+      108,
+      49
+     ]
+    },
+    "sungai_wajib": [],
+    "lingkup": "L",
+    "sungai_lebar": true,
+    "wilayah": "v3-kereit",
+    "label_alam": true,
+    "sumber_daftar_kota": "skill/03-raw-asset/environment/result/kota/20261229-umum-environment-fakta-peta.json",
+    "jalan_tidak_ada": "sumber jalan belum ada"
+   },
+   "cek_sonnet_1_9": true,
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "jenis_base": "polos",
+   "resep_base": "palet-v4",
+   "negara_vo": [
+    "kereit"
+   ],
+   "mask": [],
+   "identitas_pihak": [],
+   "kredit_game": "keduanya",
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-wilayah",
+    "label-sungai",
+    "label-geografi",
+    "tahun",
+    "subtitle",
+    "border",
+    "banner-nama",
+    "kompas"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Kereit",
+    "jenis": "wilayah-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "laut",
+     "nama": "Yellow Sea",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1203,
+   "pusat": "Kereit",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "alasan_peta_lama": "satu kalimat satu pertanyaan tempat; kamera bergerak sampai label terbaca",
+   "label_baca": {
+    "teks": "Kereit",
+    "rumus": "beegnyc",
+    "lantai_detik": 1.33,
+    "tahan_detik": 2.0,
+    "baru": true,
+    "mulai_detik": 12.01
+   },
+   "aksi_cerita": {
+    "pelaku": "Kereit",
+    "tindakan": "Kereit dihancurkan musim gugur 1203",
+    "sasaran": "Kereit",
+    "akibat": "Kereit dihancurkan musim gugur 1203"
+   },
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": [
+      "banner-nama: KEREIT, STEPPE TRIBES"
+     ],
+     "trigger": "beat: negara disebut",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": [
+      "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span64-uji.png [UJI]",
+      "base-map/20270101-v3-11000-4800-environment-base-map-panel-dem-span40-uji.png [UJI]"
+     ],
+     "trigger": "beat: base DEM polos",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720,
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "20261229-umum-environment-fakta-peta.json"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label kota/wilayah"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "tidak ada data jalan (MANIFEST-DATA-LUAR 5)"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur still di beat ini"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "label kota + chip tahun + subtitle"
+     ],
+     "trigger": "beat: label",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 3720
+    }
+   },
+   "catatan": "Kereit dihancurkan musim gugur 1203",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "Kereit dihancurkan musim gugur 1203",
+    "alasan": "orientasi"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   },
+   "vo_sebelum": "A Mongol chronicle says the Kereit invited him to the betrothal feast. It was a trap, but warning reached him, and he escaped.",
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ],
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+   }
+  },
+  {
+   "kode": "B2-09",
+   "baris": [
+    "B2-09"
+   ],
+   "vo": "The man he had called father was gone. One great tribe was his, and the steppe had fewer khans.",
+   "peran": "still",
+   "durasi_detik": 9.427,
+   "fallback": 0,
+   "efek": [],
+   "teks_layar": [],
+   "subtitle_kartu": [
+    {
+     "teks": "The man he had called father was gone.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 3.55
+    },
+    {
+     "teks": "One great tribe was his, and the steppe had fewer khans.",
+     "mulai_detik": 3.55,
+     "selesai_detik": 8.127
+    }
+   ],
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4,
+   "aset_ref": "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-jamukha-nama.png",
+   "mode_still": "fullscreen",
+   "still": {
+    "file": null,
+    "asal_popup": false,
+    "bidik": [
+     0.5,
+     0.5
+    ]
+   },
+   "rute_aset": "render-data",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ],
+   "fungsi_kalimat": "dampak-manusia",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur banner-label di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur city-pin di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur data-sheets di beat ini"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur environment di beat ini"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur flag di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur footage-finder di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur kepung di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-contact di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur panah-gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur pin-api di beat ini"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-thumbnail di beat ini"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur rel-timeline di beat ini"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur ship di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": [
+      "scene-still/20270101-konstantinopel-still-episode-1204-v3-tanpahalo-kartu-jamukha-nama.png"
+     ],
+     "trigger": "beat: kalimat ini",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur troop di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": [
+      "subtitle plakat"
+     ],
+     "trigger": "beat: subtitle",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    }
+   },
+   "catatan": "keputusan Kowalski auto 2027-01-01: still ganda per blok kartu-temujin-genghis-khan-nama diganti kartu-jamukha-nama (tokoh/pihak kedua kalimat atau versi tegak berbingkai tokoh sama).",
+   "transisi_masuk": {
+    "jenis": "cut",
+    "hubungan": "keputusan Kowalski auto 2027-01-01: still ganda per blok kartu-temujin-genghis-k",
+    "alasan": "info-baru"
+   },
+   "jangkar_mata": {
+    "dari": "tengah",
+    "ke": "tengah"
+   }
+  }
+ ],
+ "kunci_kowalski_auto": "LOCKED Kowalski auto 2027-01-01 perintah Skipper 15:14 WIB langsung final; status_kunci header tetap TEST/UJI sesuai gate sah, penguncian aset di MANIFEST 03 + state, bukan vonis mata Skipper, dapat dibatalkan"
+}

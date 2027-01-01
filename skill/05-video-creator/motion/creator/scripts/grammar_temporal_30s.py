@@ -1071,7 +1071,11 @@ _GESER_WILAYAH = ((0, 0), (0, -36), (0, 36), (-70, 0), (70, 0),
                   (0, -72), (0, 72), (-140, 0), (140, 0),
                   (-140, -36), (140, -36), (-140, 36), (140, 36),
                   (0, -110), (0, 110), (-210, 0), (210, 0),
-                  (70, -110), (70, 110))
+                  (70, -110), (70, 110), (-140, -72), (140, -72),
+                  (-140, 72), (140, 72), (0, -150), (0, 150),
+                  (-210, -72), (210, -72), (-210, 72), (210, 72),
+                  (-280, 0), (280, 0), (-70, -150), (70, -150),
+                  (-70, 150), (70, 150))
 
 
 def _jejak(alpha_im):
@@ -1115,10 +1119,24 @@ def _calon_kota(sisi, r, w, h):
     a = -1 if sisi == "kiri" else 1
     dx = r + g + w / 2
     naik = 0.55 * h
+    # Calon jauh ditambah Kowalski auto 2027-01-01: frame padat
+    # (Mesir/Anatolia) nama kota hilang karena 8 posisi dekat
+    # semua tabrakan; posisi jauh tetap menempel arah pin.
     return [(a * dx, 0), (-a * dx, 0),
             (a * dx, -naik), (a * dx, naik),
             (0, -(r + g + h / 2)), (0, r + g + h / 2),
-            (-a * dx, -naik), (-a * dx, naik)]
+            (-a * dx, -naik), (-a * dx, naik),
+            (a * dx, -2 * naik), (a * dx, 2 * naik),
+            (-a * dx, -2 * naik), (-a * dx, 2 * naik),
+            (a * (dx + 36), -naik), (a * (dx + 36), naik),
+            (-a * (dx + 36), -naik), (-a * (dx + 36), naik),
+            (0, -(r + g + 1.5 * h)), (0, r + g + 1.5 * h),
+            (a * dx, -3 * naik), (a * dx, 3 * naik),
+            (-a * dx, -3 * naik), (-a * dx, 3 * naik),
+            (a * (dx + 72), 0), (-a * (dx + 72), 0),
+            (a * (dx + 72), -2 * naik), (a * (dx + 72), 2 * naik),
+            (-a * (dx + 72), -2 * naik), (-a * (dx + 72), 2 * naik),
+            (0, -(r + g + 2.5 * h)), (0, r + g + 2.5 * h)]
 
 
 def tata_furniture(labels, span_deg, frame_km, pins=None,
@@ -1208,7 +1226,10 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
                              subjek, lab.get("sorot")),
                          "pusat": (cx, cy), "pin_dia": dia})
 
-    for _p, _u, a, lab in kota + lain:
+    # Urutan prioritas calon: wilayah wajib + kota disebut VO
+    # mendahului kota pengisi (Kowalski auto 2027-01-01, koreksi
+    # Skipper fail pratinjau diperbaiki bukan dilewati).
+    for _p, _u, a, lab in calon:
         kelas, nama = lab["kelas"], lab["teks"]
         sprite = _sprite_label(
             kelas, nama, frame_km, lab.get("tinta") or (
@@ -1219,6 +1240,13 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
         if lab.get("skala"):   # kota yang disebut narasi
             sprite = sprite.resize((round(sprite.width * lab["skala"]),
                                     round(sprite.height * lab["skala"])),
+                                   Image.LANCZOS)
+        elif kelas == "kota-penting" and nama != subjek \
+                and prioritas_nama.get(nama, 1) >= 1:
+            # kota pengisi peran penting: sprite lebih kecil supaya
+            # muat di frame padat, kota VO tetap ukuran penuh
+            sprite = sprite.resize((round(sprite.width * 0.82),
+                                    round(sprite.height * 0.82)),
                                    Image.LANCZOS)
         sudut = lab.get("sudut", 0) + (
             lab.get("sudut_tactical", lab.get("sudut", 0))
@@ -1273,28 +1301,50 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
         tetap = [] if lama is None or not rintangan \
             or nama == subjek else [
                 (u, peta_banner[0], None, [lama]) for u in lintasan]
-        for utuh, banner, batas_jalan, coba in tetap + [
-                (u, pb, bj, urutan) for u in lintasan
-                for pb in kain
-                for bj in ((6, None) if kelas == "kota-tambahan"
-                           else (None,))]:
-            for k in coba:
-                cx, cy = x + pilihan[k][0], y + pilihan[k][1]
-                if utuh and not (
-                        sprite.width / 2 <= cx
-                        <= ukuran[0] - sprite.width / 2
-                        and sprite.height / 2 <= cy
-                        <= ukuran[1] - sprite.height / 2):
-                    continue
-                if _tumpang(peta_pin, jejak, cx, cy) or \
-                        _tumpang(peta_nama, jejak, cx, cy) or \
-                        _tumpang(banner, jejak, cx, cy):
-                    continue
-                if batas_jalan is not None and _tumpang(
-                        peta_jalan, jejak, cx, cy) > batas_jalan:
-                    continue
-                dapat = (k, cx, cy)
-                break
+        # Retry sprite mengecil (Kowalski auto 2027-01-01): nama
+        # kota wajib tampil; lebih kecil lebih baik daripada hilang
+        # atau menimpa pin (Tbilisi/Nicomedia frame padat).
+        sprite_asli = sprite
+        for skala_coba in ((1.0, 0.78, 0.62, 0.5, 0.42, 0.36)
+                           if kelas.startswith("kota-") else (1.0,)):
+            if skala_coba != 1.0:
+                sprite = sprite_asli.resize(
+                    (max(8, round(sprite_asli.width * skala_coba)),
+                     max(8, round(sprite_asli.height * skala_coba))),
+                    Image.LANCZOS)
+                jejak = _jejak(sprite.split()[3])
+                pilihan = _calon_kota(lab.get("sisi_label"), dia / 2,
+                                      sprite.width, sprite.height)
+                urutan = list(range(len(pilihan)))
+                if subjek and nama == subjek:
+                    urutan = [0, 3, 2] + [k for k in urutan
+                                          if k not in (0, 3, 2)]
+            for utuh, banner, batas_jalan, coba in tetap + [
+                    (u, pb, bj, urutan) for u in lintasan
+                    for pb in kain
+                    for bj in ((6, None) if kelas == "kota-tambahan"
+                               else (None,))]:
+                for k in coba:
+                    if k >= len(pilihan):
+                        continue
+                    cx, cy = x + pilihan[k][0], y + pilihan[k][1]
+                    if utuh and not (
+                            sprite.width / 2 <= cx
+                            <= ukuran[0] - sprite.width / 2
+                            and sprite.height / 2 <= cy
+                            <= ukuran[1] - sprite.height / 2):
+                        continue
+                    if _tumpang(peta_pin, jejak, cx, cy) or \
+                            _tumpang(peta_nama, jejak, cx, cy) or \
+                            _tumpang(banner, jejak, cx, cy):
+                        continue
+                    if batas_jalan is not None and _tumpang(
+                            peta_jalan, jejak, cx, cy) > batas_jalan:
+                        continue
+                    dapat = (k, cx, cy)
+                    break
+                if dapat:
+                    break
             if dapat:
                 break
         if dapat is None:

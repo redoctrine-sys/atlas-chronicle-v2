@@ -1,0 +1,2552 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B00/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "P01",
+  "P02",
+  "P03",
+  "P04",
+  "P05",
+  "P06",
+  "P07",
+  "P08",
+  "P09",
+  "P10",
+  "P11",
+  "P12"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 12,
+  "total_kata_kanon": 283,
+  "total_kata_tts": 283,
+  "total_durasi_dtk": 132.921,
+  "pace_agregat": 2.129,
+  "laju_naskah_agregat": 2.129,
+  "total_jeda_rancang_dtk": 1.8,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 134.721,
+  "estimasi_wpm_film_batas_atas": 126.0,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "P01",
+   "babak": "PROLOG",
+   "teks_kanon": "This is the story of the years 1198 to 1215, told across the whole known world.",
+   "teks_tts": "This is the story of the years 1198 to 1215, told across the whole known world.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P01.mp3",
+   "sha256": "3e61401bb907d16c2260c894996235876b512eec595ead3136a5530717f045ff",
+   "durasi_dtk": 7.463,
+   "onset_dtk": 0.099,
+   "offset_dtk": 7.362,
+   "rms_dbfs": -21.41,
+   "peak_dbfs": -1.13,
+   "kata_kanon": 16,
+   "kata_tts": 16,
+   "pace": 2.144,
+   "laju_naskah": 2.144,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "This",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.378,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "is",
+     "i": 1,
+     "mulai_s": 0.378,
+     "selesai_s": 0.621,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.621,
+     "selesai_s": 0.882,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "story",
+     "i": 3,
+     "mulai_s": 0.882,
+     "selesai_s": 1.386,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 4,
+     "mulai_s": 1.386,
+     "selesai_s": 1.629,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 5,
+     "mulai_s": 1.629,
+     "selesai_s": 1.89,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years",
+     "i": 6,
+     "mulai_s": 1.89,
+     "selesai_s": 2.151,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1198",
+     "i": 7,
+     "mulai_s": 2.151,
+     "selesai_s": 3.284,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 3.284,
+     "selesai_s": 3.527,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1215,",
+     "i": 9,
+     "mulai_s": 3.527,
+     "selesai_s": 4.66,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "told",
+     "i": 10,
+     "mulai_s": 4.89,
+     "selesai_s": 5.201,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "across",
+     "i": 11,
+     "mulai_s": 5.201,
+     "selesai_s": 5.784,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 5.784,
+     "selesai_s": 6.076,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "whole",
+     "i": 13,
+     "mulai_s": 6.076,
+     "selesai_s": 6.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "known",
+     "i": 14,
+     "mulai_s": 6.64,
+     "selesai_s": 6.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "world.",
+     "i": 15,
+     "mulai_s": 6.97,
+     "selesai_s": 7.3,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "P02",
+   "babak": "PROLOG",
+   "teks_kanon": "One marker of that age is the fall of Constantinople.",
+   "teks_tts": "One marker of that age is the fall of Constantinople.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P02.mp3",
+   "sha256": "22ff2e8b8118746233fe9b511847d56b509a7c2c8a847e48c2d46e2fb92016bf",
+   "durasi_dtk": 4.145,
+   "onset_dtk": 0.079,
+   "offset_dtk": 4.095,
+   "rms_dbfs": -19.46,
+   "peak_dbfs": -1.6,
+   "kata_kanon": 10,
+   "kata_tts": 10,
+   "pace": 2.413,
+   "laju_naskah": 2.413,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "One",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.328,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "marker",
+     "i": 1,
+     "mulai_s": 0.328,
+     "selesai_s": 0.859,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 2,
+     "mulai_s": 0.859,
+     "selesai_s": 1.107,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 3,
+     "mulai_s": 1.107,
+     "selesai_s": 1.389,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "age",
+     "i": 4,
+     "mulai_s": 1.389,
+     "selesai_s": 1.637,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "is",
+     "i": 5,
+     "mulai_s": 1.637,
+     "selesai_s": 1.885,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 1.885,
+     "selesai_s": 2.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fall",
+     "i": 7,
+     "mulai_s": 2.15,
+     "selesai_s": 2.433,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 8,
+     "mulai_s": 2.433,
+     "selesai_s": 2.681,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople.",
+     "i": 9,
+     "mulai_s": 2.681,
+     "selesai_s": 3.99,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "P03",
+   "babak": "PROLOG",
+   "teks_kanon": "Constantinople was the largest, richest Christian city in the world. In 1204, crusaders, an army raised for a holy war, stormed it and took it.",
+   "teks_tts": "Constantinople was the largest, richest Christian city in the world. In 1204, crusaders, an army raised for a holy war, stormed it and took it.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P03.mp3",
+   "sha256": "2a4b7125bffdd924626c4a4723bb7e48419e83314e9244a4a271716015b34655",
+   "durasi_dtk": 12.19,
+   "onset_dtk": 0.095,
+   "offset_dtk": 12.089,
+   "rms_dbfs": -20.43,
+   "peak_dbfs": -1.03,
+   "kata_kanon": 25,
+   "kata_tts": 25,
+   "pace": 2.051,
+   "laju_naskah": 2.051,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Constantinople",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 1.318,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 1,
+     "mulai_s": 1.318,
+     "selesai_s": 1.566,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.566,
+     "selesai_s": 1.815,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "largest,",
+     "i": 3,
+     "mulai_s": 1.815,
+     "selesai_s": 2.329,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "richest",
+     "i": 4,
+     "mulai_s": 2.329,
+     "selesai_s": 2.843,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christian",
+     "i": 5,
+     "mulai_s": 2.843,
+     "selesai_s": 3.372,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city",
+     "i": 6,
+     "mulai_s": 3.372,
+     "selesai_s": 3.838,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 7,
+     "mulai_s": 3.838,
+     "selesai_s": 4.07,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 4.07,
+     "selesai_s": 4.319,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "world.",
+     "i": 9,
+     "mulai_s": 4.319,
+     "selesai_s": 4.6,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 10,
+     "mulai_s": 5.22,
+     "selesai_s": 5.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 11,
+     "mulai_s": 5.47,
+     "selesai_s": 6.633,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusaders,",
+     "i": 12,
+     "mulai_s": 6.633,
+     "selesai_s": 7.435,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 13,
+     "mulai_s": 7.435,
+     "selesai_s": 7.685,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army",
+     "i": 14,
+     "mulai_s": 7.685,
+     "selesai_s": 8.185,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "raised",
+     "i": 15,
+     "mulai_s": 8.185,
+     "selesai_s": 8.703,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 16,
+     "mulai_s": 8.703,
+     "selesai_s": 8.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 17,
+     "mulai_s": 8.97,
+     "selesai_s": 9.203,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "holy",
+     "i": 18,
+     "mulai_s": 9.203,
+     "selesai_s": 9.703,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "war,",
+     "i": 19,
+     "mulai_s": 9.703,
+     "selesai_s": 9.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stormed",
+     "i": 20,
+     "mulai_s": 10.33,
+     "selesai_s": 10.819,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 21,
+     "mulai_s": 10.819,
+     "selesai_s": 11.04,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 22,
+     "mulai_s": 11.22,
+     "selesai_s": 11.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "took",
+     "i": 23,
+     "mulai_s": 11.52,
+     "selesai_s": 11.789,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 24,
+     "mulai_s": 11.789,
+     "selesai_s": 12.04,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "P04",
+   "babak": "PROLOG",
+   "teks_kanon": "In Spain, the Almohads crushed a Christian king at Alarcos. Seventeen years later, a Christian alliance routed them at Las Navas. Muslim rule in most of Spain then began, slowly, to end — Granada held to 1492.",
+   "teks_tts": "In Spain, the Almohads crushed a Christian king at Alarcos. Seventeen years later, a Christian alliance routed them at Las Navas. Muslim rule in most of Spain then began, slowly, to end — Granada held to 1492.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P04.mp3",
+   "sha256": "f4b3deba0610a7b6456768813bf5221702d92d7e3018ac508687be2b541bfe2d",
+   "durasi_dtk": 19.054,
+   "onset_dtk": 0.102,
+   "offset_dtk": 18.991,
+   "rms_dbfs": -20.14,
+   "peak_dbfs": -1.02,
+   "kata_kanon": 36,
+   "kata_tts": 36,
+   "pace": 1.889,
+   "laju_naskah": 1.889,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.389,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Spain,",
+     "i": 1,
+     "mulai_s": 0.389,
+     "selesai_s": 0.719,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.719,
+     "selesai_s": 1.028,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Almohads",
+     "i": 3,
+     "mulai_s": 1.028,
+     "selesai_s": 1.936,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crushed",
+     "i": 4,
+     "mulai_s": 1.936,
+     "selesai_s": 2.575,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 2.575,
+     "selesai_s": 2.844,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christian",
+     "i": 6,
+     "mulai_s": 2.844,
+     "selesai_s": 3.503,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "king",
+     "i": 7,
+     "mulai_s": 3.503,
+     "selesai_s": 3.833,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 8,
+     "mulai_s": 3.833,
+     "selesai_s": 4.122,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Alarcos.",
+     "i": 9,
+     "mulai_s": 4.122,
+     "selesai_s": 5.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Seventeen",
+     "i": 10,
+     "mulai_s": 5.57,
+     "selesai_s": 6.396,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years",
+     "i": 11,
+     "mulai_s": 6.396,
+     "selesai_s": 6.677,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "later,",
+     "i": 12,
+     "mulai_s": 6.677,
+     "selesai_s": 7.221,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 13,
+     "mulai_s": 7.221,
+     "selesai_s": 7.466,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christian",
+     "i": 14,
+     "mulai_s": 7.466,
+     "selesai_s": 8.065,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alliance",
+     "i": 15,
+     "mulai_s": 8.065,
+     "selesai_s": 8.628,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "routed",
+     "i": 16,
+     "mulai_s": 8.628,
+     "selesai_s": 9.172,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 17,
+     "mulai_s": 9.172,
+     "selesai_s": 9.471,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 18,
+     "mulai_s": 9.471,
+     "selesai_s": 9.734,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Las",
+     "i": 19,
+     "mulai_s": 9.734,
+     "selesai_s": 10.016,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Navas.",
+     "i": 20,
+     "mulai_s": 10.016,
+     "selesai_s": 10.56,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Muslim",
+     "i": 21,
+     "mulai_s": 11.24,
+     "selesai_s": 11.822,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rule",
+     "i": 22,
+     "mulai_s": 11.822,
+     "selesai_s": 12.366,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 23,
+     "mulai_s": 12.366,
+     "selesai_s": 12.638,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "most",
+     "i": 24,
+     "mulai_s": 12.638,
+     "selesai_s": 12.948,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 25,
+     "mulai_s": 12.948,
+     "selesai_s": 13.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Spain",
+     "i": 26,
+     "mulai_s": 13.22,
+     "selesai_s": 13.529,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "then",
+     "i": 27,
+     "mulai_s": 13.529,
+     "selesai_s": 13.839,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "began,",
+     "i": 28,
+     "mulai_s": 13.839,
+     "selesai_s": 14.402,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slowly,",
+     "i": 29,
+     "mulai_s": 14.402,
+     "selesai_s": 14.984,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 30,
+     "mulai_s": 14.984,
+     "selesai_s": 15.256,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "end",
+     "i": 31,
+     "mulai_s": 15.256,
+     "selesai_s": 15.547,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "—",
+     "i": 32,
+     "mulai_s": 15.547,
+     "selesai_s": 15.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Granada",
+     "i": 33,
+     "mulai_s": 16.35,
+     "selesai_s": 17.153,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 34,
+     "mulai_s": 17.153,
+     "selesai_s": 17.451,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 35,
+     "mulai_s": 17.451,
+     "selesai_s": 17.713,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1492.",
+     "i": 36,
+     "mulai_s": 17.713,
+     "selesai_s": 18.93,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "P05",
+   "babak": "PROLOG",
+   "teks_kanon": "In England, John inherited lands his family had held for over a century, while his own royal house was tearing itself apart. Within about five years, he had lost Normandy.",
+   "teks_tts": "In England, John inherited lands his family had held for over a century, while his own royal house was tearing itself apart. Within about five years, he had lost Normandy.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P05.mp3",
+   "sha256": "2cbf495e647f76b2463da656825ed26c07bb7599cbf2c5d7ebd515111f7cd1fe",
+   "durasi_dtk": 12.918,
+   "onset_dtk": 0.097,
+   "offset_dtk": 12.8,
+   "rms_dbfs": -21.65,
+   "peak_dbfs": -1.0,
+   "kata_kanon": 30,
+   "kata_tts": 30,
+   "pace": 2.322,
+   "laju_naskah": 2.322,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.32,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "England,",
+     "i": 1,
+     "mulai_s": 0.32,
+     "selesai_s": 0.807,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "John",
+     "i": 2,
+     "mulai_s": 0.807,
+     "selesai_s": 1.058,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "inherited",
+     "i": 3,
+     "mulai_s": 1.058,
+     "selesai_s": 1.954,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 4,
+     "mulai_s": 1.954,
+     "selesai_s": 2.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 5,
+     "mulai_s": 2.22,
+     "selesai_s": 2.456,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "family",
+     "i": 6,
+     "mulai_s": 2.456,
+     "selesai_s": 3.117,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 7,
+     "mulai_s": 3.117,
+     "selesai_s": 3.352,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 8,
+     "mulai_s": 3.352,
+     "selesai_s": 3.603,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 9,
+     "mulai_s": 3.603,
+     "selesai_s": 3.839,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "over",
+     "i": 10,
+     "mulai_s": 3.839,
+     "selesai_s": 4.279,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 11,
+     "mulai_s": 4.279,
+     "selesai_s": 4.484,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "century,",
+     "i": 12,
+     "mulai_s": 4.484,
+     "selesai_s": 5.16,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "while",
+     "i": 13,
+     "mulai_s": 5.62,
+     "selesai_s": 6.108,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 14,
+     "mulai_s": 6.108,
+     "selesai_s": 6.361,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own",
+     "i": 15,
+     "mulai_s": 6.361,
+     "selesai_s": 6.613,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "royal",
+     "i": 16,
+     "mulai_s": 6.613,
+     "selesai_s": 6.865,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "house",
+     "i": 17,
+     "mulai_s": 6.865,
+     "selesai_s": 7.118,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 18,
+     "mulai_s": 7.118,
+     "selesai_s": 7.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tearing",
+     "i": 19,
+     "mulai_s": 7.57,
+     "selesai_s": 7.978,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "itself",
+     "i": 20,
+     "mulai_s": 7.978,
+     "selesai_s": 8.386,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "apart.",
+     "i": 21,
+     "mulai_s": 8.386,
+     "selesai_s": 8.78,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Within",
+     "i": 22,
+     "mulai_s": 9.49,
+     "selesai_s": 10.044,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "about",
+     "i": 23,
+     "mulai_s": 10.044,
+     "selesai_s": 10.562,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "five",
+     "i": 24,
+     "mulai_s": 10.562,
+     "selesai_s": 10.839,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years,",
+     "i": 25,
+     "mulai_s": 10.839,
+     "selesai_s": 11.116,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 26,
+     "mulai_s": 11.116,
+     "selesai_s": 11.375,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 27,
+     "mulai_s": 11.375,
+     "selesai_s": 11.652,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lost",
+     "i": 28,
+     "mulai_s": 11.652,
+     "selesai_s": 11.947,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Normandy.",
+     "i": 29,
+     "mulai_s": 11.947,
+     "selesai_s": 12.76,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "P06",
+   "babak": "PROLOG",
+   "teks_kanon": "In southern France, a crusade was called against other Christians, because the Church judged the Cathars' faith heresy.",
+   "teks_tts": "In southern France, a crusade was called against other Christians, because the Church judged the Cathars' faith heresy.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P06.mp3",
+   "sha256": "e54a80d1778eda847f46ca09e0cc6096a2f1849d8eabe0383f27edc5f8c5d32c",
+   "durasi_dtk": 8.599,
+   "onset_dtk": 0.114,
+   "offset_dtk": 8.548,
+   "rms_dbfs": -21.98,
+   "peak_dbfs": -1.04,
+   "kata_kanon": 18,
+   "kata_tts": 18,
+   "pace": 2.093,
+   "laju_naskah": 2.093,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.364,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "southern",
+     "i": 1,
+     "mulai_s": 0.364,
+     "selesai_s": 0.925,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "France,",
+     "i": 2,
+     "mulai_s": 0.925,
+     "selesai_s": 1.232,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 3,
+     "mulai_s": 1.232,
+     "selesai_s": 1.468,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade",
+     "i": 4,
+     "mulai_s": 1.468,
+     "selesai_s": 2.012,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 5,
+     "mulai_s": 2.012,
+     "selesai_s": 2.283,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 6,
+     "mulai_s": 2.283,
+     "selesai_s": 2.827,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "against",
+     "i": 7,
+     "mulai_s": 2.827,
+     "selesai_s": 3.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "other",
+     "i": 8,
+     "mulai_s": 3.52,
+     "selesai_s": 4.017,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christians,",
+     "i": 9,
+     "mulai_s": 4.017,
+     "selesai_s": 4.58,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "because",
+     "i": 10,
+     "mulai_s": 4.99,
+     "selesai_s": 5.504,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 5.504,
+     "selesai_s": 5.769,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Church",
+     "i": 12,
+     "mulai_s": 5.769,
+     "selesai_s": 6.087,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "judged",
+     "i": 13,
+     "mulai_s": 6.087,
+     "selesai_s": 6.618,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 14,
+     "mulai_s": 6.618,
+     "selesai_s": 6.884,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Cathars'",
+     "i": 15,
+     "mulai_s": 6.884,
+     "selesai_s": 7.432,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "faith",
+     "i": 16,
+     "mulai_s": 7.432,
+     "selesai_s": 7.715,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "heresy.",
+     "i": 17,
+     "mulai_s": 7.715,
+     "selesai_s": 8.46,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "P07",
+   "babak": "PROLOG",
+   "teks_kanon": "In Egypt and Syria, the heirs of Saladin fought each other for his empire, while Christians at Constantinople did the heirs' work for them.",
+   "teks_tts": "In Egypt and Syria, the heirs of Saladin fought each other for his empire, while Christians at Constantinople did the heirs' work for them.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P07.mp3",
+   "sha256": "3326669e0ec0e64cbcedb40d1b83aa3fceb7ea46d2cc8264d71c864a440a1682",
+   "durasi_dtk": 10.236,
+   "onset_dtk": 0.105,
+   "offset_dtk": 10.146,
+   "rms_dbfs": -21.2,
+   "peak_dbfs": -1.15,
+   "kata_kanon": 24,
+   "kata_tts": 24,
+   "pace": 2.345,
+   "laju_naskah": 2.345,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.364,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Egypt",
+     "i": 1,
+     "mulai_s": 0.364,
+     "selesai_s": 0.91,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 2,
+     "mulai_s": 0.91,
+     "selesai_s": 1.192,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Syria,",
+     "i": 3,
+     "mulai_s": 1.192,
+     "selesai_s": 1.72,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 2.06,
+     "selesai_s": 2.299,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "heirs",
+     "i": 5,
+     "mulai_s": 2.299,
+     "selesai_s": 2.553,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 6,
+     "mulai_s": 2.553,
+     "selesai_s": 2.776,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Saladin",
+     "i": 7,
+     "mulai_s": 2.776,
+     "selesai_s": 3.461,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fought",
+     "i": 8,
+     "mulai_s": 3.461,
+     "selesai_s": 3.731,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "each",
+     "i": 9,
+     "mulai_s": 3.731,
+     "selesai_s": 3.969,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "other",
+     "i": 10,
+     "mulai_s": 3.969,
+     "selesai_s": 4.431,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 11,
+     "mulai_s": 4.431,
+     "selesai_s": 4.67,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 12,
+     "mulai_s": 4.67,
+     "selesai_s": 4.908,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "empire,",
+     "i": 13,
+     "mulai_s": 4.908,
+     "selesai_s": 5.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "while",
+     "i": 14,
+     "mulai_s": 5.74,
+     "selesai_s": 6.251,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christians",
+     "i": 15,
+     "mulai_s": 6.251,
+     "selesai_s": 6.832,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 16,
+     "mulai_s": 6.832,
+     "selesai_s": 7.079,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 17,
+     "mulai_s": 7.079,
+     "selesai_s": 8.383,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "did",
+     "i": 18,
+     "mulai_s": 8.383,
+     "selesai_s": 8.647,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 19,
+     "mulai_s": 8.647,
+     "selesai_s": 8.911,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "heirs'",
+     "i": 20,
+     "mulai_s": 8.911,
+     "selesai_s": 9.193,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "work",
+     "i": 21,
+     "mulai_s": 9.193,
+     "selesai_s": 9.474,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 22,
+     "mulai_s": 9.474,
+     "selesai_s": 9.738,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them.",
+     "i": 23,
+     "mulai_s": 9.738,
+     "selesai_s": 10.02,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "P08",
+   "babak": "PROLOG",
+   "teks_kanon": "In Khwarezm, its new shah still paid tribute to overlords, the Qara Khitai, and by 1210 would call himself a second Alexander.",
+   "teks_tts": "In Khwarezm, its new shah still paid tribute to overlords, the Qara Khitai, and by 1210 would call himself a second Alexander.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P08.mp3",
+   "sha256": "37cafa6f6c9ab677f0c203961872028c636a759ca7c12091e0716a461a343ed5",
+   "durasi_dtk": 10.781,
+   "onset_dtk": 0.108,
+   "offset_dtk": 10.64,
+   "rms_dbfs": -21.57,
+   "peak_dbfs": -3.35,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.041,
+   "laju_naskah": 2.041,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.401,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khwarezm,",
+     "i": 1,
+     "mulai_s": 0.401,
+     "selesai_s": 1.065,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "its",
+     "i": 2,
+     "mulai_s": 1.065,
+     "selesai_s": 1.377,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "new",
+     "i": 3,
+     "mulai_s": 1.377,
+     "selesai_s": 1.688,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shah",
+     "i": 4,
+     "mulai_s": 1.688,
+     "selesai_s": 2.02,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "still",
+     "i": 5,
+     "mulai_s": 2.02,
+     "selesai_s": 2.372,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "paid",
+     "i": 6,
+     "mulai_s": 2.372,
+     "selesai_s": 2.684,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribute",
+     "i": 7,
+     "mulai_s": 2.684,
+     "selesai_s": 3.307,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 3.307,
+     "selesai_s": 3.598,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "overlords,",
+     "i": 9,
+     "mulai_s": 3.598,
+     "selesai_s": 4.533,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 10,
+     "mulai_s": 4.533,
+     "selesai_s": 4.845,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Qara",
+     "i": 11,
+     "mulai_s": 4.845,
+     "selesai_s": 5.427,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khitai,",
+     "i": 12,
+     "mulai_s": 5.427,
+     "selesai_s": 6.03,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 13,
+     "mulai_s": 6.51,
+     "selesai_s": 6.749,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 14,
+     "mulai_s": 6.749,
+     "selesai_s": 6.972,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1210",
+     "i": 15,
+     "mulai_s": 6.972,
+     "selesai_s": 8.012,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 16,
+     "mulai_s": 8.012,
+     "selesai_s": 8.266,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "call",
+     "i": 17,
+     "mulai_s": 8.266,
+     "selesai_s": 8.521,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "himself",
+     "i": 18,
+     "mulai_s": 8.521,
+     "selesai_s": 9.015,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 19,
+     "mulai_s": 9.015,
+     "selesai_s": 9.223,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "second",
+     "i": 20,
+     "mulai_s": 9.223,
+     "selesai_s": 9.701,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Alexander.",
+     "i": 21,
+     "mulai_s": 9.701,
+     "selesai_s": 10.61,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "P09",
+   "babak": "PROLOG",
+   "teks_kanon": "In Lahore, a slave-general stood ready to inherit, because the Ghurid conqueror had no son.",
+   "teks_tts": "In Lahore, a slave-general stood ready to inherit, because the Ghurid conqueror had no son.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P09.mp3",
+   "sha256": "cd5fb07e52ea61532d60dd0d3c9e0d9576f5da7f13c72452345a2032e931ce07",
+   "durasi_dtk": 7.054,
+   "onset_dtk": 0.094,
+   "offset_dtk": 6.969,
+   "rms_dbfs": -19.25,
+   "peak_dbfs": -1.05,
+   "kata_kanon": 15,
+   "kata_tts": 15,
+   "pace": 2.126,
+   "laju_naskah": 2.126,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Lahore,",
+     "i": 1,
+     "mulai_s": 0.333,
+     "selesai_s": 0.835,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 2,
+     "mulai_s": 0.835,
+     "selesai_s": 1.06,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slave-general",
+     "i": 3,
+     "mulai_s": 1.06,
+     "selesai_s": 2.081,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stood",
+     "i": 4,
+     "mulai_s": 2.081,
+     "selesai_s": 2.358,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ready",
+     "i": 5,
+     "mulai_s": 2.358,
+     "selesai_s": 2.843,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 6,
+     "mulai_s": 2.843,
+     "selesai_s": 3.085,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "inherit,",
+     "i": 7,
+     "mulai_s": 3.085,
+     "selesai_s": 3.83,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "because",
+     "i": 8,
+     "mulai_s": 4.22,
+     "selesai_s": 4.707,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 4.707,
+     "selesai_s": 4.959,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ghurid",
+     "i": 10,
+     "mulai_s": 4.959,
+     "selesai_s": 5.462,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "conqueror",
+     "i": 11,
+     "mulai_s": 5.462,
+     "selesai_s": 6.201,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 12,
+     "mulai_s": 6.201,
+     "selesai_s": 6.453,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 13,
+     "mulai_s": 6.453,
+     "selesai_s": 6.688,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "son.",
+     "i": 14,
+     "mulai_s": 6.688,
+     "selesai_s": 6.94,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "P10",
+   "babak": "PROLOG",
+   "teks_kanon": "On the steppe, Temujin, a fatherless boy once held prisoner in a wooden collar, was uniting the warring tribes into one horseman army. Beyond it, the settled world barely knew his name yet.",
+   "teks_tts": "On the steppe, Temujin, a fatherless boy once held prisoner in a wooden collar, was uniting the warring tribes into one horseman army. Beyond it, the settled world barely knew his name yet.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P10.mp3",
+   "sha256": "24ed9fc6ad43c73b341585796635010d4ffe8019e4580c9231811f7bbf241768",
+   "durasi_dtk": 14.736,
+   "onset_dtk": 0.082,
+   "offset_dtk": 14.595,
+   "rms_dbfs": -21.75,
+   "peak_dbfs": -1.23,
+   "kata_kanon": 33,
+   "kata_tts": 33,
+   "pace": 2.239,
+   "laju_naskah": 2.239,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "On",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.361,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.361,
+     "selesai_s": 0.661,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe,",
+     "i": 2,
+     "mulai_s": 0.661,
+     "selesai_s": 1.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin,",
+     "i": 3,
+     "mulai_s": 1.26,
+     "selesai_s": 1.999,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 4,
+     "mulai_s": 1.999,
+     "selesai_s": 2.223,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fatherless",
+     "i": 5,
+     "mulai_s": 2.223,
+     "selesai_s": 3.013,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "boy",
+     "i": 6,
+     "mulai_s": 3.013,
+     "selesai_s": 3.254,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 7,
+     "mulai_s": 3.254,
+     "selesai_s": 3.511,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 8,
+     "mulai_s": 3.511,
+     "selesai_s": 3.786,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "prisoner",
+     "i": 9,
+     "mulai_s": 3.786,
+     "selesai_s": 4.542,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 10,
+     "mulai_s": 4.542,
+     "selesai_s": 4.782,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 11,
+     "mulai_s": 4.782,
+     "selesai_s": 5.006,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wooden",
+     "i": 12,
+     "mulai_s": 5.006,
+     "selesai_s": 5.505,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collar,",
+     "i": 13,
+     "mulai_s": 5.505,
+     "selesai_s": 6.02,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 14,
+     "mulai_s": 6.48,
+     "selesai_s": 6.702,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "uniting",
+     "i": 15,
+     "mulai_s": 6.702,
+     "selesai_s": 7.338,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 16,
+     "mulai_s": 7.338,
+     "selesai_s": 7.56,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "warring",
+     "i": 17,
+     "mulai_s": 7.56,
+     "selesai_s": 8.018,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribes",
+     "i": 18,
+     "mulai_s": 8.018,
+     "selesai_s": 8.462,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "into",
+     "i": 19,
+     "mulai_s": 8.462,
+     "selesai_s": 8.877,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "one",
+     "i": 20,
+     "mulai_s": 8.877,
+     "selesai_s": 9.084,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "horseman",
+     "i": 21,
+     "mulai_s": 9.084,
+     "selesai_s": 9.735,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army.",
+     "i": 22,
+     "mulai_s": 9.735,
+     "selesai_s": 10.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Beyond",
+     "i": 23,
+     "mulai_s": 10.78,
+     "selesai_s": 11.094,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it,",
+     "i": 24,
+     "mulai_s": 11.094,
+     "selesai_s": 11.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 25,
+     "mulai_s": 11.5,
+     "selesai_s": 11.765,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "settled",
+     "i": 26,
+     "mulai_s": 11.765,
+     "selesai_s": 12.314,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "world",
+     "i": 27,
+     "mulai_s": 12.314,
+     "selesai_s": 12.614,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "barely",
+     "i": 28,
+     "mulai_s": 12.614,
+     "selesai_s": 13.498,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "knew",
+     "i": 29,
+     "mulai_s": 13.498,
+     "selesai_s": 13.781,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 30,
+     "mulai_s": 13.781,
+     "selesai_s": 14.046,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "name",
+     "i": 31,
+     "mulai_s": 14.046,
+     "selesai_s": 14.312,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "yet.",
+     "i": 32,
+     "mulai_s": 14.312,
+     "selesai_s": 14.56,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u011",
+   "id_baris": "P11",
+   "babak": "PROLOG",
+   "teks_kanon": "In China, Song, one of the richest empires on earth, paid the Jin empire for peace for most of sixty years, then chose war. Behind both, a greater storm gathered.",
+   "teks_tts": "In China, Song, one of the richest empires on earth, paid the Jin empire for peace for most of sixty years, then chose war. Behind both, a greater storm gathered.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P11.mp3",
+   "sha256": "9b5779da28422018997c8a94de1fba7f123bd137066ce97345ecee245fcda681",
+   "durasi_dtk": 14.327,
+   "onset_dtk": 0.1,
+   "offset_dtk": 14.211,
+   "rms_dbfs": -21.83,
+   "peak_dbfs": -1.13,
+   "kata_kanon": 30,
+   "kata_tts": 30,
+   "pace": 2.094,
+   "laju_naskah": 2.094,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.335,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "China,",
+     "i": 1,
+     "mulai_s": 0.335,
+     "selesai_s": 0.822,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Song,",
+     "i": 2,
+     "mulai_s": 0.822,
+     "selesai_s": 1.09,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "one",
+     "i": 3,
+     "mulai_s": 1.35,
+     "selesai_s": 1.558,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 4,
+     "mulai_s": 1.558,
+     "selesai_s": 1.767,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 5,
+     "mulai_s": 1.767,
+     "selesai_s": 1.99,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "richest",
+     "i": 6,
+     "mulai_s": 2.13,
+     "selesai_s": 2.729,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "empires",
+     "i": 7,
+     "mulai_s": 2.729,
+     "selesai_s": 3.56,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 8,
+     "mulai_s": 3.56,
+     "selesai_s": 3.831,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "earth,",
+     "i": 9,
+     "mulai_s": 3.831,
+     "selesai_s": 4.14,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "paid",
+     "i": 10,
+     "mulai_s": 4.64,
+     "selesai_s": 4.962,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 4.962,
+     "selesai_s": 5.285,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jin",
+     "i": 12,
+     "mulai_s": 5.285,
+     "selesai_s": 5.607,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "empire",
+     "i": 13,
+     "mulai_s": 5.607,
+     "selesai_s": 6.231,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 14,
+     "mulai_s": 6.231,
+     "selesai_s": 6.554,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "peace",
+     "i": 15,
+     "mulai_s": 6.554,
+     "selesai_s": 6.876,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 16,
+     "mulai_s": 6.876,
+     "selesai_s": 7.199,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "most",
+     "i": 17,
+     "mulai_s": 7.199,
+     "selesai_s": 7.542,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 18,
+     "mulai_s": 7.542,
+     "selesai_s": 7.844,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sixty",
+     "i": 19,
+     "mulai_s": 7.844,
+     "selesai_s": 8.468,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years,",
+     "i": 20,
+     "mulai_s": 8.468,
+     "selesai_s": 8.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "then",
+     "i": 21,
+     "mulai_s": 9.2,
+     "selesai_s": 9.659,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chose",
+     "i": 22,
+     "mulai_s": 9.659,
+     "selesai_s": 10.119,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "war.",
+     "i": 23,
+     "mulai_s": 10.119,
+     "selesai_s": 10.55,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Behind",
+     "i": 24,
+     "mulai_s": 11.15,
+     "selesai_s": 11.757,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "both,",
+     "i": 25,
+     "mulai_s": 11.757,
+     "selesai_s": 12.08,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 26,
+     "mulai_s": 12.26,
+     "selesai_s": 12.499,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "greater",
+     "i": 27,
+     "mulai_s": 12.499,
+     "selesai_s": 13.05,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "storm",
+     "i": 28,
+     "mulai_s": 13.05,
+     "selesai_s": 13.362,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gathered.",
+     "i": 29,
+     "mulai_s": 13.362,
+     "selesai_s": 14.17,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u012",
+   "id_baris": "P12",
+   "babak": "PROLOG",
+   "teks_kanon": "From Spain to China, thrones cracked and armies turned on their own. The first thread begins in 1198, with a crusade meant for Jerusalem.",
+   "teks_tts": "From Spain to China, thrones cracked and armies turned on their own. The first thread begins in 1198, with a crusade meant for Jerusalem.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "P12.mp3",
+   "sha256": "8886e9f98276abe9b6edced8b97e51d20737b91fbbeca8590c5bc5305e409119",
+   "durasi_dtk": 11.418,
+   "onset_dtk": 0.076,
+   "offset_dtk": 11.367,
+   "rms_dbfs": -22.2,
+   "peak_dbfs": -1.8,
+   "kata_kanon": 24,
+   "kata_tts": 24,
+   "pace": 2.102,
+   "laju_naskah": 2.102,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "From",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.459,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Spain",
+     "i": 1,
+     "mulai_s": 0.459,
+     "selesai_s": 0.838,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 2,
+     "mulai_s": 0.838,
+     "selesai_s": 1.171,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "China,",
+     "i": 3,
+     "mulai_s": 1.171,
+     "selesai_s": 1.86,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "thrones",
+     "i": 4,
+     "mulai_s": 1.99,
+     "selesai_s": 2.545,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "cracked",
+     "i": 5,
+     "mulai_s": 2.545,
+     "selesai_s": 3.099,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 6,
+     "mulai_s": 3.099,
+     "selesai_s": 3.368,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "armies",
+     "i": 7,
+     "mulai_s": 3.368,
+     "selesai_s": 3.887,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "turned",
+     "i": 8,
+     "mulai_s": 3.887,
+     "selesai_s": 4.424,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 9,
+     "mulai_s": 4.424,
+     "selesai_s": 4.675,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 10,
+     "mulai_s": 4.675,
+     "selesai_s": 4.961,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own.",
+     "i": 11,
+     "mulai_s": 4.961,
+     "selesai_s": 5.23,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 12,
+     "mulai_s": 5.88,
+     "selesai_s": 6.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first",
+     "i": 13,
+     "mulai_s": 6.14,
+     "selesai_s": 6.441,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "thread",
+     "i": 14,
+     "mulai_s": 6.441,
+     "selesai_s": 6.742,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "begins",
+     "i": 15,
+     "mulai_s": 6.742,
+     "selesai_s": 7.274,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 16,
+     "mulai_s": 7.274,
+     "selesai_s": 7.523,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1198,",
+     "i": 17,
+     "mulai_s": 7.523,
+     "selesai_s": 8.68,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 18,
+     "mulai_s": 8.68,
+     "selesai_s": 8.964,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 19,
+     "mulai_s": 8.964,
+     "selesai_s": 9.195,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade",
+     "i": 20,
+     "mulai_s": 9.195,
+     "selesai_s": 9.728,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "meant",
+     "i": 21,
+     "mulai_s": 9.728,
+     "selesai_s": 10.011,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 22,
+     "mulai_s": 10.011,
+     "selesai_s": 10.277,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jerusalem.",
+     "i": 23,
+     "mulai_s": 10.277,
+     "selesai_s": 11.29,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

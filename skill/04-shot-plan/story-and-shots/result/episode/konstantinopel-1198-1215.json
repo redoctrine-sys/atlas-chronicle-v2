@@ -1,0 +1,274 @@
+{
+ "_catatan_belum_final": [
+  "SALINAN titipan-lokal (2027-01-01, lane normalisasi): titipan_vo/titipan_gambar/titipan_kartu/titipan_gambar_blok kini jalur relatif repo titipan lokal recreate-eps1-auto/titipan-local (format yang dibaca buat_blok.py dari origin/main, sama seperti profil Baghdad); naskah menunjuk kerja/naskah-hilir.md (penanda ternormalisasi, teks VO identik naskah-v3.md). titipan_serah tetap absolut ke plans/ karena rencana_visual absolut dan menang atas folder serah. Profil asli konstantinopel-1198-1215.json tidak diubah.",
+  "rencana_visual dan tambalan jalur absolut ke plans/ (pathlib: jalur absolut menang atas folder serah/repo). titipan_serah absolut ke plans/ karena rencana tidak di titipan.",
+  "jalan: null + jalan_tidak_ada beralasan; lapis jalan hanya ada wilayah Baghdad di repo, rute Eropa/Anatolia/Asia episode ini belum ada data. Beat peta otomatis membawa data_blok.jalan_tidak_ada dari alat; kartu_peta/jalan_sorot tidak dipakai di rencana karena butuh lapis jalan.",
+  "banner_jejak pihak mongol memakai layer banner Mongol UJI yang sudah ada di repo (nama berkas mengandung baghdad, status UJI belum vonis); banner pihak lain (crusader/Venesia/Prancis) belum ada, dan skema hanya mendukung satu pihak.",
+  "sungai_utama Nile/Cairo sementara: satu-satunya pasangan sungai-kota subjek episode ini; sungai bernama lain (Yellow River, Oxus/Amu Darya, Indus, Ganges, Syr Darya) dilabeli lewat wilayah di rencana. Seine/Thames/Onon belum ada di data fakta peta.",
+  "cek.warna_pihak sementara [TEST]: mongol mengikuti warna pihak Baghdad, byzantium ungu dan latin merah gelap usulan lane ini; wash di beat masih diwarnai siklus WARNA di kode buat_blok, jadi audit warna akan gagal sampai warna pihak dibaca dari profil atau wash beat diselaraskan.",
+  "alias_wash hanya memetakan ejaan rencana ke id kanonik; alias VO dan penguasa pihak baru (jin, bulgaria, khwarezm, ghurid, qara-khitai, western-xia, almohad, aragon, navarre) belum ada di NEGARA_ALIAS/wilayah episode, wash-nya akan dibuang alat sampai data itu dibuat (checklist baris 1-3).",
+  "DIPASANG ke repo kerja lokal 2027-01-01 (integrasi titipan lokal, izin Skipper 14:06): rel_timeline menunjuk collage UJI (13 still-card asli + 8 placeholder), rel_peta_dunia berkas konstantinopel salinan world-mercator UJI repo (isi sama, status UJI), data Rel episode-03 + still-card konstantinopel terpasang, wilayah episode-03 + PARTIES/alias + 63 kota terpasang. Wash Latin/Nicaea 1205 memakai snapshot Cliopatria terdekat 1206-1209, dicatat di meta mask."
+ ],
+ "_status": "TERPASANG repo kerja lokal 2027-01-01, belum final/vonis Skipper. BELUM FINAL (2027-01-01, lane profil+rencana visual). Profil episode 3 produksi ulang 1204 mengikuti skema baghdad-1251-1264.json tanpa khusus/perang. Belum dipasang ke repo (skill/04-shot-plan/story-and-shots/result/episode/) karena lane ini dilarang mengubah clone; checker cek_model_blok/audit hanya membaca profil dari folder repo itu, jadi kunci cek di bawah belum terukur sampai profil dipasang. Naskah kandidat v3 belum terkunci Skipper (header naskah); state menyebut dikunci Kowalski atas perintah auto.",
+ "acuan_kontrak": {
+  "beat": "CONTOH",
+  "manifest": "skill/04-shot-plan/story-and-shots/creator/support/kontrak-beat-templat.json"
+ },
+ "alias_wash": {
+  "bulgarians": "bulgaria",
+  "byzantine": "byzantium",
+  "jurchen": "jin",
+  "latin-empire": "latin",
+  "seljuk-rum": "rum",
+  "tangut": "western-xia"
+ },
+ "aset": {
+  "fakta_peta": "kota/20261229-umum-environment-fakta-peta.json",
+  "gulungan": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
+  "kapal": "20261226-umum-ship-single-generatif-alpha.png",
+  "kompas": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+  "latar_kutipan": "rel-background/20261226-umum-rel-timeline-rel-background-parchment-polos.webp",
+  "pin_kota": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-%s.png"
+ },
+ "banner_jejak": {
+  "coa_id": "shield-mongol-flag-coa",
+  "layer1_ref": "banner-label/result/20261227-baghdad-banner-label-banner-mongol-swallowtail-layer1-base-alpha-uji-v0.1.0.png",
+  "layer2_ref": "banner-label/result/20261227-baghdad-banner-label-banner-mongol-swallowtail-layer2-coa-alpha-uji-v0.1.0.png",
+  "pihak": "mongol"
+ },
+ "buang_tanda_dunia": {},
+ "bukan_kota": [
+  "anatolia",
+  "anjou",
+  "aragon",
+  "armenia",
+  "bengal",
+  "bulgaria",
+  "castile",
+  "cathar lands",
+  "caucasus",
+  "china",
+  "egypt",
+  "england",
+  "epirus",
+  "flanders",
+  "france",
+  "georgia",
+  "india",
+  "khurasan",
+  "khwarezm",
+  "latin empire",
+  "mongolia",
+  "morocco",
+  "navarre",
+  "normandy",
+  "persia",
+  "poitou",
+  "rum",
+  "rus'",
+  "sichuan",
+  "spain",
+  "steppe",
+  "syria",
+  "thrace",
+  "transoxiana",
+  "western xia"
+ ],
+ "cek": {
+  "banner_nama_wajib": {
+   "AYYUBID SULTANATE": "ayyubid",
+   "BYZANTINE EMPIRE": "byzantium",
+   "CASTILE": "castile",
+   "DELHI SULTANATE": "delhi",
+   "KINGDOM OF GEORGIA": "georgia",
+   "LATIN EMPIRE": "latin",
+   "MONGOL EMPIRE": "mongol",
+   "SONG EMPIRE": "song"
+  },
+  "warna_pihak": {
+   "byzantium": [
+    112,
+    58,
+    130
+   ],
+   "latin": [
+    150,
+    45,
+    35
+   ],
+   "mongol": [
+    168,
+    52,
+    42
+   ]
+  }
+ },
+ "episode": 3,
+ "episode_id": "konstantinopel-1198-1215",
+ "jalan": null,
+ "jalan_tidak_ada": "data rute jalan episode ini belum ada: lapis jalan repo hanya wilayah Baghdad (fakta peta jalan: baghdad, baghdad1260) dan daftar ROADS pembuatnya baru Baghdad; wilayah Konstantinopel/Eropa/Anatolia/Asia 1198-1215 boleh render tanpa jalan dengan alasan ini (keputusan Skipper 2026-12-29), bukan memakai road Baghdad",
+ "kotak_tag_khusus": [],
+ "laut": [
+  [
+   "Mediterranean Sea",
+   18,
+   35
+  ],
+  [
+   "Aegean Sea",
+   25.2,
+   38.6
+  ],
+  [
+   "Adriatic Sea",
+   15,
+   43
+  ],
+  [
+   "Black Sea",
+   34,
+   43
+  ],
+  [
+   "Caspian Sea",
+   50.5,
+   42
+  ],
+  [
+   "North Sea",
+   3,
+   56
+  ],
+  [
+   "Baltic Sea",
+   19,
+   57
+  ],
+  [
+   "Atlantic Ocean",
+   -15,
+   40
+  ],
+  [
+   "Atlantic Ocean",
+   -20,
+   62
+  ],
+  [
+   "Red Sea",
+   38,
+   20
+  ],
+  [
+   "Persian Gulf",
+   51,
+   27
+  ],
+  [
+   "Arabian Sea",
+   65,
+   16
+  ],
+  [
+   "Bay of Bengal",
+   89,
+   15
+  ],
+  [
+   "South China Sea",
+   114,
+   16
+  ],
+  [
+   "East China Sea",
+   124,
+   29
+  ],
+  [
+   "Yellow Sea",
+   123,
+   36
+  ]
+ ],
+ "napas_dtk": 1.8,
+ "naskah": "/home/hatch/workspace/recreate-eps1-auto/kerja/naskah-hilir.md",
+ "pusat_baku": [
+  28.98,
+  41.01
+ ],
+ "rel_peta_dunia": "base-map/20270101-konstantinopel-environment-base-map-world-mercator-uji.png",
+ "rel_timeline": "collage/20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+ "rencana_visual": "/home/hatch/workspace/recreate-eps1-auto/plans/rencana-visual.json",
+ "samudra": [
+  [
+   "ATLANTIC OCEAN",
+   -35,
+   18
+  ],
+  [
+   "INDIAN OCEAN",
+   78,
+   -18
+  ],
+  [
+   "PACIFIC OCEAN",
+   -155,
+   8
+  ],
+  [
+   "ARCTIC OCEAN",
+   20,
+   72
+  ]
+ ],
+ "sisipan": {},
+ "slug": "konstantinopel",
+ "slug_still": "konstantinopel-still-episode-1204-v3",
+ "still_bertag_lama": [],
+ "sumber_kutipan": {},
+ "sungai_utama": {
+  "nama": [
+   "Nile"
+  ],
+  "pusat": [
+   31.24,
+   30.05
+  ],
+  "radius": 3
+ },
+ "tahun_baku": 1204,
+ "tahun_episode": [
+  1198,
+  1215
+ ],
+ "tambalan": "/home/hatch/workspace/recreate-eps1-auto/plans/tambalan.json",
+ "tanda_dunia_baku": [
+  {
+   "kelas": "kota-penting",
+   "lonlat": [
+    28.98,
+    41.01
+   ],
+   "teks": "Constantinople"
+  }
+ ],
+ "tanggal_berkas": "20270101",
+ "titipan_gambar": [
+  "dari-muse/gambar-konstantinopel"
+ ],
+ "titipan_gambar_blok": "gambar-konstantinopel",
+ "titipan_kartu": "dari-muse/gambar-konstantinopel/kartu-tanpa-halo",
+ "titipan_serah": "/home/hatch/workspace/recreate-eps1-auto/plans",
+ "titipan_vo": [
+  "dari-muse/vo-konstantinopel"
+ ],
+ "versi_naskah": "3-kandidat",
+ "wilayah_ganda": {},
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "_bukti": "diisi Kowalski auto 2027-01-01 dari bukti ada, BUKAN vonis Skipper: background=parchment Rel Thumbnail terkunci Skipper 2026-12-26; rel=data episode-03 + collage UJI + still-card blok01 + world Mercator UJI terpasang di B1-R (UJI tetap UJI); script=naskah v3/hilir 373 baris checker FAIL 0 dikunci Kowalski auto, bukan vonis kata-per-kata Skipper; still=asli B1-08/B1-18 + 6 pengganti Baghdad UJI + scroll gambar Baghdad UJI (UJI tetap UJI, lane still). pass = masukan tersedia/tercek untuk render uji, bukan aset final terkunci."
+ }
+}

@@ -1,0 +1,784 @@
+{
+ "_catatan": "Data Rel Timeline episode 3 Konstantinopel 1198-1215 (recreate eps1 auto, 2027-01-01). Model tata letak v7 tetap di rel_timeline_collage.py repo. Still-card 21/21 asli sejak lane still-mapping 2027-01-01 (7 placeholder diganti still asli blok itu; blok20 sudah asli S-B20-20). Collage tetap UJI belum vonis Skipper. fokus [0.5,0.5] sementara. Kunci referensi (rel_timeline_ref) belum dibuat.",
+ "episode_id": "konstantinopel-1198-1215",
+ "episode": 3,
+ "tahun": [
+  1198,
+  1215
+ ],
+ "collage": "20270101-konstantinopel-rel-timeline-collage-gabungan-v0.1.0-UJI.png",
+ "still_card_mengandung": "konstantinopel-rel-timeline-still-card",
+ "epilog_blok": 21,
+ "arcs": [
+  [
+   "crusade",
+   "CRUSADE & BYZANTIUM",
+   [
+    168,
+    44,
+    36
+   ],
+   [
+    1,
+    3,
+    6,
+    8,
+    11,
+    12
+   ]
+  ],
+  [
+   "steppe",
+   "STEPPE & MONGOLS",
+   [
+    74,
+    112,
+    48
+   ],
+   [
+    2,
+    14,
+    17,
+    18
+   ]
+  ],
+  [
+   "east",
+   "CAUCASUS & INDIA",
+   [
+    122,
+    58,
+    134
+   ],
+   [
+    4,
+    5,
+    9,
+    13
+   ]
+  ],
+  [
+   "engfr",
+   "ENGLAND & FRANCE",
+   [
+    42,
+    84,
+    146
+   ],
+   [
+    7,
+    10,
+    20
+   ]
+  ],
+  [
+   "china",
+   "CHINA: SONG & JIN",
+   [
+    14,
+    122,
+    124
+   ],
+   [
+    15
+   ]
+  ],
+  [
+   "iberia",
+   "IBERIA & THE SOUTH",
+   [
+    142,
+    84,
+    4
+   ],
+   [
+    16,
+    19
+   ]
+  ],
+  [
+   "dunia",
+   "THE WORLD",
+   [
+    72,
+    66,
+    62
+   ],
+   [
+    21
+   ]
+  ]
+ ],
+ "cards": [
+  {
+   "blok": 1,
+   "sisi": "atas",
+   "stem": 490,
+   "x": 413,
+   "y": 353,
+   "w": 124,
+   "h": 165,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Nov 1202",
+   "caption": "Crosses hang on Zara's walls",
+   "src": "B1-18",
+   "tahun_src": "1202–1203"
+  },
+  {
+   "blok": 2,
+   "sisi": "atas",
+   "stem": 600,
+   "x": 542,
+   "y": 369,
+   "w": 124,
+   "h": 149,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1203",
+   "caption": "His 'father' is gone",
+   "src": "B2-09",
+   "tahun_src": "1203"
+  },
+  {
+   "blok": 3,
+   "sisi": "bawah",
+   "stem": 620,
+   "x": 542,
+   "y": 665,
+   "w": 124,
+   "h": 155,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Jan 1203",
+   "caption": "Alexios offers a throne's price",
+   "src": "B3-01",
+   "tahun_src": "1203"
+  },
+  {
+   "blok": 4,
+   "sisi": "atas",
+   "stem": 715,
+   "x": 671,
+   "y": 224,
+   "w": 124,
+   "h": 124,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1203",
+   "caption": "Tamar breaks the Seljuk camp",
+   "src": "B4-12",
+   "tahun_src": "c. 1202–1203"
+  },
+  {
+   "blok": 5,
+   "sisi": "atas",
+   "stem": 1245,
+   "x": 1187,
+   "y": 353,
+   "w": 124,
+   "h": 165,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1206",
+   "caption": "A slave founds a dynasty",
+   "src": "B5-11",
+   "tahun_src": "1206"
+  },
+  {
+   "blok": 6,
+   "sisi": "bawah",
+   "stem": 750,
+   "x": 671,
+   "y": 665,
+   "w": 124,
+   "h": 149,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Jul 1203",
+   "caption": "Blind Dandolo goes ashore",
+   "src": "B6-05",
+   "tahun_src": "1203"
+  },
+  {
+   "blok": 7,
+   "sisi": "atas",
+   "stem": 730,
+   "x": 671,
+   "y": 353,
+   "w": 124,
+   "h": 165,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1203",
+   "caption": "The useless mouths are driven out",
+   "src": "B7-17",
+   "tahun_src": "1203–1204"
+  },
+  {
+   "blok": 8,
+   "sisi": "atas",
+   "stem": 1010,
+   "x": 929,
+   "y": 353,
+   "w": 124,
+   "h": 165,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "12 Apr 1204",
+   "caption": "A clerk crawls through the gate",
+   "src": "B8-08",
+   "tahun_src": "1204"
+  },
+  {
+   "blok": 9,
+   "sisi": "bawah",
+   "stem": 860,
+   "x": 800,
+   "y": 665,
+   "w": 124,
+   "h": 124,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Apr 1204",
+   "caption": "Tamar's kin take Trebizond",
+   "src": "B9-04",
+   "tahun_src": "1204"
+  },
+  {
+   "blok": 10,
+   "sisi": "bawah",
+   "stem": 975,
+   "x": 929,
+   "y": 665,
+   "w": 124,
+   "h": 124,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Jun 1204",
+   "caption": "Philip takes Normandy from John",
+   "src": "B10-08",
+   "tahun_src": "1204"
+  },
+  {
+   "blok": 11,
+   "sisi": "atas",
+   "stem": 1110,
+   "x": 1058,
+   "y": 332,
+   "w": 124,
+   "h": 186,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "14 Apr 1205",
+   "caption": "Kaloyan captures the new emperor",
+   "src": "B11-12",
+   "tahun_src": "1205"
+  },
+  {
+   "blok": 12,
+   "sisi": "bawah",
+   "stem": 990,
+   "x": 929,
+   "y": 794,
+   "w": 124,
+   "h": 124,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Sep 1204",
+   "caption": "Egypt is saved by a detour",
+   "src": "B12-08",
+   "tahun_src": "1204"
+  },
+  {
+   "blok": 13,
+   "sisi": "bawah",
+   "stem": 1260,
+   "x": 1187,
+   "y": 665,
+   "w": 124,
+   "h": 155,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1206",
+   "caption": "The slave Aibak holds India",
+   "src": "B13-12",
+   "tahun_src": "1206"
+  },
+  {
+   "blok": 14,
+   "sisi": "atas",
+   "stem": 1230,
+   "x": 1187,
+   "y": 224,
+   "w": 124,
+   "h": 124,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1206",
+   "caption": "Temujin becomes Genghis Khan",
+   "src": "B14-14",
+   "tahun_src": "1206"
+  },
+  {
+   "blok": 15,
+   "sisi": "bawah",
+   "stem": 1390,
+   "x": 1316,
+   "y": 665,
+   "w": 124,
+   "h": 155,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1208",
+   "caption": "Song pays more to stand lower",
+   "src": "B15-18",
+   "tahun_src": "1206→1208"
+  },
+  {
+   "blok": 16,
+   "sisi": "atas",
+   "stem": 1487,
+   "x": 1445,
+   "y": 353,
+   "w": 124,
+   "h": 165,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Jul 1209",
+   "caption": "Béziers refuses, and is massacred",
+   "src": "B16-11",
+   "tahun_src": "1209"
+  },
+  {
+   "blok": 17,
+   "sisi": "bawah",
+   "stem": 1875,
+   "x": 1832,
+   "y": 665,
+   "w": 124,
+   "h": 155,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "May 1215",
+   "caption": "Zhongdu surrenders to the Mongols",
+   "src": "B17-16",
+   "tahun_src": "1215"
+  },
+  {
+   "blok": 18,
+   "sisi": "atas",
+   "stem": 1630,
+   "x": 1574,
+   "y": 363,
+   "w": 124,
+   "h": 155,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1212",
+   "caption": "Uthman begs with sword and shroud",
+   "src": "B18-08",
+   "tahun_src": "1212"
+  },
+  {
+   "blok": 19,
+   "sisi": "bawah",
+   "stem": 1650,
+   "x": 1574,
+   "y": 665,
+   "w": 124,
+   "h": 155,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "16 Jul 1212",
+   "caption": "Three kings break the Almohads",
+   "src": "B19-06",
+   "tahun_src": "1212"
+  },
+  {
+   "blok": 20,
+   "sisi": "atas",
+   "stem": 1895,
+   "x": 1832,
+   "y": 353,
+   "w": 124,
+   "h": 165,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "Jun 1215",
+   "caption": "John seals the charter at Runnymede",
+   "src": "B20-20",
+   "tahun_src": "1215"
+  },
+  {
+   "blok": 21,
+   "sisi": "atas",
+   "stem": 1910,
+   "x": 1832,
+   "y": 224,
+   "w": 124,
+   "h": 124,
+   "fokus": [
+    0.5,
+    0.5
+   ],
+   "tanggal": "1198–1215",
+   "caption": "They go home without Jerusalem",
+   "src": "B21-21",
+   "tahun_src": "1221"
+  }
+ ],
+ "kartu_prolog": {
+  "blok": "P",
+  "sisi": "bawah",
+  "stem": 335,
+  "x": 284,
+  "y": 665,
+  "w": 124,
+  "h": 155,
+  "fokus": [
+   0.5,
+   0.5
+  ],
+  "tanggal": "1198–1215",
+  "caption": "The years around the fall of Constantinople",
+  "src": "P01",
+  "tahun_src": "1198–1215"
+ },
+ "tahun_x_per_arc": {
+  "1198": 300,
+  "1199": 352,
+  "1200": 396,
+  "1201": 440,
+  "1202": 484,
+  "1203": 539,
+  "1204": 797,
+  "1205": 1060,
+  "1206": 1184,
+  "1207": 1313,
+  "1208": 1360,
+  "1209": 1442,
+  "1210": 1488,
+  "1211": 1532,
+  "1212": 1571,
+  "1213": 1700,
+  "1214": 1748,
+  "1215": 1792
+ },
+ "tahun_x_collage": {
+  "1198": 300,
+  "1199": 352,
+  "1200": 396,
+  "1201": 440,
+  "1202": 484,
+  "1203": 539,
+  "1204": 797,
+  "1205": 1060,
+  "1206": 1184,
+  "1207": 1313,
+  "1208": 1360,
+  "1209": 1442,
+  "1210": 1488,
+  "1211": 1532,
+  "1212": 1571,
+  "1213": 1700,
+  "1214": 1748,
+  "1215": 1792
+ },
+ "tahun_pemisah_fase": [
+  1203,
+  1206,
+  1209,
+  1212
+ ],
+ "tata": {
+  "P": [
+   "bawah",
+   0,
+   [
+    4,
+    5
+   ],
+   335,
+   "luar"
+  ],
+  "1": [
+   "atas",
+   1,
+   [
+    3,
+    4
+   ],
+   490,
+   "kiri"
+  ],
+  "2": [
+   "atas",
+   2,
+   [
+    5,
+    6
+   ],
+   600,
+   "luar"
+  ],
+  "3": [
+   "bawah",
+   2,
+   [
+    4,
+    5
+   ],
+   620,
+   "luar"
+  ],
+  "5": [
+   "atas",
+   7,
+   [
+    3,
+    4
+   ],
+   1245,
+   "kanan"
+  ],
+  "6": [
+   "bawah",
+   3,
+   [
+    5,
+    6
+   ],
+   750,
+   "luar"
+  ],
+  "7": [
+   "atas",
+   3,
+   [
+    3,
+    4
+   ],
+   730,
+   "kanan"
+  ],
+  "8": [
+   "atas",
+   5,
+   [
+    3,
+    4
+   ],
+   1010,
+   "kiri-bawah"
+  ],
+  "9": [
+   "bawah",
+   4,
+   [
+    1,
+    1
+   ],
+   860,
+   "luar"
+  ],
+  "10": [
+   "bawah",
+   5,
+   [
+    1,
+    1
+   ],
+   975,
+   "kanan"
+  ],
+  "11": [
+   "atas",
+   6,
+   [
+    2,
+    3
+   ],
+   1110,
+   "luar"
+  ],
+  "13": [
+   "bawah",
+   7,
+   [
+    4,
+    5
+   ],
+   1260,
+   "luar"
+  ],
+  "15": [
+   "bawah",
+   8,
+   [
+    4,
+    5
+   ],
+   1390,
+   "luar"
+  ],
+  "16": [
+   "atas",
+   9,
+   [
+    3,
+    4
+   ],
+   1487,
+   "luar"
+  ],
+  "17": [
+   "bawah",
+   12,
+   [
+    4,
+    5
+   ],
+   1875,
+   "luar"
+  ],
+  "18": [
+   "atas",
+   10,
+   [
+    4,
+    5
+   ],
+   1630,
+   "luar"
+  ],
+  "19": [
+   "bawah",
+   10,
+   [
+    4,
+    5
+   ],
+   1650,
+   "luar"
+  ],
+  "20": [
+   "atas",
+   12,
+   [
+    3,
+    4
+   ],
+   1895,
+   "kiri"
+  ],
+  "4": [
+   "atas",
+   3,
+   [
+    1,
+    1
+   ],
+   715,
+   "kanan",
+   7
+  ],
+  "12": [
+   "bawah",
+   5,
+   [
+    1,
+    1
+   ],
+   990,
+   "kanan",
+   10
+  ],
+  "14": [
+   "atas",
+   7,
+   [
+    1,
+    1
+   ],
+   1230,
+   "kanan",
+   5
+  ],
+  "21": [
+   "atas",
+   12,
+   [
+    1,
+    1
+   ],
+   1910,
+   "kiri",
+   20
+  ]
+ },
+ "still_card_sumber": {
+  "P": "world-map (tile prolog, bukan still)",
+  "1": "S-B01-18",
+  "2": "S-B02-03",
+  "3": "S-B03-03",
+  "4": "S-B04-12",
+  "5": "S-B05-05",
+  "6": "S-B06-05",
+  "7": "S-B07-18",
+  "8": "S-B08-09",
+  "9": "S-B09-03",
+  "10": "S-B10-11",
+  "11": "S-B11-09",
+  "12": "S-B12-07",
+  "13": "S-B13-15",
+  "14": "S-B14-14",
+  "15": "S-B15-14",
+  "16": "S-B16-10",
+  "17": "S-B17-06",
+  "18": "S-B18-08",
+  "19": "S-B19-06",
+  "20": "S-B20-20 (still utama kebutuhan-aset; beat rencana peta)",
+  "21": "S-B21-20"
+ }
+}

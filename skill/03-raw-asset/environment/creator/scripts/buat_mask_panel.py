@@ -81,26 +81,52 @@ def _tulis_manifest(p, isi):
 
 
 def pilih_fitur(features, cid, nama, tahun):
-    """Satu fitur untuk pihak+tahun; tidak ada = galat, bukan
-    snapshot tahun terdekat diam-diam."""
+    """Satu fitur untuk pihak+tahun. `nama` boleh tuple (nama berganti
+    zaman, dicoba berurutan). Tahun persis tidak ada snapshotnya:
+    snapshot terdekat berjarak <=5 tahun dipakai DAN dicatat di
+    properties["snapshot_terdekat"] (masuk meta mask), tidak diam-diam
+    — mis. Latin/Nicaea 1205 memakai snapshot 1206-1209 karena
+    Cliopatria mulai 1206 walau pihaknya berdiri 1204. Lebih jauh
+    dari 5 tahun = galat, poligon tidak dikarang."""
+    nama_list = nama if isinstance(nama, (tuple, list)) else (nama,)
     def punya(p):
         if p.get("id_kanonik") is not None:  # subset repo
             return p["id_kanonik"] == cid and p["tahun_irisan"] == tahun
-        return (p.get("Name") == nama and p.get("Type") == "POLITY"
+        return (p.get("Name") in nama_list and p.get("Type") == "POLITY"
                 and p["FromYear"] <= tahun <= p["ToYear"])
     cocok = [f for f in features if punya(f["properties"])]
-    if len(cocok) != 1:
-        ada = sorted({
-            "%s %s" % (p.get("id_kanonik"), p.get("tahun_irisan"))
-            if p.get("id_kanonik") is not None else
-            "%s-%s" % (p["FromYear"], p["ToYear"])
-            for p in (f["properties"] for f in features)
-            if p.get("id_kanonik") == cid or p.get("Name") == nama})
-        raise ValueError(
-            "%s %d: %d poligon cocok di sumber (tersedia: %s); "
-            "poligon tidak dikarang" % (cid, tahun, len(cocok),
-                                        ", ".join(ada) or "tidak ada"))
-    return cocok[0]
+    # nama lebih awal di tuple menang bila dua-duanya cocok
+    cocok.sort(key=lambda f: nama_list.index(f["properties"].get("Name"))
+               if f["properties"].get("Name") in nama_list else 99)
+    if cocok:
+        return cocok[0]
+    calon = []
+    for f in features:
+        p = f["properties"]
+        if p.get("Name") in nama_list and p.get("Type") == "POLITY":
+            jarak = min(abs(tahun - p["FromYear"]), abs(tahun - p["ToYear"]))
+            if jarak <= 5:
+                calon.append((jarak, nama_list.index(p["Name"]), f))
+    if calon:
+        jarak, _, f = min(calon, key=lambda x: (x[0], x[1]))
+        p = dict(f["properties"])
+        p["snapshot_terdekat"] = {
+            "tahun_diminta": tahun, "from_year": p["FromYear"],
+            "to_year": p["ToYear"], "jarak_tahun": jarak,
+            "catatan": "snapshot Cliopatria terdekat; tahun persis "
+                       "tidak ada snapshotnya, batas bukan klaim "
+                       "persis tahun diminta"}
+        return dict(f, properties=p)
+    ada = sorted({
+        "%s %s" % (p.get("id_kanonik"), p.get("tahun_irisan"))
+        if p.get("id_kanonik") is not None else
+        "%s-%s" % (p["FromYear"], p["ToYear"])
+        for p in (f["properties"] for f in features)
+        if p.get("id_kanonik") == cid or p.get("Name") in nama_list})
+    raise ValueError(
+        "%s %d: %d poligon cocok di sumber (tersedia: %s); "
+        "poligon tidak dikarang" % (cid, tahun, len(cocok),
+                                    ", ".join(ada) or "tidak ada"))
 
 
 # Lubang poligon yang di layar lebih kecil dari ini (bagian lebar
@@ -251,6 +277,8 @@ def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
         "koreksi": KOREKSI.get((cid, tahun), ""),
         "ukuran_px": list(ukuran), "panel": label,
         "px_penuh": int(isi.sum()), **catatan,
+        **({"snapshot_terdekat": p["snapshot_terdekat"]}
+           if p.get("snapshot_terdekat") else {}),
         **({"perkiraan": True, "jangkar": p["jangkar"],
             "rujukan": p["rujukan"]} if perkiraan else {}),
         "entri_manifest": entri}

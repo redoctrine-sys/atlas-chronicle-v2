@@ -131,7 +131,7 @@ NEGARA_ALIAS = {
             "seljuks of rum"),
     "sicily": ("sicily", "kingdom of sicily"),
     "song": ("song dynasty", "southern song", "song empire", "song china",
-             "the song", "song city"),
+             "the song", "song city", "song, one of"),
     "teutonic": ("teutonic", "teutonic order"),
     "venice": ("venice", "venetian", "venetians",
                "republic of venice"),

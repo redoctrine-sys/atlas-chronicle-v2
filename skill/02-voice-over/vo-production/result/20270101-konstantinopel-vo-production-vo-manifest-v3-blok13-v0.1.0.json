@@ -1,0 +1,2932 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B13/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN12",
+  "B13-01",
+  "B13-02",
+  "B13-03",
+  "B13-04",
+  "B13-05",
+  "B13-06",
+  "B13-07",
+  "B13-08",
+  "B13-09",
+  "B13-10",
+  "B13-11",
+  "B13-12",
+  "B13-13",
+  "B13-14",
+  "B13-15"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 16,
+  "total_kata_kanon": 314,
+  "total_kata_tts": 314,
+  "total_durasi_dtk": 142.499,
+  "pace_agregat": 2.204,
+  "laju_naskah_agregat": 2.204,
+  "total_jeda_rancang_dtk": 3.6,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 146.099,
+  "estimasi_wpm_film_batas_atas": 129.0,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN12",
+   "babak": "BABAK II",
+   "teks_kanon": "Al-Adil kept his throne because the army went elsewhere. In Central Asia, two rulers named Muhammad were about to collide over power.",
+   "teks_tts": "Al-Adil kept his throne because the army went elsewhere. In Central Asia, two rulers named Muhammad were about to collide over power.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN12.mp3",
+   "sha256": "172ed4384f77e49af633b4d6c6ae0d55296b28c102d7c806b4552cc2b216bef1",
+   "durasi_dtk": 9.918,
+   "onset_dtk": 0.092,
+   "offset_dtk": 9.867,
+   "rms_dbfs": -21.35,
+   "peak_dbfs": -3.4,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.218,
+   "laju_naskah": 2.218,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Al-Adil",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.789,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kept",
+     "i": 1,
+     "mulai_s": 0.789,
+     "selesai_s": 1.054,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 2,
+     "mulai_s": 1.054,
+     "selesai_s": 1.304,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "throne",
+     "i": 3,
+     "mulai_s": 1.304,
+     "selesai_s": 1.586,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "because",
+     "i": 4,
+     "mulai_s": 1.586,
+     "selesai_s": 2.068,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 5,
+     "mulai_s": 2.068,
+     "selesai_s": 2.317,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army",
+     "i": 6,
+     "mulai_s": 2.317,
+     "selesai_s": 2.783,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "went",
+     "i": 7,
+     "mulai_s": 2.783,
+     "selesai_s": 3.049,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "elsewhere.",
+     "i": 8,
+     "mulai_s": 3.049,
+     "selesai_s": 3.78,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 9,
+     "mulai_s": 4.13,
+     "selesai_s": 4.379,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Central",
+     "i": 10,
+     "mulai_s": 4.379,
+     "selesai_s": 4.929,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Asia,",
+     "i": 11,
+     "mulai_s": 4.929,
+     "selesai_s": 5.41,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "two",
+     "i": 12,
+     "mulai_s": 5.55,
+     "selesai_s": 5.794,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rulers",
+     "i": 13,
+     "mulai_s": 5.794,
+     "selesai_s": 6.283,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "named",
+     "i": 14,
+     "mulai_s": 6.283,
+     "selesai_s": 6.756,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Muhammad",
+     "i": 15,
+     "mulai_s": 6.756,
+     "selesai_s": 7.473,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 16,
+     "mulai_s": 7.473,
+     "selesai_s": 7.717,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "about",
+     "i": 17,
+     "mulai_s": 7.717,
+     "selesai_s": 8.174,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 18,
+     "mulai_s": 8.174,
+     "selesai_s": 8.402,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collide",
+     "i": 19,
+     "mulai_s": 8.402,
+     "selesai_s": 8.891,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "over",
+     "i": 20,
+     "mulai_s": 8.891,
+     "selesai_s": 9.347,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "power.",
+     "i": 21,
+     "mulai_s": 9.347,
+     "selesai_s": 9.82,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B13-01",
+   "babak": "BABAK II",
+   "teks_kanon": "That collision began with the first Muhammad, Ala al-Din Muhammad, shah of Khwarezm in Central Asia. In 1200 he inherited the throne from his father Tekish.",
+   "teks_tts": "That collision began with the first Muhammad, Ala al-Din Muhammad, shah of Khwarezm in Central Asia. In 1200 he inherited the throne from his father Tekish.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-01.mp3",
+   "sha256": "2b1ad28942f9f61d7539630f768c6c8ebd568d7f436f99737960584a11071b0a",
+   "durasi_dtk": 12.872,
+   "onset_dtk": 0.082,
+   "offset_dtk": 12.797,
+   "rms_dbfs": -20.53,
+   "peak_dbfs": -1.56,
+   "kata_kanon": 26,
+   "kata_tts": 26,
+   "pace": 2.02,
+   "laju_naskah": 2.02,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "That",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.344,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collision",
+     "i": 1,
+     "mulai_s": 0.344,
+     "selesai_s": 1.071,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "began",
+     "i": 2,
+     "mulai_s": 1.071,
+     "selesai_s": 1.551,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 3,
+     "mulai_s": 1.551,
+     "selesai_s": 1.815,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 1.815,
+     "selesai_s": 2.063,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first",
+     "i": 5,
+     "mulai_s": 2.063,
+     "selesai_s": 2.343,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Muhammad,",
+     "i": 6,
+     "mulai_s": 2.343,
+     "selesai_s": 3.07,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ala",
+     "i": 7,
+     "mulai_s": 3.56,
+     "selesai_s": 4.006,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "al-Din",
+     "i": 8,
+     "mulai_s": 4.006,
+     "selesai_s": 4.484,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Muhammad,",
+     "i": 9,
+     "mulai_s": 4.484,
+     "selesai_s": 5.21,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shah",
+     "i": 10,
+     "mulai_s": 5.47,
+     "selesai_s": 5.762,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 11,
+     "mulai_s": 5.762,
+     "selesai_s": 6.018,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khwarezm",
+     "i": 12,
+     "mulai_s": 6.018,
+     "selesai_s": 6.603,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 13,
+     "mulai_s": 6.603,
+     "selesai_s": 6.859,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Central",
+     "i": 14,
+     "mulai_s": 6.859,
+     "selesai_s": 7.425,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Asia.",
+     "i": 15,
+     "mulai_s": 7.425,
+     "selesai_s": 7.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 16,
+     "mulai_s": 8.6,
+     "selesai_s": 8.814,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1200",
+     "i": 17,
+     "mulai_s": 8.814,
+     "selesai_s": 9.809,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 18,
+     "mulai_s": 9.809,
+     "selesai_s": 10.023,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "inherited",
+     "i": 19,
+     "mulai_s": 10.023,
+     "selesai_s": 10.894,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 20,
+     "mulai_s": 10.894,
+     "selesai_s": 11.123,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "throne",
+     "i": 21,
+     "mulai_s": 11.123,
+     "selesai_s": 11.382,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 22,
+     "mulai_s": 11.382,
+     "selesai_s": 11.625,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 23,
+     "mulai_s": 11.625,
+     "selesai_s": 11.854,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father",
+     "i": 24,
+     "mulai_s": 11.854,
+     "selesai_s": 12.312,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tekish.",
+     "i": 25,
+     "mulai_s": 12.312,
+     "selesai_s": 12.77,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B13-02",
+   "babak": "BABAK II",
+   "teks_kanon": "He wanted more land, but still lived under the supremacy of the Qara Khitai, an empire to the east.",
+   "teks_tts": "He wanted more land, but still lived under the supremacy of the Qara Khitai, an empire to the east.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-02.mp3",
+   "sha256": "3316c3f7fefaf8a135fb2edaa79280a99d00657edd59620f25c4e8d6272a494b",
+   "durasi_dtk": 7.327,
+   "onset_dtk": 0.092,
+   "offset_dtk": 7.245,
+   "rms_dbfs": -21.49,
+   "peak_dbfs": -2.09,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 2.593,
+   "laju_naskah": 2.593,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.408,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wanted",
+     "i": 1,
+     "mulai_s": 0.408,
+     "selesai_s": 1.088,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "more",
+     "i": 2,
+     "mulai_s": 1.088,
+     "selesai_s": 1.428,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land,",
+     "i": 3,
+     "mulai_s": 1.428,
+     "selesai_s": 1.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "but",
+     "i": 4,
+     "mulai_s": 1.92,
+     "selesai_s": 2.158,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "still",
+     "i": 5,
+     "mulai_s": 2.158,
+     "selesai_s": 2.427,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lived",
+     "i": 6,
+     "mulai_s": 2.427,
+     "selesai_s": 2.888,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "under",
+     "i": 7,
+     "mulai_s": 2.888,
+     "selesai_s": 3.348,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 3.348,
+     "selesai_s": 3.586,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "supremacy",
+     "i": 9,
+     "mulai_s": 3.586,
+     "selesai_s": 4.492,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 10,
+     "mulai_s": 4.492,
+     "selesai_s": 4.715,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 4.715,
+     "selesai_s": 4.953,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Qara",
+     "i": 12,
+     "mulai_s": 4.953,
+     "selesai_s": 5.398,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khitai,",
+     "i": 13,
+     "mulai_s": 5.398,
+     "selesai_s": 5.858,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 14,
+     "mulai_s": 5.858,
+     "selesai_s": 6.081,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "empire",
+     "i": 15,
+     "mulai_s": 6.081,
+     "selesai_s": 6.541,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 16,
+     "mulai_s": 6.541,
+     "selesai_s": 6.764,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 17,
+     "mulai_s": 6.764,
+     "selesai_s": 7.002,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "east.",
+     "i": 18,
+     "mulai_s": 7.002,
+     "selesai_s": 7.24,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B13-03",
+   "babak": "BABAK II",
+   "teks_kanon": "The second Muhammad was the Ghurid sultan, whose family had conquered northern India. The younger brother, he ruled alone when the elder, Ghiyath, died in 1203.",
+   "teks_tts": "The second Muhammad was the Ghurid sultan, whose family had conquered northern India. The younger brother, he ruled alone when the elder, Ghiyath, died in 1203.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-03.mp3",
+   "sha256": "2bcb7f8466375c4de0473bfb3a25ab8a9400f7630e65f446b15d7e67ec98f6d3",
+   "durasi_dtk": 11.736,
+   "onset_dtk": 0.109,
+   "offset_dtk": 11.646,
+   "rms_dbfs": -20.74,
+   "peak_dbfs": -0.98,
+   "kata_kanon": 26,
+   "kata_tts": 26,
+   "pace": 2.215,
+   "laju_naskah": 2.215,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.326,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "second",
+     "i": 1,
+     "mulai_s": 0.326,
+     "selesai_s": 0.758,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Muhammad",
+     "i": 2,
+     "mulai_s": 0.758,
+     "selesai_s": 1.393,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 3,
+     "mulai_s": 1.393,
+     "selesai_s": 1.609,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 1.609,
+     "selesai_s": 1.825,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ghurid",
+     "i": 5,
+     "mulai_s": 1.825,
+     "selesai_s": 2.257,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sultan,",
+     "i": 6,
+     "mulai_s": 2.257,
+     "selesai_s": 2.689,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "whose",
+     "i": 7,
+     "mulai_s": 2.689,
+     "selesai_s": 2.919,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "family",
+     "i": 8,
+     "mulai_s": 2.919,
+     "selesai_s": 3.525,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 9,
+     "mulai_s": 3.525,
+     "selesai_s": 3.741,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "conquered",
+     "i": 10,
+     "mulai_s": 3.741,
+     "selesai_s": 4.376,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "northern",
+     "i": 11,
+     "mulai_s": 4.376,
+     "selesai_s": 4.836,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "India.",
+     "i": 12,
+     "mulai_s": 4.836,
+     "selesai_s": 5.24,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 13,
+     "mulai_s": 5.86,
+     "selesai_s": 6.132,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "younger",
+     "i": 14,
+     "mulai_s": 6.132,
+     "selesai_s": 6.658,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother,",
+     "i": 15,
+     "mulai_s": 6.658,
+     "selesai_s": 7.219,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 16,
+     "mulai_s": 7.219,
+     "selesai_s": 7.473,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruled",
+     "i": 17,
+     "mulai_s": 7.473,
+     "selesai_s": 7.999,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alone",
+     "i": 18,
+     "mulai_s": 7.999,
+     "selesai_s": 8.507,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "when",
+     "i": 19,
+     "mulai_s": 8.507,
+     "selesai_s": 8.797,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 20,
+     "mulai_s": 8.797,
+     "selesai_s": 9.069,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "elder,",
+     "i": 21,
+     "mulai_s": 9.069,
+     "selesai_s": 9.595,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ghiyath,",
+     "i": 22,
+     "mulai_s": 9.595,
+     "selesai_s": 9.902,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "died",
+     "i": 23,
+     "mulai_s": 9.902,
+     "selesai_s": 10.174,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 24,
+     "mulai_s": 10.174,
+     "selesai_s": 10.428,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1203.",
+     "i": 25,
+     "mulai_s": 10.428,
+     "selesai_s": 11.61,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B13-04",
+   "babak": "BABAK II",
+   "teks_kanon": "In 1204 the sultan besieged Gurganj, the shah's capital. The Qara Khitai came for their tribute-payer, forcing a retreat.",
+   "teks_tts": "In 1204 the sultan besieged Gurganj, the shah's capital. The Qara Khitai came for their tribute-payer, forcing a retreat.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-04.mp3",
+   "sha256": "88022789ff3d3f16021cbe3fea1bdb72db529b7bd45df6a6d8917c5aa8c0a6bb",
+   "durasi_dtk": 9.508,
+   "onset_dtk": 0.095,
+   "offset_dtk": 9.428,
+   "rms_dbfs": -21.13,
+   "peak_dbfs": -1.06,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 1.998,
+   "laju_naskah": 1.998,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.33,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204",
+     "i": 1,
+     "mulai_s": 0.33,
+     "selesai_s": 1.444,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.444,
+     "selesai_s": 1.701,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sultan",
+     "i": 3,
+     "mulai_s": 1.701,
+     "selesai_s": 2.213,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "besieged",
+     "i": 4,
+     "mulai_s": 2.213,
+     "selesai_s": 2.949,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Gurganj,",
+     "i": 5,
+     "mulai_s": 2.949,
+     "selesai_s": 3.478,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 3.478,
+     "selesai_s": 3.735,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "shah's",
+     "i": 7,
+     "mulai_s": 3.735,
+     "selesai_s": 4.024,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "capital.",
+     "i": 8,
+     "mulai_s": 4.024,
+     "selesai_s": 4.76,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 9,
+     "mulai_s": 5.28,
+     "selesai_s": 5.539,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Qara",
+     "i": 10,
+     "mulai_s": 5.539,
+     "selesai_s": 6.024,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khitai",
+     "i": 11,
+     "mulai_s": 6.024,
+     "selesai_s": 6.526,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "came",
+     "i": 12,
+     "mulai_s": 6.526,
+     "selesai_s": 6.786,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 13,
+     "mulai_s": 6.786,
+     "selesai_s": 7.045,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 14,
+     "mulai_s": 7.045,
+     "selesai_s": 7.322,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribute-payer,",
+     "i": 15,
+     "mulai_s": 7.322,
+     "selesai_s": 8.1,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "forcing",
+     "i": 16,
+     "mulai_s": 8.31,
+     "selesai_s": 8.766,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 17,
+     "mulai_s": 8.766,
+     "selesai_s": 8.958,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "retreat.",
+     "i": 18,
+     "mulai_s": 8.958,
+     "selesai_s": 9.4,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B13-05",
+   "babak": "BABAK II",
+   "teks_kanon": "At Andkhud, near the Oxus river, the allies struck his army and destroyed it.",
+   "teks_tts": "At Andkhud, near the Oxus river, the allies struck his army and destroyed it.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-05.mp3",
+   "sha256": "0026d45a68f6c66a2bb5299397ad1128ef86a83d1005a8a69dcc578bbd190f18",
+   "durasi_dtk": 6.418,
+   "onset_dtk": 0.068,
+   "offset_dtk": 6.306,
+   "rms_dbfs": -20.61,
+   "peak_dbfs": -1.01,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 2.181,
+   "laju_naskah": 2.181,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "At",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.43,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Andkhud,",
+     "i": 1,
+     "mulai_s": 0.43,
+     "selesai_s": 1.18,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "near",
+     "i": 2,
+     "mulai_s": 1.34,
+     "selesai_s": 1.595,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.595,
+     "selesai_s": 1.85,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Oxus",
+     "i": 4,
+     "mulai_s": 1.85,
+     "selesai_s": 2.327,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "river,",
+     "i": 5,
+     "mulai_s": 2.327,
+     "selesai_s": 2.82,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 6,
+     "mulai_s": 3.24,
+     "selesai_s": 3.516,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "allies",
+     "i": 7,
+     "mulai_s": 3.516,
+     "selesai_s": 4.051,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "struck",
+     "i": 8,
+     "mulai_s": 4.051,
+     "selesai_s": 4.382,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 9,
+     "mulai_s": 4.382,
+     "selesai_s": 4.658,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army",
+     "i": 10,
+     "mulai_s": 4.658,
+     "selesai_s": 5.175,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 11,
+     "mulai_s": 5.175,
+     "selesai_s": 5.451,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "destroyed",
+     "i": 12,
+     "mulai_s": 5.451,
+     "selesai_s": 6.022,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 13,
+     "mulai_s": 6.022,
+     "selesai_s": 6.28,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B13-06",
+   "babak": "BABAK II",
+   "teks_kanon": "He fled into a fortress; enemies broke through the walls. Capture was close.",
+   "teks_tts": "He fled into a fortress; enemies broke through the walls. Capture was close.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-06.mp3",
+   "sha256": "5d09d93956c8987fe96348c02341d792072870dd67bc843f3408c67085fb6323",
+   "durasi_dtk": 5.599,
+   "onset_dtk": 0.077,
+   "offset_dtk": 5.488,
+   "rms_dbfs": -23.22,
+   "peak_dbfs": -2.32,
+   "kata_kanon": 13,
+   "kata_tts": 13,
+   "pace": 2.322,
+   "laju_naskah": 2.322,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.318,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fled",
+     "i": 1,
+     "mulai_s": 0.318,
+     "selesai_s": 0.566,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "into",
+     "i": 2,
+     "mulai_s": 0.566,
+     "selesai_s": 1.001,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 3,
+     "mulai_s": 1.001,
+     "selesai_s": 1.204,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fortress;",
+     "i": 4,
+     "mulai_s": 1.204,
+     "selesai_s": 1.7,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "enemies",
+     "i": 5,
+     "mulai_s": 1.94,
+     "selesai_s": 2.75,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "broke",
+     "i": 6,
+     "mulai_s": 2.75,
+     "selesai_s": 3.012,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "through",
+     "i": 7,
+     "mulai_s": 3.012,
+     "selesai_s": 3.306,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 3.306,
+     "selesai_s": 3.552,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "walls.",
+     "i": 9,
+     "mulai_s": 3.552,
+     "selesai_s": 3.83,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Capture",
+     "i": 10,
+     "mulai_s": 4.05,
+     "selesai_s": 4.63,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 11,
+     "mulai_s": 4.75,
+     "selesai_s": 5.094,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "close.",
+     "i": 12,
+     "mulai_s": 5.094,
+     "selesai_s": 5.46,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B13-07",
+   "babak": "BABAK II",
+   "teks_kanon": "Uthman, prince of Samarkand, brokered his life; the heavy ransom went to Tayangu. Remember Uthman.",
+   "teks_tts": "Uthman, prince of Samarkand, brokered his life; the heavy ransom went to Tayangu. Remember Uthman.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-07.mp3",
+   "sha256": "9c3176964d13a4438b6920b17bc334394eeb305e92f00acc73ef7da6c84129b6",
+   "durasi_dtk": 8.145,
+   "onset_dtk": 0.101,
+   "offset_dtk": 8.145,
+   "rms_dbfs": -21.62,
+   "peak_dbfs": -1.76,
+   "kata_kanon": 15,
+   "kata_tts": 15,
+   "pace": 1.842,
+   "laju_naskah": 1.842,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Uthman,",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "prince",
+     "i": 1,
+     "mulai_s": 0.83,
+     "selesai_s": 1.148,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 2,
+     "mulai_s": 1.148,
+     "selesai_s": 1.41,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Samarkand,",
+     "i": 3,
+     "mulai_s": 1.41,
+     "selesai_s": 2.253,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brokered",
+     "i": 4,
+     "mulai_s": 2.253,
+     "selesai_s": 3.078,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 5,
+     "mulai_s": 3.078,
+     "selesai_s": 3.359,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "life;",
+     "i": 6,
+     "mulai_s": 3.359,
+     "selesai_s": 3.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 4.15,
+     "selesai_s": 4.41,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "heavy",
+     "i": 8,
+     "mulai_s": 4.41,
+     "selesai_s": 4.896,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ransom",
+     "i": 9,
+     "mulai_s": 4.896,
+     "selesai_s": 5.417,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "went",
+     "i": 10,
+     "mulai_s": 5.417,
+     "selesai_s": 5.694,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 11,
+     "mulai_s": 5.694,
+     "selesai_s": 5.937,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tayangu.",
+     "i": 12,
+     "mulai_s": 5.937,
+     "selesai_s": 6.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Remember",
+     "i": 13,
+     "mulai_s": 6.92,
+     "selesai_s": 7.58,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Uthman.",
+     "i": 14,
+     "mulai_s": 7.58,
+     "selesai_s": 8.03,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B13-08",
+   "babak": "BABAK II",
+   "teks_kanon": "The sultan went free, but lost most of Khurasan, his lands in eastern Persia.",
+   "teks_tts": "The sultan went free, but lost most of Khurasan, his lands in eastern Persia.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-08.mp3",
+   "sha256": "9b568b4d53c88304dc8da86c5aa2e36efad7fd59665582b698a0b1c3903290de",
+   "durasi_dtk": 6.281,
+   "onset_dtk": 0.108,
+   "offset_dtk": 6.191,
+   "rms_dbfs": -21.36,
+   "peak_dbfs": -2.45,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 2.229,
+   "laju_naskah": 2.229,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.427,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sultan",
+     "i": 1,
+     "mulai_s": 0.427,
+     "selesai_s": 1.06,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "went",
+     "i": 2,
+     "mulai_s": 1.06,
+     "selesai_s": 1.398,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "free,",
+     "i": 3,
+     "mulai_s": 1.398,
+     "selesai_s": 1.715,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "but",
+     "i": 4,
+     "mulai_s": 1.715,
+     "selesai_s": 2.032,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lost",
+     "i": 5,
+     "mulai_s": 2.032,
+     "selesai_s": 2.369,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "most",
+     "i": 6,
+     "mulai_s": 2.369,
+     "selesai_s": 2.706,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 7,
+     "mulai_s": 2.706,
+     "selesai_s": 3.003,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khurasan,",
+     "i": 8,
+     "mulai_s": 3.003,
+     "selesai_s": 3.932,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 9,
+     "mulai_s": 3.932,
+     "selesai_s": 4.249,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 10,
+     "mulai_s": 4.249,
+     "selesai_s": 4.607,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 11,
+     "mulai_s": 4.607,
+     "selesai_s": 4.903,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "eastern",
+     "i": 12,
+     "mulai_s": 4.903,
+     "selesai_s": 5.537,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Persia.",
+     "i": 13,
+     "mulai_s": 5.537,
+     "selesai_s": 6.15,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "B13-09",
+   "babak": "BABAK II",
+   "teks_kanon": "Two years later, returning from India, he was murdered at Damyak on the fifteenth of March, 1206.",
+   "teks_tts": "Two years later, returning from India, he was murdered at Damyak on the fifteenth of March, 1206.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-09.mp3",
+   "sha256": "40d995cf4ccad3b755f59f1485cc586bad7609ad861b2ec6f1de7ef4e3c29bc4",
+   "durasi_dtk": 7.872,
+   "onset_dtk": 0.106,
+   "offset_dtk": 7.771,
+   "rms_dbfs": -21.67,
+   "peak_dbfs": -2.83,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 2.16,
+   "laju_naskah": 2.16,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Two",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.349,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "years",
+     "i": 1,
+     "mulai_s": 0.349,
+     "selesai_s": 0.588,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "later,",
+     "i": 2,
+     "mulai_s": 0.588,
+     "selesai_s": 1.051,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "returning",
+     "i": 3,
+     "mulai_s": 1.051,
+     "selesai_s": 1.768,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 4,
+     "mulai_s": 1.768,
+     "selesai_s": 2.023,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "India,",
+     "i": 5,
+     "mulai_s": 2.023,
+     "selesai_s": 2.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 6,
+     "mulai_s": 2.63,
+     "selesai_s": 2.892,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 7,
+     "mulai_s": 2.892,
+     "selesai_s": 3.172,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "murdered",
+     "i": 8,
+     "mulai_s": 3.172,
+     "selesai_s": 3.993,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 9,
+     "mulai_s": 3.993,
+     "selesai_s": 4.255,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Damyak",
+     "i": 10,
+     "mulai_s": 4.255,
+     "selesai_s": 4.797,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 11,
+     "mulai_s": 4.797,
+     "selesai_s": 5.058,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 5.058,
+     "selesai_s": 5.338,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fifteenth",
+     "i": 13,
+     "mulai_s": 5.338,
+     "selesai_s": 5.935,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 14,
+     "mulai_s": 5.935,
+     "selesai_s": 6.196,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "March,",
+     "i": 15,
+     "mulai_s": 6.196,
+     "selesai_s": 6.513,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1206.",
+     "i": 16,
+     "mulai_s": 6.513,
+     "selesai_s": 7.73,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u011",
+   "id_baris": "B13-10",
+   "babak": "BABAK II",
+   "teks_kanon": "He had no son. His homeland empire came apart. In India, his slave generals kept the conquest.",
+   "teks_tts": "He had no son. His homeland empire came apart. In India, his slave generals kept the conquest.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-10.mp3",
+   "sha256": "51afeef1b73b4bc7a6d38e505afb940ffbb2a4ed2b93c1b5b53db4bb308bbdc1",
+   "durasi_dtk": 8.008,
+   "onset_dtk": 0.077,
+   "offset_dtk": 7.889,
+   "rms_dbfs": -22.35,
+   "peak_dbfs": -1.16,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 2.123,
+   "laju_naskah": 2.123,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.346,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 1,
+     "mulai_s": 0.346,
+     "selesai_s": 0.61,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 2,
+     "mulai_s": 0.61,
+     "selesai_s": 0.856,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "son.",
+     "i": 3,
+     "mulai_s": 0.856,
+     "selesai_s": 1.12,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "His",
+     "i": 4,
+     "mulai_s": 1.32,
+     "selesai_s": 1.58,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "homeland",
+     "i": 5,
+     "mulai_s": 1.58,
+     "selesai_s": 2.343,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "empire",
+     "i": 6,
+     "mulai_s": 2.343,
+     "selesai_s": 2.847,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "came",
+     "i": 7,
+     "mulai_s": 2.847,
+     "selesai_s": 3.107,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "apart.",
+     "i": 8,
+     "mulai_s": 3.107,
+     "selesai_s": 3.61,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 9,
+     "mulai_s": 4.16,
+     "selesai_s": 4.523,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "India,",
+     "i": 10,
+     "mulai_s": 4.523,
+     "selesai_s": 5.25,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 11,
+     "mulai_s": 5.37,
+     "selesai_s": 5.598,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slave",
+     "i": 12,
+     "mulai_s": 5.598,
+     "selesai_s": 5.841,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "generals",
+     "i": 13,
+     "mulai_s": 5.841,
+     "selesai_s": 6.51,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kept",
+     "i": 14,
+     "mulai_s": 6.63,
+     "selesai_s": 6.947,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 6.947,
+     "selesai_s": 7.245,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "conquest.",
+     "i": 16,
+     "mulai_s": 7.245,
+     "selesai_s": 7.86,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u012",
+   "id_baris": "B13-11",
+   "babak": "BABAK II",
+   "teks_kanon": "The leading slave general in India was Qutb al-Din Aibak, sold as a slave as a child, then bought by the sultan and made a general.",
+   "teks_tts": "The leading slave general in India was Qutb al-Din Aibak, sold as a slave as a child, then bought by the sultan and made a general.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-11.mp3",
+   "sha256": "d00d223dc550067580aa80802072309fccd11a9bc45830569805d463721af08a",
+   "durasi_dtk": 9.963,
+   "onset_dtk": 0.085,
+   "offset_dtk": 9.905,
+   "rms_dbfs": -21.04,
+   "peak_dbfs": -2.26,
+   "kata_kanon": 26,
+   "kata_tts": 26,
+   "pace": 2.61,
+   "laju_naskah": 2.61,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.377,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "leading",
+     "i": 1,
+     "mulai_s": 0.377,
+     "selesai_s": 0.951,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slave",
+     "i": 2,
+     "mulai_s": 0.951,
+     "selesai_s": 1.257,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "general",
+     "i": 3,
+     "mulai_s": 1.257,
+     "selesai_s": 2.08,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 4,
+     "mulai_s": 2.08,
+     "selesai_s": 2.349,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "India",
+     "i": 5,
+     "mulai_s": 2.349,
+     "selesai_s": 2.885,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 6,
+     "mulai_s": 2.885,
+     "selesai_s": 3.172,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Qutb",
+     "i": 7,
+     "mulai_s": 3.172,
+     "selesai_s": 3.478,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "al-Din",
+     "i": 8,
+     "mulai_s": 3.478,
+     "selesai_s": 4.033,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Aibak,",
+     "i": 9,
+     "mulai_s": 4.033,
+     "selesai_s": 4.57,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sold",
+     "i": 10,
+     "mulai_s": 5.16,
+     "selesai_s": 5.424,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "as",
+     "i": 11,
+     "mulai_s": 5.424,
+     "selesai_s": 5.655,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 12,
+     "mulai_s": 5.655,
+     "selesai_s": 5.871,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slave",
+     "i": 13,
+     "mulai_s": 5.871,
+     "selesai_s": 6.134,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "as",
+     "i": 14,
+     "mulai_s": 6.134,
+     "selesai_s": 6.366,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 15,
+     "mulai_s": 6.366,
+     "selesai_s": 6.581,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "child,",
+     "i": 16,
+     "mulai_s": 6.581,
+     "selesai_s": 6.861,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "then",
+     "i": 17,
+     "mulai_s": 6.861,
+     "selesai_s": 7.125,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bought",
+     "i": 18,
+     "mulai_s": 7.125,
+     "selesai_s": 7.405,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 19,
+     "mulai_s": 7.405,
+     "selesai_s": 7.636,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 20,
+     "mulai_s": 7.636,
+     "selesai_s": 7.884,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sultan",
+     "i": 21,
+     "mulai_s": 7.884,
+     "selesai_s": 8.379,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 22,
+     "mulai_s": 8.379,
+     "selesai_s": 8.627,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "made",
+     "i": 23,
+     "mulai_s": 8.627,
+     "selesai_s": 8.874,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 24,
+     "mulai_s": 8.874,
+     "selesai_s": 9.089,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "general.",
+     "i": 25,
+     "mulai_s": 9.089,
+     "selesai_s": 9.8,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u013",
+   "id_baris": "B13-12",
+   "babak": "BABAK II",
+   "teks_kanon": "The former slave now ruled northern India from Lahore.",
+   "teks_tts": "The former slave now ruled northern India from Lahore.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-12.mp3",
+   "sha256": "b542c6abce6ca6e3c262753b7dd998432f3428819b1b7b88e1fe6d72e39e5998",
+   "durasi_dtk": 4.736,
+   "onset_dtk": 0.076,
+   "offset_dtk": 4.675,
+   "rms_dbfs": -19.67,
+   "peak_dbfs": -1.59,
+   "kata_kanon": 9,
+   "kata_tts": 9,
+   "pace": 1.9,
+   "laju_naskah": 1.9,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.433,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "former",
+     "i": 1,
+     "mulai_s": 0.433,
+     "selesai_s": 1.079,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slave",
+     "i": 2,
+     "mulai_s": 1.079,
+     "selesai_s": 1.422,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "now",
+     "i": 3,
+     "mulai_s": 1.422,
+     "selesai_s": 1.745,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruled",
+     "i": 4,
+     "mulai_s": 1.745,
+     "selesai_s": 2.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "northern",
+     "i": 5,
+     "mulai_s": 2.37,
+     "selesai_s": 3.058,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "India",
+     "i": 6,
+     "mulai_s": 3.058,
+     "selesai_s": 3.661,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 7,
+     "mulai_s": 3.661,
+     "selesai_s": 4.005,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Lahore.",
+     "i": 8,
+     "mulai_s": 4.005,
+     "selesai_s": 4.63,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u014",
+   "id_baris": "B13-13",
+   "babak": "BABAK II",
+   "teks_kanon": "He held the land as it had been won, keeping soldiers in Delhi, Ajmer, and the cities of the Ganges. His officers were paid from the land they guarded.",
+   "teks_tts": "He held the land as it had been won, keeping soldiers in Delhi, Ajmer, and the cities of the Ganges. His officers were paid from the land they guarded.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-13.mp3",
+   "sha256": "09dc7edbb2c5ccbda07867dd6b927c44028c2497991979a07ca9bc2f50cf015b",
+   "durasi_dtk": 11.463,
+   "onset_dtk": 0.093,
+   "offset_dtk": 11.397,
+   "rms_dbfs": -22.73,
+   "peak_dbfs": -1.42,
+   "kata_kanon": 29,
+   "kata_tts": 29,
+   "pace": 2.53,
+   "laju_naskah": 2.53,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.378,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 1,
+     "mulai_s": 0.378,
+     "selesai_s": 0.683,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.683,
+     "selesai_s": 0.97,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land",
+     "i": 3,
+     "mulai_s": 0.97,
+     "selesai_s": 1.275,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "as",
+     "i": 4,
+     "mulai_s": 1.275,
+     "selesai_s": 1.543,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 5,
+     "mulai_s": 1.543,
+     "selesai_s": 1.81,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 6,
+     "mulai_s": 1.81,
+     "selesai_s": 2.097,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "been",
+     "i": 7,
+     "mulai_s": 2.097,
+     "selesai_s": 2.383,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "won,",
+     "i": 8,
+     "mulai_s": 2.383,
+     "selesai_s": 2.67,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "keeping",
+     "i": 9,
+     "mulai_s": 2.95,
+     "selesai_s": 3.437,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "soldiers",
+     "i": 10,
+     "mulai_s": 3.437,
+     "selesai_s": 3.941,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 11,
+     "mulai_s": 3.941,
+     "selesai_s": 4.168,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Delhi,",
+     "i": 12,
+     "mulai_s": 4.168,
+     "selesai_s": 4.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ajmer,",
+     "i": 13,
+     "mulai_s": 4.78,
+     "selesai_s": 5.299,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 14,
+     "mulai_s": 5.299,
+     "selesai_s": 5.567,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 5.567,
+     "selesai_s": 5.835,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "cities",
+     "i": 16,
+     "mulai_s": 5.835,
+     "selesai_s": 6.355,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 17,
+     "mulai_s": 6.355,
+     "selesai_s": 6.605,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 18,
+     "mulai_s": 6.605,
+     "selesai_s": 6.874,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ganges.",
+     "i": 19,
+     "mulai_s": 6.874,
+     "selesai_s": 7.41,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "His",
+     "i": 20,
+     "mulai_s": 8.06,
+     "selesai_s": 8.355,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "officers",
+     "i": 21,
+     "mulai_s": 8.355,
+     "selesai_s": 9.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 22,
+     "mulai_s": 9.36,
+     "selesai_s": 9.607,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "paid",
+     "i": 23,
+     "mulai_s": 9.607,
+     "selesai_s": 9.854,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 24,
+     "mulai_s": 9.854,
+     "selesai_s": 10.118,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 25,
+     "mulai_s": 10.118,
+     "selesai_s": 10.365,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land",
+     "i": 26,
+     "mulai_s": 10.365,
+     "selesai_s": 10.628,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "they",
+     "i": 27,
+     "mulai_s": 10.628,
+     "selesai_s": 10.876,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "guarded.",
+     "i": 28,
+     "mulai_s": 10.876,
+     "selesai_s": 11.37,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u015",
+   "id_baris": "B13-14",
+   "babak": "BABAK II",
+   "teks_kanon": "In Delhi, a mosque and a victory tower were already rising from the stones of Hindu and Jain temples. The conqueror was gone; his slave stayed.",
+   "teks_tts": "In Delhi, a mosque and a victory tower were already rising from the stones of Hindu and Jain temples. The conqueror was gone; his slave stayed.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-14.mp3",
+   "sha256": "100628e693e879ac87b2be7bf3d0e8c3d9682ae8e6b107c2960c40686ed276af",
+   "durasi_dtk": 12.145,
+   "onset_dtk": 0.093,
+   "offset_dtk": 12.036,
+   "rms_dbfs": -22.16,
+   "peak_dbfs": -1.62,
+   "kata_kanon": 26,
+   "kata_tts": 26,
+   "pace": 2.141,
+   "laju_naskah": 2.141,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.318,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Delhi,",
+     "i": 1,
+     "mulai_s": 0.318,
+     "selesai_s": 0.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 2,
+     "mulai_s": 0.95,
+     "selesai_s": 1.19,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "mosque",
+     "i": 3,
+     "mulai_s": 1.19,
+     "selesai_s": 1.485,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 4,
+     "mulai_s": 1.485,
+     "selesai_s": 1.761,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 1.761,
+     "selesai_s": 2.002,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "victory",
+     "i": 6,
+     "mulai_s": 2.002,
+     "selesai_s": 2.795,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tower",
+     "i": 7,
+     "mulai_s": 2.795,
+     "selesai_s": 3.33,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 8,
+     "mulai_s": 3.52,
+     "selesai_s": 3.791,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "already",
+     "i": 9,
+     "mulai_s": 3.791,
+     "selesai_s": 4.552,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rising",
+     "i": 10,
+     "mulai_s": 4.552,
+     "selesai_s": 5.095,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 11,
+     "mulai_s": 5.095,
+     "selesai_s": 5.384,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 5.384,
+     "selesai_s": 5.655,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stones",
+     "i": 13,
+     "mulai_s": 5.655,
+     "selesai_s": 6.198,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 14,
+     "mulai_s": 6.198,
+     "selesai_s": 6.452,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Hindu",
+     "i": 15,
+     "mulai_s": 6.452,
+     "selesai_s": 6.977,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 16,
+     "mulai_s": 6.977,
+     "selesai_s": 7.248,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jain",
+     "i": 17,
+     "mulai_s": 7.248,
+     "selesai_s": 7.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "temples.",
+     "i": 18,
+     "mulai_s": 7.52,
+     "selesai_s": 8.08,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 19,
+     "mulai_s": 8.65,
+     "selesai_s": 8.909,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "conqueror",
+     "i": 20,
+     "mulai_s": 8.909,
+     "selesai_s": 9.671,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 21,
+     "mulai_s": 9.671,
+     "selesai_s": 9.931,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gone;",
+     "i": 22,
+     "mulai_s": 9.931,
+     "selesai_s": 10.19,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 23,
+     "mulai_s": 10.51,
+     "selesai_s": 10.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slave",
+     "i": 24,
+     "mulai_s": 10.98,
+     "selesai_s": 11.48,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stayed.",
+     "i": 25,
+     "mulai_s": 11.48,
+     "selesai_s": 11.98,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u016",
+   "id_baris": "B13-15",
+   "babak": "BABAK II",
+   "teks_kanon": "In that mosque today, the columns are temple columns. Their bell-and-chain carvings, from reused Hindu and Jain temple columns, are still there.",
+   "teks_tts": "In that mosque today, the columns are temple columns. Their bell-and-chain carvings, from reused Hindu and Jain temple columns, are still there.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B13-15.mp3",
+   "sha256": "688eea94bfb6f50617979d4309be5ff5f8cedc53d9b5896bfc9e63c82783306b",
+   "durasi_dtk": 10.508,
+   "onset_dtk": 0.093,
+   "offset_dtk": 10.432,
+   "rms_dbfs": -22.14,
+   "peak_dbfs": -1.83,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.094,
+   "laju_naskah": 2.094,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.371,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 1,
+     "mulai_s": 0.371,
+     "selesai_s": 0.669,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "mosque",
+     "i": 2,
+     "mulai_s": 0.669,
+     "selesai_s": 0.967,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "today,",
+     "i": 3,
+     "mulai_s": 0.967,
+     "selesai_s": 1.49,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 1.65,
+     "selesai_s": 1.893,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "columns",
+     "i": 5,
+     "mulai_s": 1.893,
+     "selesai_s": 2.393,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "are",
+     "i": 6,
+     "mulai_s": 2.393,
+     "selesai_s": 2.62,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "temple",
+     "i": 7,
+     "mulai_s": 2.74,
+     "selesai_s": 3.247,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "columns.",
+     "i": 8,
+     "mulai_s": 3.247,
+     "selesai_s": 3.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Their",
+     "i": 9,
+     "mulai_s": 3.96,
+     "selesai_s": 4.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bell-and-chain",
+     "i": 10,
+     "mulai_s": 4.31,
+     "selesai_s": 5.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "carvings,",
+     "i": 11,
+     "mulai_s": 5.34,
+     "selesai_s": 6.18,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "from",
+     "i": 12,
+     "mulai_s": 6.38,
+     "selesai_s": 6.678,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reused",
+     "i": 13,
+     "mulai_s": 6.678,
+     "selesai_s": 7.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Hindu",
+     "i": 14,
+     "mulai_s": 7.22,
+     "selesai_s": 7.762,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 15,
+     "mulai_s": 7.762,
+     "selesai_s": 8.042,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jain",
+     "i": 16,
+     "mulai_s": 8.042,
+     "selesai_s": 8.322,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "temple",
+     "i": 17,
+     "mulai_s": 8.322,
+     "selesai_s": 8.882,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "columns,",
+     "i": 18,
+     "mulai_s": 8.882,
+     "selesai_s": 9.46,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "are",
+     "i": 19,
+     "mulai_s": 9.63,
+     "selesai_s": 9.854,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "still",
+     "i": 20,
+     "mulai_s": 9.854,
+     "selesai_s": 10.125,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "there.",
+     "i": 21,
+     "mulai_s": 10.125,
+     "selesai_s": 10.38,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

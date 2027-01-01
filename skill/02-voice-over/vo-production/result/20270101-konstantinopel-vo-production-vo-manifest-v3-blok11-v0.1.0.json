@@ -1,0 +1,3438 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B11/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN10",
+  "B11-01",
+  "B11-02",
+  "B11-03",
+  "B11-04",
+  "B11-05",
+  "B11-06",
+  "B11-07",
+  "B11-08",
+  "B11-09",
+  "B11-10",
+  "B11-11",
+  "B11-12",
+  "B11-13",
+  "B11-14",
+  "B11-15",
+  "B11-16",
+  "B11-17",
+  "B11-18",
+  "B11-19"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 20,
+  "total_kata_kanon": 361,
+  "total_kata_tts": 361,
+  "total_durasi_dtk": 169.216,
+  "pace_agregat": 2.133,
+  "laju_naskah_agregat": 2.133,
+  "total_jeda_rancang_dtk": 5.4,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 174.616,
+  "estimasi_wpm_film_batas_atas": 124.0,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN10",
+   "babak": "BABAK II",
+   "teks_kanon": "John would make his kingdom pay for Normandy. Baldwin, the new emperor chosen in Constantinople, would pay for scorning a neighbour he needed.",
+   "teks_tts": "John would make his kingdom pay for Normandy. Baldwin, the new emperor chosen in Constantinople, would pay for scorning a neighbour he needed.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN10.mp3",
+   "sha256": "b403f89742775113bc893412e3524ef54ae23756165b33cb9949f293d871c8e0",
+   "durasi_dtk": 9.827,
+   "onset_dtk": 0.063,
+   "offset_dtk": 9.766,
+   "rms_dbfs": -20.65,
+   "peak_dbfs": -1.03,
+   "kata_kanon": 23,
+   "kata_tts": 23,
+   "pace": 2.34,
+   "laju_naskah": 2.34,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "John",
+     "i": 0,
+     "mulai_s": 0.06,
+     "selesai_s": 0.331,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 1,
+     "mulai_s": 0.331,
+     "selesai_s": 0.601,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "make",
+     "i": 2,
+     "mulai_s": 0.601,
+     "selesai_s": 0.855,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 3,
+     "mulai_s": 0.855,
+     "selesai_s": 1.109,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kingdom",
+     "i": 4,
+     "mulai_s": 1.109,
+     "selesai_s": 1.633,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pay",
+     "i": 5,
+     "mulai_s": 1.633,
+     "selesai_s": 1.871,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 6,
+     "mulai_s": 1.871,
+     "selesai_s": 2.125,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Normandy.",
+     "i": 7,
+     "mulai_s": 2.125,
+     "selesai_s": 2.87,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Baldwin,",
+     "i": 8,
+     "mulai_s": 3.42,
+     "selesai_s": 3.871,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 3.871,
+     "selesai_s": 4.089,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "new",
+     "i": 10,
+     "mulai_s": 4.089,
+     "selesai_s": 4.307,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor",
+     "i": 11,
+     "mulai_s": 4.307,
+     "selesai_s": 4.933,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chosen",
+     "i": 12,
+     "mulai_s": 4.933,
+     "selesai_s": 5.369,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 13,
+     "mulai_s": 5.369,
+     "selesai_s": 5.573,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople,",
+     "i": 14,
+     "mulai_s": 5.573,
+     "selesai_s": 6.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 15,
+     "mulai_s": 7.07,
+     "selesai_s": 7.326,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "pay",
+     "i": 16,
+     "mulai_s": 7.326,
+     "selesai_s": 7.551,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 17,
+     "mulai_s": 7.551,
+     "selesai_s": 7.792,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "scorning",
+     "i": 18,
+     "mulai_s": 7.792,
+     "selesai_s": 8.304,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 19,
+     "mulai_s": 8.304,
+     "selesai_s": 8.513,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "neighbour",
+     "i": 20,
+     "mulai_s": 8.513,
+     "selesai_s": 9.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 21,
+     "mulai_s": 9.01,
+     "selesai_s": 9.235,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "needed.",
+     "i": 22,
+     "mulai_s": 9.235,
+     "selesai_s": 9.7,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B11-01",
+   "babak": "BABAK II",
+   "teks_kanon": "Baldwin, the new emperor, had an ally on offer and no need of another enemy. Kaloyan, tsar of the Bulgarians to the north, offered help — if they would crown him king of his land.",
+   "teks_tts": "Baldwin, the new emperor, had an ally on offer and no need of another enemy. Kaloyan, tsar of the Bulgarians to the north, offered help — if they would crown him king of his land.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-01.mp3",
+   "sha256": "6ef6bbaaa48159940cbedd896bed442f59f6928f18b401f716c12afb243b1f0f",
+   "durasi_dtk": 13.736,
+   "onset_dtk": 0.093,
+   "offset_dtk": 13.605,
+   "rms_dbfs": -21.47,
+   "peak_dbfs": -1.01,
+   "kata_kanon": 34,
+   "kata_tts": 34,
+   "pace": 2.475,
+   "laju_naskah": 2.475,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Baldwin,",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.599,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.599,
+     "selesai_s": 0.846,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "new",
+     "i": 2,
+     "mulai_s": 0.846,
+     "selesai_s": 1.092,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor,",
+     "i": 3,
+     "mulai_s": 1.092,
+     "selesai_s": 1.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 4,
+     "mulai_s": 1.96,
+     "selesai_s": 2.188,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 5,
+     "mulai_s": 2.188,
+     "selesai_s": 2.401,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ally",
+     "i": 6,
+     "mulai_s": 2.401,
+     "selesai_s": 2.827,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 7,
+     "mulai_s": 2.827,
+     "selesai_s": 3.04,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offer",
+     "i": 8,
+     "mulai_s": 3.04,
+     "selesai_s": 3.481,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 9,
+     "mulai_s": 3.481,
+     "selesai_s": 3.708,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 10,
+     "mulai_s": 3.708,
+     "selesai_s": 3.921,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "need",
+     "i": 11,
+     "mulai_s": 3.921,
+     "selesai_s": 4.149,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 12,
+     "mulai_s": 4.149,
+     "selesai_s": 4.362,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "another",
+     "i": 13,
+     "mulai_s": 4.362,
+     "selesai_s": 5.016,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "enemy.",
+     "i": 14,
+     "mulai_s": 5.016,
+     "selesai_s": 5.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan,",
+     "i": 15,
+     "mulai_s": 6.28,
+     "selesai_s": 6.823,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tsar",
+     "i": 16,
+     "mulai_s": 6.823,
+     "selesai_s": 7.123,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 17,
+     "mulai_s": 7.123,
+     "selesai_s": 7.385,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 18,
+     "mulai_s": 7.385,
+     "selesai_s": 7.666,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Bulgarians",
+     "i": 19,
+     "mulai_s": 7.666,
+     "selesai_s": 8.509,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 20,
+     "mulai_s": 8.509,
+     "selesai_s": 8.772,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 21,
+     "mulai_s": 8.772,
+     "selesai_s": 9.052,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "north,",
+     "i": 22,
+     "mulai_s": 9.052,
+     "selesai_s": 9.37,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offered",
+     "i": 23,
+     "mulai_s": 9.69,
+     "selesai_s": 10.126,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "help",
+     "i": 24,
+     "mulai_s": 10.126,
+     "selesai_s": 10.288,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "—",
+     "i": 25,
+     "mulai_s": 10.288,
+     "selesai_s": 10.42,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "if",
+     "i": 26,
+     "mulai_s": 10.77,
+     "selesai_s": 11.062,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "they",
+     "i": 27,
+     "mulai_s": 11.062,
+     "selesai_s": 11.374,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 28,
+     "mulai_s": 11.374,
+     "selesai_s": 11.707,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crown",
+     "i": 29,
+     "mulai_s": 11.707,
+     "selesai_s": 12.06,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 30,
+     "mulai_s": 12.19,
+     "selesai_s": 12.46,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "king",
+     "i": 31,
+     "mulai_s": 12.46,
+     "selesai_s": 12.749,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 32,
+     "mulai_s": 12.749,
+     "selesai_s": 13.001,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 33,
+     "mulai_s": 13.001,
+     "selesai_s": 13.272,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "land.",
+     "i": 34,
+     "mulai_s": 13.272,
+     "selesai_s": 13.56,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B11-02",
+   "babak": "BABAK II",
+   "teks_kanon": "Why refuse help he needed? The crusaders treated Kaloyan with disdain and refused his offer. Baldwin refused again, claiming lands Kaloyan held.",
+   "teks_tts": "Why refuse help he needed? The crusaders treated Kaloyan with disdain and refused his offer. Baldwin refused again, claiming lands Kaloyan held.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-02.mp3",
+   "sha256": "92944499bb0568cb77f88fad3c6691dbb80ebaed4e17663880533fdb7139ff3d",
+   "durasi_dtk": 10.918,
+   "onset_dtk": 0.083,
+   "offset_dtk": 10.833,
+   "rms_dbfs": -20.78,
+   "peak_dbfs": -1.1,
+   "kata_kanon": 22,
+   "kata_tts": 22,
+   "pace": 2.015,
+   "laju_naskah": 2.015,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Why",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.335,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refuse",
+     "i": 1,
+     "mulai_s": 0.335,
+     "selesai_s": 0.828,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "help",
+     "i": 2,
+     "mulai_s": 0.828,
+     "selesai_s": 1.099,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 3,
+     "mulai_s": 1.099,
+     "selesai_s": 1.337,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "needed?",
+     "i": 4,
+     "mulai_s": 1.337,
+     "selesai_s": 1.83,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 5,
+     "mulai_s": 2.38,
+     "selesai_s": 2.618,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusaders",
+     "i": 6,
+     "mulai_s": 2.618,
+     "selesai_s": 3.33,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "treated",
+     "i": 7,
+     "mulai_s": 3.33,
+     "selesai_s": 3.805,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan",
+     "i": 8,
+     "mulai_s": 3.805,
+     "selesai_s": 4.265,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 9,
+     "mulai_s": 4.265,
+     "selesai_s": 4.518,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "disdain",
+     "i": 10,
+     "mulai_s": 4.518,
+     "selesai_s": 4.993,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 11,
+     "mulai_s": 4.993,
+     "selesai_s": 5.231,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused",
+     "i": 12,
+     "mulai_s": 5.231,
+     "selesai_s": 5.913,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 13,
+     "mulai_s": 5.913,
+     "selesai_s": 6.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offer.",
+     "i": 14,
+     "mulai_s": 6.15,
+     "selesai_s": 6.61,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Baldwin",
+     "i": 15,
+     "mulai_s": 7.12,
+     "selesai_s": 7.705,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused",
+     "i": 16,
+     "mulai_s": 7.705,
+     "selesai_s": 8.517,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "again,",
+     "i": 17,
+     "mulai_s": 8.517,
+     "selesai_s": 9.046,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "claiming",
+     "i": 18,
+     "mulai_s": 9.046,
+     "selesai_s": 9.631,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "lands",
+     "i": 19,
+     "mulai_s": 9.631,
+     "selesai_s": 9.951,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan",
+     "i": 20,
+     "mulai_s": 9.951,
+     "selesai_s": 10.498,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held.",
+     "i": 21,
+     "mulai_s": 10.498,
+     "selesai_s": 10.8,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B11-03",
+   "babak": "BABAK II",
+   "teks_kanon": "Years before, Kaloyan had been a hostage in Constantinople. Somehow, he had got free.",
+   "teks_tts": "Years before, Kaloyan had been a hostage in Constantinople. Somehow, he had got free.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-03.mp3",
+   "sha256": "3e621c3a00b8722329028520f5adba6cd15ca63c55ade97f05e586c6eb40bcbb",
+   "durasi_dtk": 6.872,
+   "onset_dtk": 0.093,
+   "offset_dtk": 6.787,
+   "rms_dbfs": -21.48,
+   "peak_dbfs": -1.01,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 2.037,
+   "laju_naskah": 2.037,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Years",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.366,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "before,",
+     "i": 1,
+     "mulai_s": 0.366,
+     "selesai_s": 0.9,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan",
+     "i": 2,
+     "mulai_s": 0.9,
+     "selesai_s": 1.435,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 1.435,
+     "selesai_s": 1.711,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "been",
+     "i": 4,
+     "mulai_s": 1.711,
+     "selesai_s": 1.987,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 1.987,
+     "selesai_s": 2.227,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "hostage",
+     "i": 6,
+     "mulai_s": 2.227,
+     "selesai_s": 2.779,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 7,
+     "mulai_s": 2.779,
+     "selesai_s": 3.037,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople.",
+     "i": 8,
+     "mulai_s": 3.037,
+     "selesai_s": 4.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Somehow,",
+     "i": 9,
+     "mulai_s": 5.02,
+     "selesai_s": 5.57,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 10,
+     "mulai_s": 5.71,
+     "selesai_s": 5.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 11,
+     "mulai_s": 5.95,
+     "selesai_s": 6.207,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "got",
+     "i": 12,
+     "mulai_s": 6.207,
+     "selesai_s": 6.463,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "free.",
+     "i": 13,
+     "mulai_s": 6.463,
+     "selesai_s": 6.72,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B11-04",
+   "babak": "BABAK II",
+   "teks_kanon": "So when the Greeks of Thrace rose in the spring of 1205, they asked the refused ally, Kaloyan, north of Constantinople, for help against their new masters.",
+   "teks_tts": "So when the Greeks of Thrace rose in the spring of 1205, they asked the refused ally, Kaloyan, north of Constantinople, for help against their new masters.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-04.mp3",
+   "sha256": "63bdf7df6627203247ee62e4ccee996ebc874f2c425223c4b7f7cf4ff217668c",
+   "durasi_dtk": 11.327,
+   "onset_dtk": 0.085,
+   "offset_dtk": 11.229,
+   "rms_dbfs": -21.38,
+   "peak_dbfs": -2.42,
+   "kata_kanon": 27,
+   "kata_tts": 27,
+   "pace": 2.384,
+   "laju_naskah": 2.384,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "So",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.322,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "when",
+     "i": 1,
+     "mulai_s": 0.322,
+     "selesai_s": 0.587,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.587,
+     "selesai_s": 0.836,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Greeks",
+     "i": 3,
+     "mulai_s": 0.836,
+     "selesai_s": 1.117,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 4,
+     "mulai_s": 1.117,
+     "selesai_s": 1.349,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Thrace",
+     "i": 5,
+     "mulai_s": 1.349,
+     "selesai_s": 1.63,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rose",
+     "i": 6,
+     "mulai_s": 1.63,
+     "selesai_s": 1.879,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 7,
+     "mulai_s": 1.879,
+     "selesai_s": 2.111,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 2.111,
+     "selesai_s": 2.36,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "spring",
+     "i": 9,
+     "mulai_s": 2.36,
+     "selesai_s": 2.657,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 10,
+     "mulai_s": 2.657,
+     "selesai_s": 2.889,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1205,",
+     "i": 11,
+     "mulai_s": 2.889,
+     "selesai_s": 4.1,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "they",
+     "i": 12,
+     "mulai_s": 4.42,
+     "selesai_s": 4.665,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "asked",
+     "i": 13,
+     "mulai_s": 4.665,
+     "selesai_s": 5.14,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 14,
+     "mulai_s": 5.14,
+     "selesai_s": 5.385,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused",
+     "i": 15,
+     "mulai_s": 5.385,
+     "selesai_s": 6.089,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ally,",
+     "i": 16,
+     "mulai_s": 6.089,
+     "selesai_s": 6.548,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan,",
+     "i": 17,
+     "mulai_s": 6.548,
+     "selesai_s": 7.023,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "north",
+     "i": 18,
+     "mulai_s": 7.023,
+     "selesai_s": 7.3,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 19,
+     "mulai_s": 7.3,
+     "selesai_s": 7.529,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople,",
+     "i": 20,
+     "mulai_s": 7.529,
+     "selesai_s": 8.74,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 21,
+     "mulai_s": 9.14,
+     "selesai_s": 9.393,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "help",
+     "i": 22,
+     "mulai_s": 9.393,
+     "selesai_s": 9.662,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "against",
+     "i": 23,
+     "mulai_s": 9.662,
+     "selesai_s": 10.167,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 24,
+     "mulai_s": 10.167,
+     "selesai_s": 10.436,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "new",
+     "i": 25,
+     "mulai_s": 10.436,
+     "selesai_s": 10.688,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "masters.",
+     "i": 26,
+     "mulai_s": 10.688,
+     "selesai_s": 11.21,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B11-05",
+   "babak": "BABAK II",
+   "teks_kanon": "Baldwin marched to retake Adrianople, Thrace's chief city. Louis of Blois rode beside him. So did Dandolo, Venice's blind doge.",
+   "teks_tts": "Baldwin marched to retake Adrianople, Thrace's chief city. Louis of Blois rode beside him. So did Dandolo, Venice's blind doge.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-05.mp3",
+   "sha256": "2ed4890e6a04fe2f6c443f9c94cf8572c9adeb8be6926fa984721ad980346be3",
+   "durasi_dtk": 11.19,
+   "onset_dtk": 0.076,
+   "offset_dtk": 11.108,
+   "rms_dbfs": -20.94,
+   "peak_dbfs": -1.81,
+   "kata_kanon": 20,
+   "kata_tts": 20,
+   "pace": 1.787,
+   "laju_naskah": 1.787,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Baldwin",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.667,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "marched",
+     "i": 1,
+     "mulai_s": 0.667,
+     "selesai_s": 1.254,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 2,
+     "mulai_s": 1.254,
+     "selesai_s": 1.519,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "retake",
+     "i": 3,
+     "mulai_s": 1.519,
+     "selesai_s": 2.069,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Adrianople,",
+     "i": 4,
+     "mulai_s": 2.069,
+     "selesai_s": 3.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Thrace's",
+     "i": 5,
+     "mulai_s": 3.4,
+     "selesai_s": 3.953,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chief",
+     "i": 6,
+     "mulai_s": 3.953,
+     "selesai_s": 4.239,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city.",
+     "i": 7,
+     "mulai_s": 4.239,
+     "selesai_s": 4.74,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Louis",
+     "i": 8,
+     "mulai_s": 5.42,
+     "selesai_s": 5.706,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 9,
+     "mulai_s": 5.706,
+     "selesai_s": 5.972,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Blois",
+     "i": 10,
+     "mulai_s": 5.972,
+     "selesai_s": 6.277,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rode",
+     "i": 11,
+     "mulai_s": 6.277,
+     "selesai_s": 6.562,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "beside",
+     "i": 12,
+     "mulai_s": 6.562,
+     "selesai_s": 7.114,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him.",
+     "i": 13,
+     "mulai_s": 7.114,
+     "selesai_s": 7.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "So",
+     "i": 14,
+     "mulai_s": 7.9,
+     "selesai_s": 8.135,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "did",
+     "i": 15,
+     "mulai_s": 8.135,
+     "selesai_s": 8.387,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Dandolo,",
+     "i": 16,
+     "mulai_s": 8.387,
+     "selesai_s": 9.11,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Venice's",
+     "i": 17,
+     "mulai_s": 9.29,
+     "selesai_s": 10.306,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "blind",
+     "i": 18,
+     "mulai_s": 10.306,
+     "selesai_s": 10.706,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "doge.",
+     "i": 19,
+     "mulai_s": 10.706,
+     "selesai_s": 11.06,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B11-06",
+   "babak": "BABAK II",
+   "teks_kanon": "Kaloyan came to help Adrianople, bringing Cumans. The Cumans fled, the knights chased recklessly, and rode into a trap.",
+   "teks_tts": "Kaloyan came to help Adrianople, bringing Cumans. The Cumans fled, the knights chased recklessly, and rode into a trap.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-06.mp3",
+   "sha256": "38c7468d835497df69d5d5b9a99da48ef04c1ea36e9a477507ef6fc3a8c77cdb",
+   "durasi_dtk": 9.69,
+   "onset_dtk": 0.067,
+   "offset_dtk": 9.617,
+   "rms_dbfs": -21.81,
+   "peak_dbfs": -1.26,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 1.961,
+   "laju_naskah": 1.961,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Kaloyan",
+     "i": 0,
+     "mulai_s": 0.06,
+     "selesai_s": 0.594,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "came",
+     "i": 1,
+     "mulai_s": 0.594,
+     "selesai_s": 0.869,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 2,
+     "mulai_s": 0.869,
+     "selesai_s": 1.127,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "help",
+     "i": 3,
+     "mulai_s": 1.127,
+     "selesai_s": 1.421,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Adrianople,",
+     "i": 4,
+     "mulai_s": 1.421,
+     "selesai_s": 2.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bringing",
+     "i": 5,
+     "mulai_s": 2.63,
+     "selesai_s": 3.197,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Cumans.",
+     "i": 6,
+     "mulai_s": 3.197,
+     "selesai_s": 3.73,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 7,
+     "mulai_s": 4.32,
+     "selesai_s": 4.557,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Cumans",
+     "i": 8,
+     "mulai_s": 4.557,
+     "selesai_s": 5.03,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fled,",
+     "i": 9,
+     "mulai_s": 5.16,
+     "selesai_s": 5.489,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 10,
+     "mulai_s": 5.489,
+     "selesai_s": 5.797,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "knights",
+     "i": 11,
+     "mulai_s": 5.797,
+     "selesai_s": 6.186,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chased",
+     "i": 12,
+     "mulai_s": 6.186,
+     "selesai_s": 6.803,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "recklessly,",
+     "i": 13,
+     "mulai_s": 6.803,
+     "selesai_s": 7.749,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 14,
+     "mulai_s": 7.749,
+     "selesai_s": 8.058,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rode",
+     "i": 15,
+     "mulai_s": 8.058,
+     "selesai_s": 8.366,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "into",
+     "i": 16,
+     "mulai_s": 8.366,
+     "selesai_s": 8.943,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 17,
+     "mulai_s": 8.943,
+     "selesai_s": 9.211,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "trap.",
+     "i": 18,
+     "mulai_s": 9.211,
+     "selesai_s": 9.54,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B11-07",
+   "babak": "BABAK II",
+   "teks_kanon": "That night the leaders ordered: next time, nobody leaves the line.",
+   "teks_tts": "That night the leaders ordered: next time, nobody leaves the line.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-07.mp3",
+   "sha256": "7ba277bd4168ffd260badf519899fcdfa9f7c8509705b27211ea790b2af9d2b2",
+   "durasi_dtk": 5.372,
+   "onset_dtk": 0.074,
+   "offset_dtk": 5.276,
+   "rms_dbfs": -21.14,
+   "peak_dbfs": -1.14,
+   "kata_kanon": 11,
+   "kata_tts": 11,
+   "pace": 2.048,
+   "laju_naskah": 2.048,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "That",
+     "i": 0,
+     "mulai_s": 0.07,
+     "selesai_s": 0.314,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "night",
+     "i": 1,
+     "mulai_s": 0.314,
+     "selesai_s": 0.574,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 0.574,
+     "selesai_s": 0.803,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "leaders",
+     "i": 3,
+     "mulai_s": 0.803,
+     "selesai_s": 1.262,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ordered:",
+     "i": 4,
+     "mulai_s": 1.262,
+     "selesai_s": 1.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "next",
+     "i": 5,
+     "mulai_s": 2.22,
+     "selesai_s": 2.602,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "time,",
+     "i": 6,
+     "mulai_s": 2.602,
+     "selesai_s": 2.96,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "nobody",
+     "i": 7,
+     "mulai_s": 3.29,
+     "selesai_s": 4.17,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "leaves",
+     "i": 8,
+     "mulai_s": 4.34,
+     "selesai_s": 4.783,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 4.783,
+     "selesai_s": 5.011,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "line.",
+     "i": 10,
+     "mulai_s": 5.011,
+     "selesai_s": 5.24,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B11-08",
+   "babak": "BABAK II",
+   "teks_kanon": "When the Cumans returned, Louis rode after them anyway. Baldwin followed him, and the horsemen turned.",
+   "teks_tts": "When the Cumans returned, Louis rode after them anyway. Baldwin followed him, and the horsemen turned.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-08.mp3",
+   "sha256": "e8a8dabac65279ad413e5e29eef4c1abb23c4036b078b7ec7c03b0fa79d911ab",
+   "durasi_dtk": 6.736,
+   "onset_dtk": 0.1,
+   "offset_dtk": 6.641,
+   "rms_dbfs": -20.54,
+   "peak_dbfs": -1.21,
+   "kata_kanon": 16,
+   "kata_tts": 16,
+   "pace": 2.375,
+   "laju_naskah": 2.375,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "When",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.328,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.328,
+     "selesai_s": 0.543,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Cumans",
+     "i": 2,
+     "mulai_s": 0.543,
+     "selesai_s": 0.972,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "returned,",
+     "i": 3,
+     "mulai_s": 0.972,
+     "selesai_s": 1.601,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Louis",
+     "i": 4,
+     "mulai_s": 1.601,
+     "selesai_s": 1.815,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rode",
+     "i": 5,
+     "mulai_s": 1.815,
+     "selesai_s": 2.03,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "after",
+     "i": 6,
+     "mulai_s": 2.03,
+     "selesai_s": 2.444,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 7,
+     "mulai_s": 2.444,
+     "selesai_s": 2.673,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "anyway.",
+     "i": 8,
+     "mulai_s": 2.673,
+     "selesai_s": 3.26,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Baldwin",
+     "i": 9,
+     "mulai_s": 3.79,
+     "selesai_s": 4.235,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "followed",
+     "i": 10,
+     "mulai_s": 4.235,
+     "selesai_s": 4.868,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him,",
+     "i": 11,
+     "mulai_s": 4.868,
+     "selesai_s": 5.084,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 12,
+     "mulai_s": 5.084,
+     "selesai_s": 5.3,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 13,
+     "mulai_s": 5.3,
+     "selesai_s": 5.516,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "horsemen",
+     "i": 14,
+     "mulai_s": 5.516,
+     "selesai_s": 6.149,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "turned.",
+     "i": 15,
+     "mulai_s": 6.149,
+     "selesai_s": 6.58,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "B11-09",
+   "babak": "BABAK II",
+   "teks_kanon": "Louis took two wounds and was urged to leave. He said he would not abandon his emperor.",
+   "teks_tts": "Louis took two wounds and was urged to leave. He said he would not abandon his emperor.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-09.mp3",
+   "sha256": "cad7b34c19bf9db4c1ec1f817daa7317cf33ed801f170cee7af719d6d48ceaf3",
+   "durasi_dtk": 6.645,
+   "onset_dtk": 0.109,
+   "offset_dtk": 6.561,
+   "rms_dbfs": -22.28,
+   "peak_dbfs": -1.81,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 2.558,
+   "laju_naskah": 2.558,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Louis",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.395,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "took",
+     "i": 1,
+     "mulai_s": 0.395,
+     "selesai_s": 0.68,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "two",
+     "i": 2,
+     "mulai_s": 0.82,
+     "selesai_s": 1.137,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wounds",
+     "i": 3,
+     "mulai_s": 1.137,
+     "selesai_s": 1.496,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 4,
+     "mulai_s": 1.496,
+     "selesai_s": 1.813,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 5,
+     "mulai_s": 1.813,
+     "selesai_s": 2.13,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "urged",
+     "i": 6,
+     "mulai_s": 2.27,
+     "selesai_s": 2.895,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 7,
+     "mulai_s": 2.895,
+     "selesai_s": 3.197,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "leave.",
+     "i": 8,
+     "mulai_s": 3.197,
+     "selesai_s": 3.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 9,
+     "mulai_s": 4.04,
+     "selesai_s": 4.238,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "said",
+     "i": 10,
+     "mulai_s": 4.238,
+     "selesai_s": 4.449,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 11,
+     "mulai_s": 4.449,
+     "selesai_s": 4.647,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "would",
+     "i": 12,
+     "mulai_s": 4.647,
+     "selesai_s": 4.873,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 13,
+     "mulai_s": 4.873,
+     "selesai_s": 5.084,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "abandon",
+     "i": 14,
+     "mulai_s": 5.084,
+     "selesai_s": 5.691,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 15,
+     "mulai_s": 5.691,
+     "selesai_s": 5.903,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor.",
+     "i": 16,
+     "mulai_s": 5.903,
+     "selesai_s": 6.51,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u011",
+   "id_baris": "B11-10",
+   "babak": "BABAK II",
+   "teks_kanon": "On the fourteenth of April, 1205, Kaloyan broke Baldwin's army. That was about a year after Constantinople fell.",
+   "teks_tts": "On the fourteenth of April, 1205, Kaloyan broke Baldwin's army. That was about a year after Constantinople fell.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-10.mp3",
+   "sha256": "70b4c18a495937e7e06ecd5883e185eac53f8d22ffeab0e458422e0e17c06b73",
+   "durasi_dtk": 9.054,
+   "onset_dtk": 0.12,
+   "offset_dtk": 8.929,
+   "rms_dbfs": -22.91,
+   "peak_dbfs": -4.32,
+   "kata_kanon": 18,
+   "kata_tts": 18,
+   "pace": 1.988,
+   "laju_naskah": 1.988,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "On",
+     "i": 0,
+     "mulai_s": 0.12,
+     "selesai_s": 0.345,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 1,
+     "mulai_s": 0.345,
+     "selesai_s": 0.586,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fourteenth",
+     "i": 2,
+     "mulai_s": 0.586,
+     "selesai_s": 1.1,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 3,
+     "mulai_s": 1.1,
+     "selesai_s": 1.325,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "April,",
+     "i": 4,
+     "mulai_s": 1.325,
+     "selesai_s": 1.792,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1205,",
+     "i": 5,
+     "mulai_s": 1.792,
+     "selesai_s": 2.84,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan",
+     "i": 6,
+     "mulai_s": 3.04,
+     "selesai_s": 3.631,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "broke",
+     "i": 7,
+     "mulai_s": 3.631,
+     "selesai_s": 3.957,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Baldwin's",
+     "i": 8,
+     "mulai_s": 3.957,
+     "selesai_s": 4.608,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army.",
+     "i": 9,
+     "mulai_s": 4.608,
+     "selesai_s": 5.18,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "That",
+     "i": 10,
+     "mulai_s": 5.72,
+     "selesai_s": 5.965,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 11,
+     "mulai_s": 5.965,
+     "selesai_s": 6.196,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "about",
+     "i": 12,
+     "mulai_s": 6.196,
+     "selesai_s": 6.626,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 13,
+     "mulai_s": 6.626,
+     "selesai_s": 6.827,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "year",
+     "i": 14,
+     "mulai_s": 6.827,
+     "selesai_s": 7.042,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "after",
+     "i": 15,
+     "mulai_s": 7.042,
+     "selesai_s": 7.488,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 16,
+     "mulai_s": 7.488,
+     "selesai_s": 8.625,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fell.",
+     "i": 17,
+     "mulai_s": 8.625,
+     "selesai_s": 8.87,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u012",
+   "id_baris": "B11-11",
+   "babak": "BABAK II",
+   "teks_kanon": "Louis, who had taken the cross at Écry, died there with many knights.",
+   "teks_tts": "Louis, who had taken the cross at Écry, died there with many knights.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-11.mp3",
+   "sha256": "baedd9442852cbec82d67fca90839f69eaa7603048b7ede7a86703eb9e7eead2",
+   "durasi_dtk": 5.645,
+   "onset_dtk": 0.081,
+   "offset_dtk": 5.545,
+   "rms_dbfs": -21.16,
+   "peak_dbfs": -1.24,
+   "kata_kanon": 13,
+   "kata_tts": 13,
+   "pace": 2.303,
+   "laju_naskah": 2.303,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Louis,",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.388,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "who",
+     "i": 1,
+     "mulai_s": 0.388,
+     "selesai_s": 0.696,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 2,
+     "mulai_s": 0.696,
+     "selesai_s": 1.003,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "taken",
+     "i": 3,
+     "mulai_s": 1.003,
+     "selesai_s": 1.599,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 1.599,
+     "selesai_s": 1.907,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "cross",
+     "i": 5,
+     "mulai_s": 1.907,
+     "selesai_s": 2.255,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 6,
+     "mulai_s": 2.255,
+     "selesai_s": 2.542,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Écry,",
+     "i": 7,
+     "mulai_s": 2.542,
+     "selesai_s": 2.85,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "died",
+     "i": 8,
+     "mulai_s": 3.26,
+     "selesai_s": 3.6,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "there",
+     "i": 9,
+     "mulai_s": 3.6,
+     "selesai_s": 3.963,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 10,
+     "mulai_s": 3.963,
+     "selesai_s": 4.325,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "many",
+     "i": 11,
+     "mulai_s": 4.325,
+     "selesai_s": 4.961,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "knights.",
+     "i": 12,
+     "mulai_s": 4.961,
+     "selesai_s": 5.51,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u013",
+   "id_baris": "B11-12",
+   "babak": "BABAK II",
+   "teks_kanon": "Baldwin was captured alive, and became Kaloyan's prisoner.",
+   "teks_tts": "Baldwin was captured alive, and became Kaloyan's prisoner.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-12.mp3",
+   "sha256": "e45e5a68cbd5d1ca4d6b5015be99c0d8c86d9a36ea17953e02227614ec32477b",
+   "durasi_dtk": 4.645,
+   "onset_dtk": 0.111,
+   "offset_dtk": 4.514,
+   "rms_dbfs": -22.98,
+   "peak_dbfs": -3.25,
+   "kata_kanon": 8,
+   "kata_tts": 8,
+   "pace": 1.722,
+   "laju_naskah": 1.722,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Baldwin",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.645,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 1,
+     "mulai_s": 0.645,
+     "selesai_s": 0.905,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "captured",
+     "i": 2,
+     "mulai_s": 0.905,
+     "selesai_s": 1.665,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alive,",
+     "i": 3,
+     "mulai_s": 1.665,
+     "selesai_s": 2.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 4,
+     "mulai_s": 2.3,
+     "selesai_s": 2.577,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "became",
+     "i": 5,
+     "mulai_s": 2.577,
+     "selesai_s": 3.113,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan's",
+     "i": 6,
+     "mulai_s": 3.113,
+     "selesai_s": 3.667,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "prisoner.",
+     "i": 7,
+     "mulai_s": 3.667,
+     "selesai_s": 4.48,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u014",
+   "id_baris": "B11-13",
+   "babak": "BABAK II",
+   "teks_kanon": "He did not come home. He died in captivity; how, nobody knows for certain.",
+   "teks_tts": "He did not come home. He died in captivity; how, nobody knows for certain.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-13.mp3",
+   "sha256": "fd58ac715e2982925daaa2744f4a6b6417cff29193018ae3b9c46a50f0a2b1ee",
+   "durasi_dtk": 6.645,
+   "onset_dtk": 0.063,
+   "offset_dtk": 6.545,
+   "rms_dbfs": -23.79,
+   "peak_dbfs": -1.94,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 2.107,
+   "laju_naskah": 2.107,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.378,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "did",
+     "i": 1,
+     "mulai_s": 0.378,
+     "selesai_s": 0.686,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 2,
+     "mulai_s": 0.686,
+     "selesai_s": 0.994,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "come",
+     "i": 3,
+     "mulai_s": 0.994,
+     "selesai_s": 1.302,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "home.",
+     "i": 4,
+     "mulai_s": 1.302,
+     "selesai_s": 1.61,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 5,
+     "mulai_s": 2.09,
+     "selesai_s": 2.285,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "died",
+     "i": 6,
+     "mulai_s": 2.285,
+     "selesai_s": 2.493,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 7,
+     "mulai_s": 2.493,
+     "selesai_s": 2.688,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "captivity;",
+     "i": 8,
+     "mulai_s": 2.688,
+     "selesai_s": 3.48,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "how,",
+     "i": 9,
+     "mulai_s": 4.02,
+     "selesai_s": 4.329,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "nobody",
+     "i": 10,
+     "mulai_s": 4.329,
+     "selesai_s": 5.195,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "knows",
+     "i": 11,
+     "mulai_s": 5.195,
+     "selesai_s": 5.544,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 12,
+     "mulai_s": 5.544,
+     "selesai_s": 5.852,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "certain.",
+     "i": 13,
+     "mulai_s": 5.852,
+     "selesai_s": 6.47,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u015",
+   "id_baris": "B11-14",
+   "babak": "BABAK II",
+   "teks_kanon": "The scorned neighbour had captured an emperor. The Latin Empire was crippled in its first year, and Nicaea could breathe.",
+   "teks_tts": "The scorned neighbour had captured an emperor. The Latin Empire was crippled in its first year, and Nicaea could breathe.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-14.mp3",
+   "sha256": "cb6c25b3b3ca66b1b631c7fa78316fc0a4eb3fb31821a5fc5a56b791e8be56fd",
+   "durasi_dtk": 9.19,
+   "onset_dtk": 0.082,
+   "offset_dtk": 9.026,
+   "rms_dbfs": -21.96,
+   "peak_dbfs": -1.08,
+   "kata_kanon": 20,
+   "kata_tts": 20,
+   "pace": 2.176,
+   "laju_naskah": 2.176,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.323,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "scorned",
+     "i": 1,
+     "mulai_s": 0.323,
+     "selesai_s": 0.825,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "neighbour",
+     "i": 2,
+     "mulai_s": 0.825,
+     "selesai_s": 1.327,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 1.327,
+     "selesai_s": 1.57,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "captured",
+     "i": 4,
+     "mulai_s": 1.71,
+     "selesai_s": 2.263,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 5,
+     "mulai_s": 2.263,
+     "selesai_s": 2.439,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "emperor.",
+     "i": 6,
+     "mulai_s": 2.439,
+     "selesai_s": 2.98,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 7,
+     "mulai_s": 3.6,
+     "selesai_s": 3.839,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Latin",
+     "i": 8,
+     "mulai_s": 3.839,
+     "selesai_s": 4.3,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Empire",
+     "i": 9,
+     "mulai_s": 4.3,
+     "selesai_s": 4.761,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 10,
+     "mulai_s": 4.761,
+     "selesai_s": 5.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crippled",
+     "i": 11,
+     "mulai_s": 5.14,
+     "selesai_s": 5.706,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 12,
+     "mulai_s": 5.706,
+     "selesai_s": 5.955,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "its",
+     "i": 13,
+     "mulai_s": 5.955,
+     "selesai_s": 6.221,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first",
+     "i": 14,
+     "mulai_s": 6.221,
+     "selesai_s": 6.521,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "year,",
+     "i": 15,
+     "mulai_s": 6.521,
+     "selesai_s": 6.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 16,
+     "mulai_s": 7.23,
+     "selesai_s": 7.575,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Nicaea",
+     "i": 17,
+     "mulai_s": 7.575,
+     "selesai_s": 8.221,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "could",
+     "i": 18,
+     "mulai_s": 8.221,
+     "selesai_s": 8.589,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "breathe.",
+     "i": 19,
+     "mulai_s": 8.589,
+     "selesai_s": 8.98,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u016",
+   "id_baris": "B11-15",
+   "babak": "BABAK II",
+   "teks_kanon": "Dandolo reached Constantinople with the retreating army. The blind doge died there that year.",
+   "teks_tts": "Dandolo reached Constantinople with the retreating army. The blind doge died there that year.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-15.mp3",
+   "sha256": "ddd091c5427837b0a30938de3887af61ba8826dcdb61c8d8458701e29271cbcf",
+   "durasi_dtk": 7.69,
+   "onset_dtk": 0.081,
+   "offset_dtk": 7.587,
+   "rms_dbfs": -21.53,
+   "peak_dbfs": -1.23,
+   "kata_kanon": 14,
+   "kata_tts": 14,
+   "pace": 1.821,
+   "laju_naskah": 1.821,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Dandolo",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.771,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reached",
+     "i": 1,
+     "mulai_s": 0.771,
+     "selesai_s": 1.238,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Constantinople",
+     "i": 2,
+     "mulai_s": 1.238,
+     "selesai_s": 2.391,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 3,
+     "mulai_s": 2.391,
+     "selesai_s": 2.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 2.78,
+     "selesai_s": 3.017,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "retreating",
+     "i": 5,
+     "mulai_s": 3.017,
+     "selesai_s": 3.727,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army.",
+     "i": 6,
+     "mulai_s": 3.727,
+     "selesai_s": 4.17,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 7,
+     "mulai_s": 4.68,
+     "selesai_s": 5.077,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "blind",
+     "i": 8,
+     "mulai_s": 5.077,
+     "selesai_s": 5.527,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "doge",
+     "i": 9,
+     "mulai_s": 5.527,
+     "selesai_s": 5.924,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "died",
+     "i": 10,
+     "mulai_s": 5.924,
+     "selesai_s": 6.322,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "there",
+     "i": 11,
+     "mulai_s": 6.322,
+     "selesai_s": 6.745,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 12,
+     "mulai_s": 6.745,
+     "selesai_s": 7.168,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "year.",
+     "i": 13,
+     "mulai_s": 7.168,
+     "selesai_s": 7.54,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u017",
+   "id_baris": "B11-16",
+   "babak": "BABAK II",
+   "teks_kanon": "Boniface, passed over for the crown, now ruled Thessalonica as king. In September 1207, Bulgarians ambushed and killed him.",
+   "teks_tts": "Boniface, passed over for the crown, now ruled Thessalonica as king. In September 1207, Bulgarians ambushed and killed him.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-16.mp3",
+   "sha256": "bd06512c608e818a16a884ee3a729b2ad4b931fed595cc5b6c0fac4b7046565f",
+   "durasi_dtk": 10.099,
+   "onset_dtk": 0.073,
+   "offset_dtk": 10.022,
+   "rms_dbfs": -20.57,
+   "peak_dbfs": -1.25,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 1.881,
+   "laju_naskah": 1.881,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Boniface,",
+     "i": 0,
+     "mulai_s": 0.07,
+     "selesai_s": 0.96,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "passed",
+     "i": 1,
+     "mulai_s": 1.12,
+     "selesai_s": 1.597,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "over",
+     "i": 2,
+     "mulai_s": 1.597,
+     "selesai_s": 2.043,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 3,
+     "mulai_s": 2.043,
+     "selesai_s": 2.282,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 2.282,
+     "selesai_s": 2.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crown,",
+     "i": 5,
+     "mulai_s": 2.52,
+     "selesai_s": 2.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "now",
+     "i": 6,
+     "mulai_s": 2.91,
+     "selesai_s": 3.15,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruled",
+     "i": 7,
+     "mulai_s": 3.15,
+     "selesai_s": 3.615,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Thessalonica",
+     "i": 8,
+     "mulai_s": 3.615,
+     "selesai_s": 4.769,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "as",
+     "i": 9,
+     "mulai_s": 4.769,
+     "selesai_s": 4.994,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "king.",
+     "i": 10,
+     "mulai_s": 4.994,
+     "selesai_s": 5.25,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 11,
+     "mulai_s": 5.76,
+     "selesai_s": 5.945,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "September",
+     "i": 12,
+     "mulai_s": 5.945,
+     "selesai_s": 6.539,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1207,",
+     "i": 13,
+     "mulai_s": 6.539,
+     "selesai_s": 7.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Bulgarians",
+     "i": 14,
+     "mulai_s": 7.52,
+     "selesai_s": 8.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ambushed",
+     "i": 15,
+     "mulai_s": 8.36,
+     "selesai_s": 8.942,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 16,
+     "mulai_s": 8.942,
+     "selesai_s": 9.14,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "killed",
+     "i": 17,
+     "mulai_s": 9.28,
+     "selesai_s": 9.753,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him.",
+     "i": 18,
+     "mulai_s": 9.753,
+     "selesai_s": 9.99,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u018",
+   "id_baris": "B11-17",
+   "babak": "BABAK II",
+   "teks_kanon": "His head was sent to Kaloyan. Of the three great victors of 1204, none was left alive.",
+   "teks_tts": "His head was sent to Kaloyan. Of the three great victors of 1204, none was left alive.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-17.mp3",
+   "sha256": "93c759020ba57a35b89142d66ea3c96af771dd29903765d61886fcf13833eda4",
+   "durasi_dtk": 6.918,
+   "onset_dtk": 0.091,
+   "offset_dtk": 6.76,
+   "rms_dbfs": -21.65,
+   "peak_dbfs": -2.22,
+   "kata_kanon": 17,
+   "kata_tts": 17,
+   "pace": 2.457,
+   "laju_naskah": 2.457,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "His",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.406,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "head",
+     "i": 1,
+     "mulai_s": 0.406,
+     "selesai_s": 0.701,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 2,
+     "mulai_s": 0.701,
+     "selesai_s": 0.997,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sent",
+     "i": 3,
+     "mulai_s": 0.997,
+     "selesai_s": 1.312,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 4,
+     "mulai_s": 1.312,
+     "selesai_s": 1.588,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kaloyan.",
+     "i": 5,
+     "mulai_s": 1.588,
+     "selesai_s": 2.16,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Of",
+     "i": 6,
+     "mulai_s": 2.47,
+     "selesai_s": 2.69,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 2.69,
+     "selesai_s": 2.926,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "three",
+     "i": 8,
+     "mulai_s": 2.926,
+     "selesai_s": 3.177,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 9,
+     "mulai_s": 3.177,
+     "selesai_s": 3.428,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "victors",
+     "i": 10,
+     "mulai_s": 3.428,
+     "selesai_s": 3.915,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 11,
+     "mulai_s": 3.915,
+     "selesai_s": 4.135,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 12,
+     "mulai_s": 4.135,
+     "selesai_s": 5.16,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "none",
+     "i": 13,
+     "mulai_s": 5.37,
+     "selesai_s": 5.648,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 14,
+     "mulai_s": 5.648,
+     "selesai_s": 5.925,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "left",
+     "i": 15,
+     "mulai_s": 5.925,
+     "selesai_s": 6.221,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alive.",
+     "i": 16,
+     "mulai_s": 6.221,
+     "selesai_s": 6.74,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u019",
+   "id_baris": "B11-18",
+   "babak": "BABAK II",
+   "teks_kanon": "Kaloyan marched on Thessalonica. In October 1207, attacking the city, he died, said to be murdered by his own commander. Others said sickness killed him.",
+   "teks_tts": "Kaloyan marched on Thessalonica. In October 1207, attacking the city, he died, said to be murdered by his own commander. Others said sickness killed him.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-18.mp3",
+   "sha256": "86307659ad5eba56a88cbc334ccfdea4dd9a4f98d4523139c06c5ff93b192164",
+   "durasi_dtk": 11.736,
+   "onset_dtk": 0.092,
+   "offset_dtk": 11.635,
+   "rms_dbfs": -22.62,
+   "peak_dbfs": -2.06,
+   "kata_kanon": 25,
+   "kata_tts": 25,
+   "pace": 2.13,
+   "laju_naskah": 2.13,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Kaloyan",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.511,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "marched",
+     "i": 1,
+     "mulai_s": 0.511,
+     "selesai_s": 0.961,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 2,
+     "mulai_s": 0.961,
+     "selesai_s": 1.164,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Thessalonica.",
+     "i": 3,
+     "mulai_s": 1.164,
+     "selesai_s": 2.21,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 4,
+     "mulai_s": 2.46,
+     "selesai_s": 2.644,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "October",
+     "i": 5,
+     "mulai_s": 2.644,
+     "selesai_s": 3.209,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1207,",
+     "i": 6,
+     "mulai_s": 3.209,
+     "selesai_s": 4.065,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "attacking",
+     "i": 7,
+     "mulai_s": 4.065,
+     "selesai_s": 4.655,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 8,
+     "mulai_s": 4.655,
+     "selesai_s": 4.852,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city,",
+     "i": 9,
+     "mulai_s": 4.852,
+     "selesai_s": 5.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 10,
+     "mulai_s": 5.87,
+     "selesai_s": 6.097,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "died,",
+     "i": 11,
+     "mulai_s": 6.097,
+     "selesai_s": 6.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "said",
+     "i": 12,
+     "mulai_s": 6.34,
+     "selesai_s": 6.583,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 13,
+     "mulai_s": 6.583,
+     "selesai_s": 6.81,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "be",
+     "i": 14,
+     "mulai_s": 6.81,
+     "selesai_s": 7.036,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "murdered",
+     "i": 15,
+     "mulai_s": 7.036,
+     "selesai_s": 7.749,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 16,
+     "mulai_s": 7.749,
+     "selesai_s": 7.976,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 17,
+     "mulai_s": 7.976,
+     "selesai_s": 8.219,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own",
+     "i": 18,
+     "mulai_s": 8.219,
+     "selesai_s": 8.462,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "commander.",
+     "i": 19,
+     "mulai_s": 8.462,
+     "selesai_s": 9.19,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Others",
+     "i": 20,
+     "mulai_s": 9.68,
+     "selesai_s": 10.152,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "said",
+     "i": 21,
+     "mulai_s": 10.152,
+     "selesai_s": 10.388,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sickness",
+     "i": 22,
+     "mulai_s": 10.388,
+     "selesai_s": 10.892,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "killed",
+     "i": 23,
+     "mulai_s": 10.892,
+     "selesai_s": 11.364,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him.",
+     "i": 24,
+     "mulai_s": 11.364,
+     "selesai_s": 11.6,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u020",
+   "id_baris": "B11-19",
+   "babak": "BABAK II",
+   "teks_kanon": "The ally they had refused outlived Baldwin, Dandolo, and Boniface.",
+   "teks_tts": "The ally they had refused outlived Baldwin, Dandolo, and Boniface.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B11-19.mp3",
+   "sha256": "6299a0953bfb367a57b0549cf5f3f1a9ec659f81ac8d50ba90aed029e2415aa9",
+   "durasi_dtk": 5.281,
+   "onset_dtk": 0.1,
+   "offset_dtk": 5.171,
+   "rms_dbfs": -20.25,
+   "peak_dbfs": -1.55,
+   "kata_kanon": 10,
+   "kata_tts": 10,
+   "pace": 1.894,
+   "laju_naskah": 1.894,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.322,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ally",
+     "i": 1,
+     "mulai_s": 0.322,
+     "selesai_s": 0.738,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "they",
+     "i": 2,
+     "mulai_s": 0.738,
+     "selesai_s": 0.96,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 0.96,
+     "selesai_s": 1.182,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused",
+     "i": 4,
+     "mulai_s": 1.182,
+     "selesai_s": 1.82,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "outlived",
+     "i": 5,
+     "mulai_s": 1.96,
+     "selesai_s": 2.742,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Baldwin,",
+     "i": 6,
+     "mulai_s": 2.742,
+     "selesai_s": 3.304,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Dandolo,",
+     "i": 7,
+     "mulai_s": 3.304,
+     "selesai_s": 4.086,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 8,
+     "mulai_s": 4.086,
+     "selesai_s": 4.358,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Boniface.",
+     "i": 9,
+     "mulai_s": 4.358,
+     "selesai_s": 5.14,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

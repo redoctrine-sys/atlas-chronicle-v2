@@ -30,5 +30,43 @@
   "licence": "Project-proprietary (own generated artwork)",
   "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail composition Baghdad: plain parchment + full blurred-brush wash map + generative gradient old-style font centred large",
   "source": "Composited 2026-12-26 by multiply from the three locked layers in background/, wash/, font/; moved from result/cover/20261226-baghdad-rel-thumbnail-cover-terkunci.png 2026-12-26 when result/ was grouped specific + gabungan/ added (Skipper)"
+ },
+ {
+  "name": "gabungan/20270101-konstantinopel-rel-thumbnail-gabungan-cover-v0.1.0.png",
+  "size": 4886090,
+  "sha256": "9f9d238d03131467980c6c055060b4e50782815847e3c757b539d2ab344e16c1",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "gabung_cover.py repo (lane Rel 2027-01-01); background/wash cocok MANIFEST",
+  "gambar_ai": true,
+  "status_sebelum_kunci_kowalski_auto": "UJI v0.1.0 cover episode 3, font judul belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
+ },
+ {
+  "name": "font/20270101-konstantinopel-rel-thumbnail-font-judul-v0.1.0.webp",
+  "size": 128818,
+  "sha256": "3eafaf7ebf2f78ca697b1aa5975ff038a4249c14874bfc7714e46b26fa35e39f",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "generate media acuan layer terkunci Baghdad (lane Rel 2027-01-01)",
+  "gambar_ai": true,
+  "status_sebelum_kunci_kowalski_auto": "UJI v0.1.0 layer font judul episode 3, huruf terverifikasi mata lane Rel, belum vonis Skipper",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  }
 ]

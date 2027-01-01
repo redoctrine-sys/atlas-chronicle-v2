@@ -1,0 +1,2274 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B02/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN1",
+  "B2-01",
+  "B2-02",
+  "B2-03",
+  "B2-04",
+  "B2-05",
+  "B2-06",
+  "B2-07",
+  "B2-08",
+  "B2-09"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 10,
+  "total_kata_kanon": 256,
+  "total_kata_tts": 256,
+  "total_durasi_dtk": 118.13,
+  "pace_agregat": 2.167,
+  "laju_naskah_agregat": 2.167,
+  "total_jeda_rancang_dtk": 1.8,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 119.93,
+  "estimasi_wpm_film_batas_atas": 128.1,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN1",
+   "babak": "BABAK I",
+   "teks_kanon": "The crusade had paid Venice with a Christian city, not with Egypt. Debt ruled the steppe, but there a man collected it in blood.",
+   "teks_tts": "The crusade had paid Venice with a Christian city, not with Egypt. Debt ruled the steppe, but there a man collected it in blood.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN1.mp3",
+   "sha256": "7f30b69baa8434ebc41f93750b177e8d40b87d509242e74595db246d84b223da",
+   "durasi_dtk": 10.508,
+   "onset_dtk": 0.093,
+   "offset_dtk": 10.382,
+   "rms_dbfs": -22.26,
+   "peak_dbfs": -0.99,
+   "kata_kanon": 24,
+   "kata_tts": 24,
+   "pace": 2.284,
+   "laju_naskah": 2.284,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.381,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crusade",
+     "i": 1,
+     "mulai_s": 0.381,
+     "selesai_s": 0.942,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 2,
+     "mulai_s": 0.942,
+     "selesai_s": 1.222,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "paid",
+     "i": 3,
+     "mulai_s": 1.222,
+     "selesai_s": 1.503,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Venice",
+     "i": 4,
+     "mulai_s": 1.503,
+     "selesai_s": 2.045,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 5,
+     "mulai_s": 2.045,
+     "selesai_s": 2.344,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 6,
+     "mulai_s": 2.344,
+     "selesai_s": 2.588,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christian",
+     "i": 7,
+     "mulai_s": 2.588,
+     "selesai_s": 3.186,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "city,",
+     "i": 8,
+     "mulai_s": 3.186,
+     "selesai_s": 3.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 9,
+     "mulai_s": 3.84,
+     "selesai_s": 4.035,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "with",
+     "i": 10,
+     "mulai_s": 4.035,
+     "selesai_s": 4.243,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Egypt.",
+     "i": 11,
+     "mulai_s": 4.243,
+     "selesai_s": 4.62,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Debt",
+     "i": 12,
+     "mulai_s": 5.19,
+     "selesai_s": 5.522,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruled",
+     "i": 13,
+     "mulai_s": 5.522,
+     "selesai_s": 6.126,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 14,
+     "mulai_s": 6.126,
+     "selesai_s": 6.437,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe,",
+     "i": 15,
+     "mulai_s": 6.437,
+     "selesai_s": 6.79,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "but",
+     "i": 16,
+     "mulai_s": 6.93,
+     "selesai_s": 7.243,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "there",
+     "i": 17,
+     "mulai_s": 7.243,
+     "selesai_s": 7.577,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 18,
+     "mulai_s": 7.577,
+     "selesai_s": 7.85,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "man",
+     "i": 19,
+     "mulai_s": 8.02,
+     "selesai_s": 8.355,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collected",
+     "i": 20,
+     "mulai_s": 8.355,
+     "selesai_s": 9.358,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 21,
+     "mulai_s": 9.358,
+     "selesai_s": 9.671,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 22,
+     "mulai_s": 9.671,
+     "selesai_s": 9.984,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "blood.",
+     "i": 23,
+     "mulai_s": 9.984,
+     "selesai_s": 10.34,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B2-01",
+   "babak": "BABAK I",
+   "teks_kanon": "Temujin collected that debt himself. In 1202, far east on the steppe, the grassland of the warring tribes, he settled an older account, and his was blood.",
+   "teks_tts": "Temujin collected that debt himself. In 1202, far east on the steppe, the grassland of the warring tribes, he settled an older account, and his was blood.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-01.mp3",
+   "sha256": "241dda198cf2468e046d17c216a084797ffef561b9c800a7bf11dfbfa30bff8c",
+   "durasi_dtk": 13.372,
+   "onset_dtk": 0.105,
+   "offset_dtk": 13.267,
+   "rms_dbfs": -21.62,
+   "peak_dbfs": -1.03,
+   "kata_kanon": 27,
+   "kata_tts": 27,
+   "pace": 2.019,
+   "laju_naskah": 2.019,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Temujin",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.828,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collected",
+     "i": 1,
+     "mulai_s": 0.828,
+     "selesai_s": 1.58,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "that",
+     "i": 2,
+     "mulai_s": 1.58,
+     "selesai_s": 1.846,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "debt",
+     "i": 3,
+     "mulai_s": 1.846,
+     "selesai_s": 2.113,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "himself.",
+     "i": 4,
+     "mulai_s": 2.113,
+     "selesai_s": 2.63,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 5,
+     "mulai_s": 3.2,
+     "selesai_s": 3.434,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1202,",
+     "i": 6,
+     "mulai_s": 3.434,
+     "selesai_s": 4.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "far",
+     "i": 7,
+     "mulai_s": 4.66,
+     "selesai_s": 4.988,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "east",
+     "i": 8,
+     "mulai_s": 4.988,
+     "selesai_s": 5.315,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "on",
+     "i": 9,
+     "mulai_s": 5.315,
+     "selesai_s": 5.622,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 10,
+     "mulai_s": 5.622,
+     "selesai_s": 5.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe,",
+     "i": 11,
+     "mulai_s": 5.95,
+     "selesai_s": 6.32,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 6.75,
+     "selesai_s": 6.969,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "grassland",
+     "i": 13,
+     "mulai_s": 6.969,
+     "selesai_s": 7.449,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 14,
+     "mulai_s": 7.449,
+     "selesai_s": 7.653,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 7.653,
+     "selesai_s": 7.871,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "warring",
+     "i": 16,
+     "mulai_s": 7.871,
+     "selesai_s": 8.323,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribes,",
+     "i": 17,
+     "mulai_s": 8.323,
+     "selesai_s": 8.76,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 18,
+     "mulai_s": 9.26,
+     "selesai_s": 9.512,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "settled",
+     "i": 19,
+     "mulai_s": 9.512,
+     "selesai_s": 10.07,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "an",
+     "i": 20,
+     "mulai_s": 10.19,
+     "selesai_s": 10.522,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "older",
+     "i": 21,
+     "mulai_s": 10.522,
+     "selesai_s": 11.21,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "account,",
+     "i": 22,
+     "mulai_s": 11.47,
+     "selesai_s": 12.18,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 23,
+     "mulai_s": 12.41,
+     "selesai_s": 12.614,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 24,
+     "mulai_s": 12.614,
+     "selesai_s": 12.818,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 25,
+     "mulai_s": 12.818,
+     "selesai_s": 13.023,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "blood.",
+     "i": 26,
+     "mulai_s": 13.023,
+     "selesai_s": 13.24,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B2-02",
+   "babak": "BABAK I",
+   "teks_kanon": "The steppe had no single ruler or army. Its tribes each followed their own khan, their chief, and often raided each other for horses, women, and revenge.",
+   "teks_tts": "The steppe had no single ruler or army. Its tribes each followed their own khan, their chief, and often raided each other for horses, women, and revenge.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-02.mp3",
+   "sha256": "603b16011c6e13feae9310351a2c10acc7bda64f681f008265a443f7c3f60ddb",
+   "durasi_dtk": 12.781,
+   "onset_dtk": 0.094,
+   "offset_dtk": 12.672,
+   "rms_dbfs": -21.98,
+   "peak_dbfs": -1.15,
+   "kata_kanon": 27,
+   "kata_tts": 27,
+   "pace": 2.113,
+   "laju_naskah": 2.113,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.401,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe",
+     "i": 1,
+     "mulai_s": 0.401,
+     "selesai_s": 0.753,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 2,
+     "mulai_s": 0.753,
+     "selesai_s": 1.064,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "no",
+     "i": 3,
+     "mulai_s": 1.064,
+     "selesai_s": 1.354,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "single",
+     "i": 4,
+     "mulai_s": 1.354,
+     "selesai_s": 1.976,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruler",
+     "i": 5,
+     "mulai_s": 1.976,
+     "selesai_s": 2.578,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "or",
+     "i": 6,
+     "mulai_s": 2.578,
+     "selesai_s": 2.869,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army.",
+     "i": 7,
+     "mulai_s": 2.869,
+     "selesai_s": 3.45,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Its",
+     "i": 8,
+     "mulai_s": 3.93,
+     "selesai_s": 4.203,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribes",
+     "i": 9,
+     "mulai_s": 4.203,
+     "selesai_s": 4.75,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "each",
+     "i": 10,
+     "mulai_s": 4.93,
+     "selesai_s": 5.173,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "followed",
+     "i": 11,
+     "mulai_s": 5.173,
+     "selesai_s": 5.888,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 12,
+     "mulai_s": 5.888,
+     "selesai_s": 6.147,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own",
+     "i": 13,
+     "mulai_s": 6.147,
+     "selesai_s": 6.391,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khan,",
+     "i": 14,
+     "mulai_s": 6.391,
+     "selesai_s": 6.65,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 15,
+     "mulai_s": 6.77,
+     "selesai_s": 7.13,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chief,",
+     "i": 16,
+     "mulai_s": 7.13,
+     "selesai_s": 7.49,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 17,
+     "mulai_s": 7.93,
+     "selesai_s": 8.231,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "often",
+     "i": 18,
+     "mulai_s": 8.231,
+     "selesai_s": 8.812,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "raided",
+     "i": 19,
+     "mulai_s": 8.812,
+     "selesai_s": 9.393,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "each",
+     "i": 20,
+     "mulai_s": 9.393,
+     "selesai_s": 9.694,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "other",
+     "i": 21,
+     "mulai_s": 9.694,
+     "selesai_s": 10.275,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 22,
+     "mulai_s": 10.275,
+     "selesai_s": 10.576,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "horses,",
+     "i": 23,
+     "mulai_s": 10.576,
+     "selesai_s": 11.177,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "women,",
+     "i": 24,
+     "mulai_s": 11.177,
+     "selesai_s": 11.758,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 25,
+     "mulai_s": 11.758,
+     "selesai_s": 12.059,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "revenge.",
+     "i": 26,
+     "mulai_s": 12.059,
+     "selesai_s": 12.66,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B2-03",
+   "babak": "BABAK I",
+   "teks_kanon": "Decades earlier, the Tatars had poisoned Temujin's father at a feast. His tribe abandoned the boy, and once held prisoner in a wooden collar.",
+   "teks_tts": "Decades earlier, the Tatars had poisoned Temujin's father at a feast. His tribe abandoned the boy, and once held prisoner in a wooden collar.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-03.mp3",
+   "sha256": "638e3b32366ec9b7558dd9649deb4c3fd0c63b667cf48c0e474c6495fe4c4e16",
+   "durasi_dtk": 10.418,
+   "onset_dtk": 0.099,
+   "offset_dtk": 10.305,
+   "rms_dbfs": -20.39,
+   "peak_dbfs": -1.14,
+   "kata_kanon": 24,
+   "kata_tts": 24,
+   "pace": 2.304,
+   "laju_naskah": 2.304,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Decades",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.866,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "earlier,",
+     "i": 1,
+     "mulai_s": 0.866,
+     "selesai_s": 1.382,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.382,
+     "selesai_s": 1.649,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tatars",
+     "i": 3,
+     "mulai_s": 1.649,
+     "selesai_s": 2.183,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 4,
+     "mulai_s": 2.183,
+     "selesai_s": 2.45,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "poisoned",
+     "i": 5,
+     "mulai_s": 2.57,
+     "selesai_s": 3.21,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin's",
+     "i": 6,
+     "mulai_s": 3.21,
+     "selesai_s": 3.864,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father",
+     "i": 7,
+     "mulai_s": 3.864,
+     "selesai_s": 4.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 8,
+     "mulai_s": 4.31,
+     "selesai_s": 4.519,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 9,
+     "mulai_s": 4.519,
+     "selesai_s": 4.712,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "feast.",
+     "i": 10,
+     "mulai_s": 4.712,
+     "selesai_s": 4.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "His",
+     "i": 11,
+     "mulai_s": 5.53,
+     "selesai_s": 5.773,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribe",
+     "i": 12,
+     "mulai_s": 5.773,
+     "selesai_s": 6.032,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "abandoned",
+     "i": 13,
+     "mulai_s": 6.032,
+     "selesai_s": 6.957,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 14,
+     "mulai_s": 6.957,
+     "selesai_s": 7.2,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "boy,",
+     "i": 15,
+     "mulai_s": 7.2,
+     "selesai_s": 7.427,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 16,
+     "mulai_s": 7.427,
+     "selesai_s": 7.67,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 17,
+     "mulai_s": 7.67,
+     "selesai_s": 7.913,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 18,
+     "mulai_s": 7.913,
+     "selesai_s": 8.172,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "prisoner",
+     "i": 19,
+     "mulai_s": 8.172,
+     "selesai_s": 8.885,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 20,
+     "mulai_s": 8.885,
+     "selesai_s": 9.112,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 21,
+     "mulai_s": 9.112,
+     "selesai_s": 9.324,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wooden",
+     "i": 22,
+     "mulai_s": 9.324,
+     "selesai_s": 9.794,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collar.",
+     "i": 23,
+     "mulai_s": 9.794,
+     "selesai_s": 10.28,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B2-04",
+   "babak": "BABAK I",
+   "teks_kanon": "He survived by gathering men bound to him personally, not by birth or tribe. In 1202, he crushed the Tatars who had killed his father.",
+   "teks_tts": "He survived by gathering men bound to him personally, not by birth or tribe. In 1202, he crushed the Tatars who had killed his father.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-04.mp3",
+   "sha256": "6b76f3cf0b060c5be016c0928629378a8a952294b754ef170abea023dca74b9c",
+   "durasi_dtk": 10.327,
+   "onset_dtk": 0.069,
+   "offset_dtk": 10.221,
+   "rms_dbfs": -21.31,
+   "peak_dbfs": -0.98,
+   "kata_kanon": 25,
+   "kata_tts": 25,
+   "pace": 2.421,
+   "laju_naskah": 2.421,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.302,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "survived",
+     "i": 1,
+     "mulai_s": 0.302,
+     "selesai_s": 0.966,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 2,
+     "mulai_s": 0.966,
+     "selesai_s": 1.178,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gathering",
+     "i": 3,
+     "mulai_s": 1.178,
+     "selesai_s": 1.858,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "men",
+     "i": 4,
+     "mulai_s": 1.858,
+     "selesai_s": 2.084,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bound",
+     "i": 5,
+     "mulai_s": 2.084,
+     "selesai_s": 2.325,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 6,
+     "mulai_s": 2.325,
+     "selesai_s": 2.537,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 7,
+     "mulai_s": 2.537,
+     "selesai_s": 2.764,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "personally,",
+     "i": 8,
+     "mulai_s": 2.764,
+     "selesai_s": 3.64,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 9,
+     "mulai_s": 3.84,
+     "selesai_s": 4.24,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 10,
+     "mulai_s": 4.37,
+     "selesai_s": 4.625,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "birth",
+     "i": 11,
+     "mulai_s": 4.625,
+     "selesai_s": 4.934,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "or",
+     "i": 12,
+     "mulai_s": 4.934,
+     "selesai_s": 5.189,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribe.",
+     "i": 13,
+     "mulai_s": 5.189,
+     "selesai_s": 5.48,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 14,
+     "mulai_s": 6.05,
+     "selesai_s": 6.28,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1202,",
+     "i": 15,
+     "mulai_s": 6.28,
+     "selesai_s": 7.35,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 16,
+     "mulai_s": 7.47,
+     "selesai_s": 7.665,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "crushed",
+     "i": 17,
+     "mulai_s": 7.665,
+     "selesai_s": 8.095,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 18,
+     "mulai_s": 8.095,
+     "selesai_s": 8.304,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tatars",
+     "i": 19,
+     "mulai_s": 8.304,
+     "selesai_s": 8.721,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "who",
+     "i": 20,
+     "mulai_s": 8.721,
+     "selesai_s": 8.929,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 21,
+     "mulai_s": 8.929,
+     "selesai_s": 9.138,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "killed",
+     "i": 22,
+     "mulai_s": 9.138,
+     "selesai_s": 9.555,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 23,
+     "mulai_s": 9.555,
+     "selesai_s": 9.763,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father.",
+     "i": 24,
+     "mulai_s": 9.763,
+     "selesai_s": 10.18,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B2-05",
+   "babak": "BABAK I",
+   "teks_kanon": "Other khans stood. The greatest near him, Toghrul of the Kereit, a steppe people long touched by Nestorian Christianity, had once protected him, and Temujin had called him father.",
+   "teks_tts": "Other khans stood. The greatest near him, Toghrul of the Kereit, a steppe people long touched by Nestorian Christianity, had once protected him, and Temujin had called him father.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-05.mp3",
+   "sha256": "a3dce9302a2fc4159dd43c3a4a99a4efed0b56db575e3da2fb48d94f66ff122c",
+   "durasi_dtk": 13.736,
+   "onset_dtk": 0.094,
+   "offset_dtk": 13.634,
+   "rms_dbfs": -22.54,
+   "peak_dbfs": -1.2,
+   "kata_kanon": 29,
+   "kata_tts": 29,
+   "pace": 2.111,
+   "laju_naskah": 2.111,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Other",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.671,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khans",
+     "i": 1,
+     "mulai_s": 0.671,
+     "selesai_s": 1.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stood.",
+     "i": 2,
+     "mulai_s": 1.01,
+     "selesai_s": 1.33,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 3,
+     "mulai_s": 1.69,
+     "selesai_s": 1.958,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "greatest",
+     "i": 4,
+     "mulai_s": 1.958,
+     "selesai_s": 2.513,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "near",
+     "i": 5,
+     "mulai_s": 2.513,
+     "selesai_s": 2.782,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him,",
+     "i": 6,
+     "mulai_s": 2.782,
+     "selesai_s": 3.05,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Toghrul",
+     "i": 7,
+     "mulai_s": 3.51,
+     "selesai_s": 4.112,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 8,
+     "mulai_s": 4.112,
+     "selesai_s": 4.385,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 4.385,
+     "selesai_s": 4.676,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kereit,",
+     "i": 10,
+     "mulai_s": 4.676,
+     "selesai_s": 5.24,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 11,
+     "mulai_s": 5.43,
+     "selesai_s": 5.663,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe",
+     "i": 12,
+     "mulai_s": 5.663,
+     "selesai_s": 5.966,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "people",
+     "i": 13,
+     "mulai_s": 5.966,
+     "selesai_s": 6.485,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "long",
+     "i": 14,
+     "mulai_s": 6.485,
+     "selesai_s": 6.771,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "touched",
+     "i": 15,
+     "mulai_s": 6.771,
+     "selesai_s": 7.307,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "by",
+     "i": 16,
+     "mulai_s": 7.307,
+     "selesai_s": 7.558,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Nestorian",
+     "i": 17,
+     "mulai_s": 7.558,
+     "selesai_s": 8.345,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Christianity,",
+     "i": 18,
+     "mulai_s": 8.345,
+     "selesai_s": 9.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 19,
+     "mulai_s": 9.85,
+     "selesai_s": 10.042,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 20,
+     "mulai_s": 10.042,
+     "selesai_s": 10.233,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "protected",
+     "i": 21,
+     "mulai_s": 10.233,
+     "selesai_s": 10.808,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him,",
+     "i": 22,
+     "mulai_s": 10.808,
+     "selesai_s": 11.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 23,
+     "mulai_s": 11.23,
+     "selesai_s": 11.471,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin",
+     "i": 24,
+     "mulai_s": 11.471,
+     "selesai_s": 12.163,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 25,
+     "mulai_s": 12.163,
+     "selesai_s": 12.404,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 26,
+     "mulai_s": 12.404,
+     "selesai_s": 12.887,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 27,
+     "mulai_s": 12.887,
+     "selesai_s": 13.128,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father.",
+     "i": 28,
+     "mulai_s": 13.128,
+     "selesai_s": 13.61,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B2-06",
+   "babak": "BABAK I",
+   "teks_kanon": "A marriage broke them. Temujin proposed a double marriage, his eldest son Jochi to a Kereit bride and his daughter to Toghrul's son Senggum, but Senggum refused. Refusal made them rivals.",
+   "teks_tts": "A marriage broke them. Temujin proposed a double marriage, his eldest son Jochi to a Kereit bride and his daughter to Toghrul's son Senggum, but Senggum refused. Refusal made them rivals.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-06.mp3",
+   "sha256": "6a0abbda7be0d04f57e65d9339683e0d0df57583cfc708c30dc3c4b6b19d7d73",
+   "durasi_dtk": 15.872,
+   "onset_dtk": 0.075,
+   "offset_dtk": 15.728,
+   "rms_dbfs": -21.44,
+   "peak_dbfs": -1.03,
+   "kata_kanon": 31,
+   "kata_tts": 31,
+   "pace": 1.953,
+   "laju_naskah": 1.953,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "A",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.321,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "marriage",
+     "i": 1,
+     "mulai_s": 0.321,
+     "selesai_s": 0.853,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "broke",
+     "i": 2,
+     "mulai_s": 0.853,
+     "selesai_s": 1.137,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them.",
+     "i": 3,
+     "mulai_s": 1.137,
+     "selesai_s": 1.42,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin",
+     "i": 4,
+     "mulai_s": 1.93,
+     "selesai_s": 2.582,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "proposed",
+     "i": 5,
+     "mulai_s": 2.582,
+     "selesai_s": 3.249,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 6,
+     "mulai_s": 3.249,
+     "selesai_s": 3.446,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "double",
+     "i": 7,
+     "mulai_s": 3.446,
+     "selesai_s": 3.886,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "marriage,",
+     "i": 8,
+     "mulai_s": 3.886,
+     "selesai_s": 4.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 9,
+     "mulai_s": 4.76,
+     "selesai_s": 5.035,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "eldest",
+     "i": 10,
+     "mulai_s": 5.035,
+     "selesai_s": 5.584,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "son",
+     "i": 11,
+     "mulai_s": 5.584,
+     "selesai_s": 5.859,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jochi",
+     "i": 12,
+     "mulai_s": 5.859,
+     "selesai_s": 6.39,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 13,
+     "mulai_s": 6.39,
+     "selesai_s": 6.647,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 14,
+     "mulai_s": 6.647,
+     "selesai_s": 6.886,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kereit",
+     "i": 15,
+     "mulai_s": 6.886,
+     "selesai_s": 7.417,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "bride",
+     "i": 16,
+     "mulai_s": 7.417,
+     "selesai_s": 7.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 17,
+     "mulai_s": 8.1,
+     "selesai_s": 8.384,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 18,
+     "mulai_s": 8.384,
+     "selesai_s": 8.669,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "daughter",
+     "i": 19,
+     "mulai_s": 8.669,
+     "selesai_s": 9.256,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 20,
+     "mulai_s": 9.256,
+     "selesai_s": 9.522,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Toghrul's",
+     "i": 21,
+     "mulai_s": 9.522,
+     "selesai_s": 10.128,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "son",
+     "i": 22,
+     "mulai_s": 10.128,
+     "selesai_s": 10.413,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Senggum,",
+     "i": 23,
+     "mulai_s": 10.413,
+     "selesai_s": 11.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "but",
+     "i": 24,
+     "mulai_s": 11.53,
+     "selesai_s": 11.74,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Senggum",
+     "i": 25,
+     "mulai_s": 11.87,
+     "selesai_s": 12.473,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused.",
+     "i": 26,
+     "mulai_s": 12.473,
+     "selesai_s": 13.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Refusal",
+     "i": 27,
+     "mulai_s": 13.84,
+     "selesai_s": 14.614,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "made",
+     "i": 28,
+     "mulai_s": 14.614,
+     "selesai_s": 14.883,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 29,
+     "mulai_s": 14.883,
+     "selesai_s": 15.171,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rivals.",
+     "i": 30,
+     "mulai_s": 15.171,
+     "selesai_s": 15.71,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B2-07",
+   "babak": "BABAK I",
+   "teks_kanon": "A Mongol chronicle says the Kereit invited him to the betrothal feast. It was a trap, but warning reached him, and he escaped.",
+   "teks_tts": "A Mongol chronicle says the Kereit invited him to the betrothal feast. It was a trap, but warning reached him, and he escaped.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-07.mp3",
+   "sha256": "1dc904ffbde4388100a1ad5fe08d6021a4f264daa5235cfdb7111155d2d58a87",
+   "durasi_dtk": 9.781,
+   "onset_dtk": 0.097,
+   "offset_dtk": 9.659,
+   "rms_dbfs": -20.99,
+   "peak_dbfs": -1.04,
+   "kata_kanon": 23,
+   "kata_tts": 23,
+   "pace": 2.351,
+   "laju_naskah": 2.351,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "A",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.326,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 1,
+     "mulai_s": 0.326,
+     "selesai_s": 0.847,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chronicle",
+     "i": 2,
+     "mulai_s": 0.847,
+     "selesai_s": 1.628,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "says",
+     "i": 3,
+     "mulai_s": 1.628,
+     "selesai_s": 1.888,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 4,
+     "mulai_s": 1.888,
+     "selesai_s": 2.148,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kereit",
+     "i": 5,
+     "mulai_s": 2.148,
+     "selesai_s": 2.652,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "invited",
+     "i": 6,
+     "mulai_s": 2.652,
+     "selesai_s": 3.398,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 7,
+     "mulai_s": 3.398,
+     "selesai_s": 3.659,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 3.659,
+     "selesai_s": 3.902,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 9,
+     "mulai_s": 3.902,
+     "selesai_s": 4.162,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "betrothal",
+     "i": 10,
+     "mulai_s": 4.162,
+     "selesai_s": 4.943,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "feast.",
+     "i": 11,
+     "mulai_s": 4.943,
+     "selesai_s": 5.22,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "It",
+     "i": 12,
+     "mulai_s": 5.77,
+     "selesai_s": 5.971,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 13,
+     "mulai_s": 5.971,
+     "selesai_s": 6.185,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 14,
+     "mulai_s": 6.185,
+     "selesai_s": 6.372,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "trap,",
+     "i": 15,
+     "mulai_s": 6.372,
+     "selesai_s": 6.6,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "but",
+     "i": 16,
+     "mulai_s": 6.74,
+     "selesai_s": 7.005,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "warning",
+     "i": 17,
+     "mulai_s": 7.005,
+     "selesai_s": 7.552,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "reached",
+     "i": 18,
+     "mulai_s": 7.552,
+     "selesai_s": 8.082,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him,",
+     "i": 19,
+     "mulai_s": 8.082,
+     "selesai_s": 8.347,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 20,
+     "mulai_s": 8.347,
+     "selesai_s": 8.612,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 21,
+     "mulai_s": 8.612,
+     "selesai_s": 8.86,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "escaped.",
+     "i": 22,
+     "mulai_s": 8.86,
+     "selesai_s": 9.62,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B2-08",
+   "babak": "BABAK I",
+   "teks_kanon": "War followed. After first being beaten and regrouping, in autumn 1203 he destroyed the Kereit in battle. Toghrul fled and was killed, and Senggum fled west, alive.",
+   "teks_tts": "War followed. After first being beaten and regrouping, in autumn 1203 he destroyed the Kereit in battle. Toghrul fled and was killed, and Senggum fled west, alive.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-08.mp3",
+   "sha256": "ca698fbc7943c314fd3f31f50bc5d870cce96c09e4e3517bf3e2b12335fca94f",
+   "durasi_dtk": 13.508,
+   "onset_dtk": 0.062,
+   "offset_dtk": 13.411,
+   "rms_dbfs": -20.91,
+   "peak_dbfs": -1.45,
+   "kata_kanon": 27,
+   "kata_tts": 27,
+   "pace": 1.999,
+   "laju_naskah": 1.999,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "War",
+     "i": 0,
+     "mulai_s": 0.06,
+     "selesai_s": 0.309,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "followed.",
+     "i": 1,
+     "mulai_s": 0.309,
+     "selesai_s": 1.04,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "After",
+     "i": 2,
+     "mulai_s": 1.41,
+     "selesai_s": 1.892,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first",
+     "i": 3,
+     "mulai_s": 1.892,
+     "selesai_s": 2.174,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "being",
+     "i": 4,
+     "mulai_s": 2.174,
+     "selesai_s": 2.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "beaten",
+     "i": 5,
+     "mulai_s": 2.44,
+     "selesai_s": 2.923,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 6,
+     "mulai_s": 2.923,
+     "selesai_s": 3.172,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "regrouping,",
+     "i": 7,
+     "mulai_s": 3.172,
+     "selesai_s": 3.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 8,
+     "mulai_s": 4.37,
+     "selesai_s": 4.593,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "autumn",
+     "i": 9,
+     "mulai_s": 4.593,
+     "selesai_s": 5.053,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1203",
+     "i": 10,
+     "mulai_s": 5.053,
+     "selesai_s": 6.088,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 11,
+     "mulai_s": 6.088,
+     "selesai_s": 6.311,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "destroyed",
+     "i": 12,
+     "mulai_s": 6.311,
+     "selesai_s": 6.803,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 13,
+     "mulai_s": 6.803,
+     "selesai_s": 7.041,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kereit",
+     "i": 14,
+     "mulai_s": 7.041,
+     "selesai_s": 7.501,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 15,
+     "mulai_s": 7.501,
+     "selesai_s": 7.724,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "battle.",
+     "i": 16,
+     "mulai_s": 7.724,
+     "selesai_s": 8.2,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Toghrul",
+     "i": 17,
+     "mulai_s": 8.78,
+     "selesai_s": 9.365,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fled",
+     "i": 18,
+     "mulai_s": 9.365,
+     "selesai_s": 9.667,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 19,
+     "mulai_s": 9.667,
+     "selesai_s": 9.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 20,
+     "mulai_s": 9.95,
+     "selesai_s": 10.233,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "killed,",
+     "i": 21,
+     "mulai_s": 10.233,
+     "selesai_s": 10.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 22,
+     "mulai_s": 11.14,
+     "selesai_s": 11.457,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Senggum",
+     "i": 23,
+     "mulai_s": 11.457,
+     "selesai_s": 12.112,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fled",
+     "i": 24,
+     "mulai_s": 12.112,
+     "selesai_s": 12.45,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "west,",
+     "i": 25,
+     "mulai_s": 12.45,
+     "selesai_s": 12.787,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "alive.",
+     "i": 26,
+     "mulai_s": 12.787,
+     "selesai_s": 13.38,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "B2-09",
+   "babak": "BABAK I",
+   "teks_kanon": "The man he had called father was gone. One great tribe was his, and the steppe had fewer khans.",
+   "teks_tts": "The man he had called father was gone. One great tribe was his, and the steppe had fewer khans.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B2-09.mp3",
+   "sha256": "be2e283dc31c057c184cd3ea0bb6527ffc1894e1f3dde5d82a5fd65feabba082",
+   "durasi_dtk": 7.827,
+   "onset_dtk": 0.111,
+   "offset_dtk": 7.826,
+   "rms_dbfs": -23.27,
+   "peak_dbfs": -3.2,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 2.427,
+   "laju_naskah": 2.427,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.367,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "man",
+     "i": 1,
+     "mulai_s": 0.367,
+     "selesai_s": 0.623,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 2,
+     "mulai_s": 0.623,
+     "selesai_s": 0.863,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 0.863,
+     "selesai_s": 1.12,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 4,
+     "mulai_s": 1.12,
+     "selesai_s": 1.633,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father",
+     "i": 5,
+     "mulai_s": 1.633,
+     "selesai_s": 2.147,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 6,
+     "mulai_s": 2.147,
+     "selesai_s": 2.403,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gone.",
+     "i": 7,
+     "mulai_s": 2.403,
+     "selesai_s": 2.66,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "One",
+     "i": 8,
+     "mulai_s": 3.25,
+     "selesai_s": 3.595,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 9,
+     "mulai_s": 3.595,
+     "selesai_s": 3.989,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tribe",
+     "i": 10,
+     "mulai_s": 3.989,
+     "selesai_s": 4.383,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 11,
+     "mulai_s": 4.383,
+     "selesai_s": 4.752,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his,",
+     "i": 12,
+     "mulai_s": 4.752,
+     "selesai_s": 5.121,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 13,
+     "mulai_s": 5.121,
+     "selesai_s": 5.491,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 14,
+     "mulai_s": 5.491,
+     "selesai_s": 5.86,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe",
+     "i": 15,
+     "mulai_s": 5.86,
+     "selesai_s": 6.278,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 16,
+     "mulai_s": 6.278,
+     "selesai_s": 6.647,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fewer",
+     "i": 17,
+     "mulai_s": 6.647,
+     "selesai_s": 7.362,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khans.",
+     "i": 18,
+     "mulai_s": 7.362,
+     "selesai_s": 7.78,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

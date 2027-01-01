@@ -334,6 +334,15 @@ class Adapter:
                 kode, f"banner {pihak} {field}", ref,
                 held_test=True)
             return path, status
+        if isinstance(ref, str) and "/" in ref \
+                and os.path.basename(ref) in self.assets:
+            # ref path result menunjuk entri manifest bernama basename
+            # sama; status entri itu yang menentukan (Kowalski auto
+            # 2027-01-01, banner Mongol LOCKED Kowalski auto)
+            path, _e, status = self.resolve(
+                kode, f"banner {pihak} {field}",
+                os.path.basename(ref), held_test=True)
+            return path, status
         if isinstance(ref, str) and "/" in ref:
             msg = (f"{kode}: banner {pihak} {field} {ref!r} "
                    "path di luar manifest aset; set banner "

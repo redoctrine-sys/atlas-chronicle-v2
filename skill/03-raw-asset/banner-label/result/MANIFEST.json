@@ -748,23 +748,53 @@
   "size": 441364,
   "sha256": "b12921cc21a51644a9cfc1c14cb695454a3f5a51135829cb1eba7da0fc29e5c3",
   "licence": "Troop+banner base generative (own prompt, twist from Skipper-named Pinterest reference, not copied); CoA from locked coa/shield asset set, stacked by code, never generative. Paradox fan-art credit applies to CoA.",
-  "status": "[UJI 2026-12-27] composite layer1+layer2; variasi sama persis set 20261226, bedanya troop generatif fill; CoA centered margin >=8px dari border bendera.",
-  "source": "~/workspace/your_files/banner-troop-generatif-uji + banner-layer-uji; creator/scripts/banner_layers.py"
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "~/workspace/your_files/banner-troop-generatif-uji + banner-layer-uji; creator/scripts/banner_layers.py",
+  "status_sebelum_kunci_kowalski_auto": "[UJI 2026-12-27] composite layer1+layer2; variasi sama persis set 20261226, bedanya troop generatif fill; CoA centered margin >=8px dari border bendera.",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "20261227-baghdad-banner-label-banner-mongol-swallowtail-layer1-base-alpha-uji-v0.1.0.png",
   "size": 436631,
   "sha256": "4a1629f95cb3e7c022e2d335fee2224409beeeccbecc7472b41fadd8c7b2ceae",
   "licence": "Troop+banner base generative (own prompt, twist from Skipper-named Pinterest reference, not copied); CoA from locked coa/shield asset set, stacked by code, never generative. Paradox fan-art credit applies to CoA.",
-  "status": "[UJI 2026-12-27] layer1 base pasukan+bendera troop generatif fill aksen kecil, alpha bersih; variasi sama persis set 20261226, bedanya troop generatif fill; CoA centered margin >=8px dari border bendera.",
-  "source": "~/workspace/your_files/banner-troop-generatif-uji + banner-layer-uji; creator/scripts/banner_layers.py"
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "~/workspace/your_files/banner-troop-generatif-uji + banner-layer-uji; creator/scripts/banner_layers.py",
+  "status_sebelum_kunci_kowalski_auto": "[UJI 2026-12-27] layer1 base pasukan+bendera troop generatif fill aksen kecil, alpha bersih; variasi sama persis set 20261226, bedanya troop generatif fill; CoA centered margin >=8px dari border bendera.",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  },
  {
   "name": "20261227-baghdad-banner-label-banner-mongol-swallowtail-layer2-coa-alpha-uji-v0.1.0.png",
   "size": 47549,
   "sha256": "52dd7f8b26e1be4cca07e17975940d5a4d749de2e81ab4e84dc79f207a3d6b30",
   "licence": "Troop+banner base generative (own prompt, twist from Skipper-named Pinterest reference, not copied); CoA from locked coa/shield asset set, stacked by code, never generative. Paradox fan-art credit applies to CoA.",
-  "status": "[UJI 2026-12-27] layer2 CoA dari aset CoA terkunci; variasi sama persis set 20261226, bedanya troop generatif fill; CoA centered margin >=8px dari border bendera.",
-  "source": "~/workspace/your_files/banner-troop-generatif-uji + banner-layer-uji; creator/scripts/banner_layers.py"
+  "status": "LOCKED Kowalski auto 2027-01-01 (perintah Skipper 15:14 WIB langsung final; bukan vonis mata Skipper, dapat dibatalkan)",
+  "source": "~/workspace/your_files/banner-troop-generatif-uji + banner-layer-uji; creator/scripts/banner_layers.py",
+  "status_sebelum_kunci_kowalski_auto": "[UJI 2026-12-27] layer2 CoA dari aset CoA terkunci; variasi sama persis set 20261226, bedanya troop generatif fill; CoA centered margin >=8px dari border bendera.",
+  "catatan_kerja": {
+   "siapa": "Kowalski auto (penguncian status; pembuat asal aset tidak diketahui: entri manifest lama tanpa catatan_kerja lengkap)",
+   "tanggal": "2027-01-01",
+   "diminta": "Skipper 2027-01-01 15:14 WIB: \"Status uji? Kita kan langsung mau final?\" langsung FINAL, kunci aset UJI sebagai LOCKED Kowalski auto",
+   "alat": "skrip penguncian Kowalski auto (python, ubah status MANIFEST 03 ter-scope refs plan Konstantinopel)",
+   "cara": "status UJI/TEST diubah LOCKED Kowalski auto, status lama disimpan status_sebelum_kunci_kowalski_auto; bukan vonis mata Skipper, dapat dibatalkan",
+   "versi_repo": "ce2a8f61",
+   "diperiksa": "Kowalski auto: gate shotplan render + cek_model blok; kekurangan tercatat di state/laporan, bukan penahan render atas perintah Skipper"
+  }
  }
 ]

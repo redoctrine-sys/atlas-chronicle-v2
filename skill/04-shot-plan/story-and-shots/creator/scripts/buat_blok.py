@@ -25,7 +25,7 @@ from cek_model_blok import ALASAN_TRANSISI_OTOMATIS  # noqa: E402
 from fakta_kota import tambah_kota  # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument("blok", type=int)
+ap.add_argument("blok", help="nomor blok atau prolog")
 ap.add_argument("--mode", choices=("klip", "uji"), default="klip")
 ap.add_argument("--rencana")
 ap.add_argument("--profil", help="JSON profil episode (result/episode/); bawaan: env ATLAS_PROFIL, lalu Baghdad")
@@ -56,7 +56,8 @@ SK = REPO / "skill"
 RAW = SK / "03-raw-asset"
 ENV = RAW / "environment/result"
 SM = SK / "04-shot-plan/story-and-shots/result/shot-manifest"
-N = a.blok
+PROLOG = str(a.blok).lower() == "prolog"
+N = 0 if PROLOG else int(a.blok)
 KB = M / ("kerja-blok" if a.mode == "klip" else "kerja-uji") / ("B%02d" % N)
 for d in (KB, KB / "rekaman", M / "vo", M / "gambar"):
     d.mkdir(parents=True, exist_ok=True)
@@ -100,9 +101,14 @@ def nomor(h):
     m = re.match(r"(?i)blok\s+(\d+)", h)
     return int(m.group(1)) if m else h.split()[0].lower()
 IDX = [nomor(s["heading"]) for s in segs]
-if N not in IDX:
+if PROLOG:
+    if "prolog" not in IDX:
+        sys.exit("prolog tidak ada di naskah; ada: %s" % IDX)
+    I = IDX.index("prolog")
+elif N not in IDX:
     sys.exit("blok %d tidak ada di naskah; ada: %s" % (N, IDX))
-I = IDX.index(N)
+else:
+    I = IDX.index(N)
 JN = re.compile(r"JN\d+[a-z]*$")
 ids = list(segs[I]["line_ids"])
 if I + 1 < len(segs) and JN.match(ids[-1]):
@@ -178,8 +184,9 @@ if not RP.is_file():
     KURANG.append("RENCANA-VISUAL.json belum ada: %s" % RP)
 if KURANG:
     print("\n".join("KURANG " + k for k in KURANG)); sys.exit(1)
-RENC = json.loads(RP.read_text(encoding="utf-8"))["blok"]
-ENT = RENC.get(str(N)) or RENC.get("%02d" % N)
+_rencana = json.loads(RP.read_text(encoding="utf-8"))
+RENC = _rencana["blok"]
+ENT = _rencana.get("prolog") if PROLOG else (RENC.get(str(N)) or RENC.get("%02d" % N))
 if not ENT:
     print("KURANG rencana visual blok %d belum ada" % N); sys.exit(1)
 def baris_dari(kode):
@@ -822,7 +829,7 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
             washnya.append(pid)
             pemicu_wash[pid] = kata
     if washnya:
-        lama = min(lama, max(2.4, round(durasi - 4.0, 1)))
+        lama = min(lama, max(1.4, round(durasi - 6.2, 1)))  # wash penuh >=2 dtk sesudah settle+hold+reveal (Kowalski auto 2027-01-01)
     teks_l = teks
     lanjut = state.get("peta")
     if lanjut and lanjut[0] == ll:
@@ -830,8 +837,10 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     kota[:] = [x for x in kota if x[0] not in (e.get("tanpa_kota") or [])]
     state["tanpa_kota"] = e.get("tanpa_kota")
     isian = isi_kota(kota, wil, next(x["bbox"] for x in panels if x["span_deg"] == ke), ke, th_wash)
-    labels = [{"kelas": kelas_kota(n), "teks": n, "lonlat": q, "set": "bersama", "gelombang": "regional",
-               "sisi_label": "kiri" if q[0] < ll[0] else "kanan", "bertahan": True} for n, q in kota]
+    # kota disebut VO wajib menang tempat nama: kelas penting
+    # (Kowalski auto 2027-01-01, Jerusalem/Delhi hilang pratinjau)
+    labels = [{"kelas": "kota-penting" if n.lower() in teks.lower() else kelas_kota(n), "teks": n, "lonlat": q, "set": "bersama", "gelombang": "regional",
+               "sisi_label": "kiri" if q[0] <= ll[0] else "kanan", "bertahan": True} for n, q in kota]
     lambang = []
     for t, q in wil:
         lab = {"kelas": "negara", "teks": t, "lonlat": q, "set": "bersama"}
@@ -846,13 +855,22 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
         labels.append(lab)
     pins = []
     jarang = [x for x in kota if x[0] == subjek]
-    for n, q in kota:  # dua kota terlalu dekat di zoom ini tidak bisa sama-sama diberi nama
+    # Kota disebut VO dipertahankan dulu; kota pengisi yang berimpit
+    # (<190px di span tujuan) dengan kota yang sudah dipertahankan
+    # dibuang dari label+pin supaya tidak hilang di frame settle
+    # (Kowalski auto 2027-01-01, koreksi Skipper fail pratinjau).
+    urut_kota = sorted(kota, key=lambda x: 0 if x[0].lower() in teks.lower() else 1)
+    sisa = len(kota)
+    for n, q in urut_kota:
         if n == subjek:
             continue
-        if ke <= 12 and any(abs(q[0] - r[0]) < 0.03 * ke and abs(q[1] - r[1]) < 0.02 * ke for _, r in jarang):
-            tebak("%s: %s tidak digambar, menumpuk dengan %s di zoom ini" % (kode, n, jarang[0][0]))
-        elif n.lower() not in teks.lower() and any(math.hypot(q[0] - r[0], q[1] - r[1]) < 0.0156 * ke for _, r in jarang):
-            tebak("%s: %s tidak digambar, berimpit dengan kota lain (tidak disebut kalimat)" % (kode, n))
+        dekat = any(math.hypot((q[0] - r[0]) * 1920 / ke,
+                               (q[1] - r[1]) * 1920 / ke) < 285
+                    for _, r in jarang)
+        if n.lower() not in teks.lower() and dekat \
+                and sisa > (12 if ke <= 24 else 8):
+            sisa -= 1
+            tebak("%s: %s tidak digambar, berimpit <285px dengan kota lain (tidak disebut kalimat)" % (kode, n))
         else:
             jarang.append((n, q))
     buang = {x[0] for x in kota if x not in jarang}
@@ -861,7 +879,7 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     for n, q in kota:
         uk, tinggi = ("besar", 58) if n == subjek else ("sedang", 30)
         pins.append({"aset_ref": ASET["pin_kota"] % uk, "teks": n, "lonlat": q,
-                     "tinggi": tinggi, "kelas": kelas_kota(n), "set": "bersama", "gelombang": "regional", "bertahan": True})
+                     "tinggi": tinggi, "kelas": "kota-penting" if n.lower() in teks.lower() else kelas_kota(n), "set": "bersama", "gelombang": "regional", "bertahan": True})
     q_s = dict(kota)[subjek] if subjek in dict(kota) else ll
     lokal = {n for n, q in kota if ke <= 24 and n != subjek and n in isian and math.hypot(q[0] - q_s[0], q[1] - q_s[1]) < 3.2}
     for o in labels + pins:
@@ -939,6 +957,8 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
               "dari_km": dari_km, "ke_km": ke_km, "mulai_detik": mulai, "durasi_detik": lama, "selesai_detik": round(mulai + lama, 2)},
         panel=panels, labels=labels, pin=pins,
         data_blok={"subjek_kota": None if tanpa_kota else subjek, "kota_regional": [n for n, q in kota if n != subjek and n not in lokal and di_semua(q)], "kota_lokal": sorted(lokal),
+                   # kota disebut VO menang tempat nama (Kowalski auto 2027-01-01)
+                   "prioritas_label": {n: (-1 if n == subjek else 0) for n, q in kota if n.lower() in teks.lower()},
                    "label_wilayah_wajib": plakat, "label_wilayah_koordinat": {t: q for t, q in wil if t in plakat}, "sungai_wajib": sungai_wajib,
                    "lingkup": "L", "sungai_lebar": True, "wilayah": "v3-" + re.sub(r"\W+", "-", subjek.lower()), "label_alam": True,
                    "sumber_daftar_kota": FP.relative_to(REPO).as_posix(), "jalan_tidak_ada": "sumber jalan belum ada"},
@@ -1147,29 +1167,44 @@ def teks_tile():
 import importlib.util
 sys.path.insert(0, str(RAW / "rel-timeline/creator/scripts"))
 import rel_blok, episode_data  # noqa: E402
-HEAD = {"blok": "B%d" % N, "episode": P["episode"], "episode_id": P["episode_id"], "tahun_episode": P["tahun_episode"]}
+HEAD = {"blok": "PROLOG" if PROLOG else "B%d" % N, "episode": P["episode"], "episode_id": P["episode_id"], "tahun_episode": P["tahun_episode"]}
 if IDX[I - 1] == "prolog":
     tebak("blok sesudah prolog: pembuka Rel Timeline tetap dipakai dengan baris pertama")
 TL = P["rel_timeline"]
-TILE = teks_tile()
-ep, gal = episode_data.cari(HEAD)
-geo = rel_blok.geometri(N, ep)
+if PROLOG:
+    TILE = None; geo = {"tile": [284, 665, 408, 820]}
+else:
+    TILE = teks_tile()
+    ep, gal = episode_data.cari(HEAD)
+    geo = rel_blok.geometri(N, ep)
 lid0 = sisa.pop(0)
 D0 = UNIT[lid0]["durasi_dtk"]
-tetap = [("rel-timeline", 1.3), ("match-zoom-tile-blok", 3.2), ("buka-still-landscape", 1.0), ("still-layar-penuh", 2.0)]
+tetap = ([("rel-thumbnail", 1.0), ("rel-timeline", 0.6),
+          ("match-zoom-tile-prolog", 3.2)] if PROLOG else
+         [("rel-timeline", 1.3), ("match-zoom-tile-blok", 3.2), ("buka-still-landscape", 1.0), ("still-layar-penuh", 2.0)])
 HENING = sum(m_["durasi_dtk"] for m_ in JEDA) if JEDA and not any(m_["jenis"] == "quote" for m_ in JEDA) else 0.0
 # jeda sesudah JN harus utuh: kartu pertama beat berikut mulai 0,3 s, jadi ekor JN >= jeda - 0,25
 NAPAS = 0.0 if any(m_["jenis"] == "quote" for m_ in JEDA) else (UNIT[lid0].get("jeda_sesudah_rancang") or 0.0)  # jeda quote sudah dipegang beat quote
 ADA_QUOTE = any(m_["jenis"] == "quote" for m_ in JEDA)  # kartu quote harus mulai tepat saat VO JN habis (marker hening)
 total = max(math.ceil((1.2 + D0) * 24 - 1e-9) / 24, 7.5) if ADA_QUOTE else max(1.2 + D0 + max(0.6, NAPAS - 0.15), 1.2 + D0 + HENING, 7.5)
-world = round(total - 7.5, 3)
+world = round(total - sum(d for _, d in tetap), 3)
 if world >= 0.4:
     fase = tetap + [("world-non-wash", world)]
 else:
     fase = tetap
-    total = 7.5
-refs = [TL, TILE]
-rb = {"timeline_ref": TL, "tile_ref": TILE, "tile_rect_collage": geo["tile"]}
+    total = sum(d for _, d in tetap)
+if PROLOG:
+    refs = ["gabungan/20270101-konstantinopel-rel-thumbnail-gabungan-cover-v0.1.0.png", TL]
+    rb = {"thumbnail_ref": refs[0], "timeline_ref": TL,
+          "world_ref": P["rel_peta_dunia"],
+          "tile_world_ref": P["rel_peta_dunia"],
+          "world_proyeksi": "mercator", "world_resep": "palet-v4",
+          "tile_prolog": "world-map", "tile_rect_collage": geo["tile"],
+          "map_rect_collage": [284, 707, 408, 777]}
+    refs.append(P["rel_peta_dunia"])
+else:
+    refs = [TL, TILE]
+    rb = {"timeline_ref": TL, "tile_ref": TILE, "tile_rect_collage": geo["tile"]}
 if len(fase) == 5:
     W_REF = P["rel_peta_dunia"]
     refs.append(W_REF)
@@ -1196,12 +1231,19 @@ dur0 = round(sum(d for _, d in fase), 3)
 cards0 = [{"teks": c, "mulai_detik": round(1.2 + s, 3), "selesai_detik": round(min(1.2 + e_, dur0), 3)} for c, s, e_ in kartu_baris(lid0)]
 if 1.2 + D0 > dur0:
     tebak("pembuka: VO %s (%.1f dtk) lebih panjang dari pembuka %.1f" % (lid0, D0, dur0))
-beats.append(dasar("B%d-R" % N, [lid0], T[lid0], "rel", dur0, cards0, peta_jenis="still", aset_ref=refs,
-    urutan_blok=[n for n, _ in fase], rel_blok=rb, furniture=["subtitle", "border"], vo_mulai_detik=1.2,
+beats.append(dasar("P-R" if PROLOG else "B%d-R" % N, [lid0], T[lid0], "rel", dur0, cards0, peta_jenis="still", aset_ref=refs,
+    **({"urutan_prolog": [n for n, _ in fase], "rel_prolog": rb} if PROLOG else
+       {"urutan_blok": [n for n, _ in fase], "rel_blok": rb}),
+    furniture=["subtitle", "border"], vo_mulai_detik=1.2,
     **({"tahun_layar": min(TAHUN_BARIS[lid0])} if TAHUN_BARIS.get(lid0) else {}),
-    inventaris_aset=inventaris(dict({"rel-timeline": pakai(refs[:2], "pembuka blok"), "typography": pakai("subtitle plakat", "subtitle")},
-        **({"environment": pakai(refs[2], "peta dunia pembuka")} if len(refs) > 2 else {}))),
-    catatan="Pembuka blok %d membawa %s." % (N, lid0)))
+    inventaris_aset=inventaris(dict(
+        {"rel-thumbnail": pakai(refs[0], "pembuka prolog"),
+         "rel-timeline": pakai(refs[1], "pembuka prolog"),
+         "environment": pakai(refs[2], "peta dunia pembuka"),
+         "typography": pakai("subtitle plakat", "subtitle")} if PROLOG else
+        {"rel-timeline": pakai(refs[:2], "pembuka blok"), "typography": pakai("subtitle plakat", "subtitle")},
+        **({} if PROLOG else ({"environment": pakai(refs[2], "peta dunia pembuka")} if len(refs) > 2 else {})))),
+    catatan="Pembuka %s membawa %s." % ("prolog" if PROLOG else "blok %d" % N, lid0)))
 if not JN.match(lid0) and lid0 in per:
     tebak("pembuka membawa %s (tidak ada JN sebelumnya); visual rencana baris itu dilewati" % lid0)
 
@@ -1430,12 +1472,12 @@ sha_n = sha(NASKAH)
 if not beats:
     sys.exit("KURANG blok %d: rencana visual tidak menghasilkan satu beat pun" % N)
 beats[0]["peta_jenis"] = beats[min(1, len(beats) - 1)]["peran"]
-vom_repo = SK / "02-voice-over/vo-production/result" / ("%s-%s-vo-production-vo-manifest-v3-blok%02d-v0.1.0.json" % (TGL, P["slug"], N))
+vom_repo = SK / "02-voice-over/vo-production/result" / ("%s-%s-vo-production-vo-manifest-v3-%s-v0.1.0.json" % (TGL, P["slug"], "prolog" if PROLOG else "blok%02d" % N))
 plan = {**HEAD, "fps": 24,
         "jalur_renderer": "render_frame_peta.py", "subtitle_dibakar_di": "07-assembly", "subtitle_terbakar": False, "mode_uji": True,
         "status_kunci": {"mask": "TEST", "banner": "UJI"}, "naskah_sha256": sha_n,
         "vo_manifest": vom_repo.relative_to(REPO).as_posix(), "aset_manifest": ref5["aset_manifest"], "baris_wajib": ids,
-        "rel_checklist": dict(ref5["rel_checklist"], **({"map": "pending", "pending_skipper": True}
+        "rel_checklist": dict(ref5["rel_checklist"], **(P.get("rel_checklist") or {}), **({"map": "pending", "pending_skipper": True}
                                                     if any(x.get("peran") == "rel" and x.get("peta_jenis") in ("still", "data") for x in beats)
                                                     else {"map": "pass"})), "jn_hening": [], "catatan": "UJI v%s, dari RENCANA-VISUAL.json" % P["versi_naskah"], "beats": beats}
 (KB / "tebakan.txt").write_text("\n".join(TEBAK) + "\n", encoding="utf-8")
@@ -1443,7 +1485,7 @@ for t in TEBAK:
     print("TEBAK", t)
 if KURANG:
     print("\n".join("KURANG " + k for k in KURANG)); sys.exit(1)
-out = SM / ("%s-%s-story-and-shots-shot-manifest-v3-blok%02d-v0.1.0.json" % (TGL, P["slug"], N))
+out = SM / ("%s-%s-story-and-shots-shot-manifest-v3-%s-v0.1.0.json" % (TGL, P["slug"], "prolog" if PROLOG else "blok%02d" % N))
 out.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
 # wash: mask dari Cliopatria; pihak yang tidak terlihat di panel dibuang (label tetap), bukan menggagalkan blok
 while any(b.get("mask_ref") for b in beats):

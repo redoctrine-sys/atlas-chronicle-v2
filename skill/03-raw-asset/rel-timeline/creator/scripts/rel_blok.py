@@ -309,7 +309,9 @@ def validasi_rel_blok(beat, header):
     return galat + cek_tanda(rel)
 
 
-TANDA_KELAS = ("negara", "kota-penting", "kota-cerita")
+# kota-tambahan sah: renderer label §1H mewajibkan kelas itu untuk
+# kota peran tambahan (perbaikan Kowalski auto 2027-01-01)
+TANDA_KELAS = ("negara", "kota-penting", "kota-cerita", "kota-tambahan")
 
 
 def cek_tanda(rel):

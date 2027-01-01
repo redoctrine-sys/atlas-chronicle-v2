@@ -1,0 +1,2436 @@
+{
+ "versi_manifest": "1.0",
+ "batch": {
+  "batch_id": "batch-2027-01-01-s88",
+  "tanggal": "2027-01-01",
+  "suara": {
+   "penyedia": "helio",
+   "id": "avocado_v2:MAI_03",
+   "versi": "-"
+  },
+  "speed": 88,
+  "bahasa": "en",
+  "retake_log": []
+ },
+ "bahasa": "en",
+ "folder_vo": "/home/hatch/workspace/recreate-eps1-auto/kerja-alat/kerja-blok/B14/rekaman",
+ "suara": {
+  "penyedia": "helio",
+  "id": "avocado_v2:MAI_03",
+  "versi": "-"
+ },
+ "naskah_sha256": "2f4bf48fffe6dcb249008a0941f07cd000a7b0d4f1e44fa0cad1c1983b5e3bc4",
+ "naskah_status": "KANDIDAT v3 — belum terkunci, menunggu vonis Skipper (2027-01-01)",
+ "jeda_antarunit": {
+  "nilai": null,
+  "asal": "belum ditetapkan — tanpa jeda antarunit"
+ },
+ "napas_dtk": {
+  "nilai": 1.8,
+  "asal": "argumen --napas-dtk"
+ },
+ "hanya_id": [
+  "JN13",
+  "B14-01",
+  "B14-02",
+  "B14-03",
+  "B14-04",
+  "B14-05",
+  "B14-06",
+  "B14-07",
+  "B14-08",
+  "B14-09",
+  "B14-10",
+  "B14-11",
+  "B14-12",
+  "B14-13",
+  "B14-14",
+  "B14-15"
+ ],
+ "target_pace": {
+  "nilai": null,
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "pita": 0.05,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "agregat": {
+  "n_unit": 16,
+  "total_kata_kanon": 244,
+  "total_kata_tts": 244,
+  "total_durasi_dtk": 115.909,
+  "pace_agregat": 2.105,
+  "laju_naskah_agregat": 2.105,
+  "total_jeda_rancang_dtk": 1.8,
+  "total_jeda_antarunit_dtk": 0.0,
+  "estimasi_durasi_film_minimum_dtk": 117.709,
+  "estimasi_wpm_film_batas_atas": 124.4,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ]
+ },
+ "catatan": [
+  "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+  "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+  "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh."
+ ],
+ "unit": [
+  {
+   "id_unit": "u001",
+   "id_baris": "JN13",
+   "babak": "BABAK II",
+   "teks_kanon": "Aibak, once a slave, held northern India. Back in 1204, far northeast, Temujin's fight for the steppe was not finished.",
+   "teks_tts": "Aibak, once a slave, held northern India. Back in 1204, far northeast, Temujin's fight for the steppe was not finished.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "JN13.mp3",
+   "sha256": "19908b2704648078ced5027da35321ff3028773fcb3114cfcbfa96606ece6937",
+   "durasi_dtk": 10.781,
+   "onset_dtk": 0.083,
+   "offset_dtk": 10.623,
+   "rms_dbfs": -20.98,
+   "peak_dbfs": -1.68,
+   "kata_kanon": 20,
+   "kata_tts": 20,
+   "pace": 1.855,
+   "laju_naskah": 1.855,
+   "jeda_sesudah_rancang": 1.8,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": "[NAPAS]",
+   "penanda_jeda_rinci": [
+    {
+     "jenis": "breath",
+     "durasi_dtk": 1.8,
+     "label": "[NAPAS]"
+    }
+   ],
+   "kata_aksen": [],
+   "jeda_jenis": "breath",
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Aibak,",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.732,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 1,
+     "mulai_s": 0.732,
+     "selesai_s": 1.08,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 2,
+     "mulai_s": 1.08,
+     "selesai_s": 1.383,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "slave,",
+     "i": 3,
+     "mulai_s": 1.383,
+     "selesai_s": 1.755,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "held",
+     "i": 4,
+     "mulai_s": 1.755,
+     "selesai_s": 2.126,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "northern",
+     "i": 5,
+     "mulai_s": 2.126,
+     "selesai_s": 2.868,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "India.",
+     "i": 6,
+     "mulai_s": 2.868,
+     "selesai_s": 3.52,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Back",
+     "i": 7,
+     "mulai_s": 4.11,
+     "selesai_s": 4.399,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 8,
+     "mulai_s": 4.399,
+     "selesai_s": 4.652,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204,",
+     "i": 9,
+     "mulai_s": 4.652,
+     "selesai_s": 5.831,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "far",
+     "i": 10,
+     "mulai_s": 5.831,
+     "selesai_s": 6.102,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "northeast,",
+     "i": 11,
+     "mulai_s": 6.102,
+     "selesai_s": 6.68,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin's",
+     "i": 12,
+     "mulai_s": 7.18,
+     "selesai_s": 8.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fight",
+     "i": 13,
+     "mulai_s": 8.0,
+     "selesai_s": 8.316,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 14,
+     "mulai_s": 8.316,
+     "selesai_s": 8.596,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 15,
+     "mulai_s": 8.596,
+     "selesai_s": 8.875,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe",
+     "i": 16,
+     "mulai_s": 8.875,
+     "selesai_s": 9.191,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 17,
+     "mulai_s": 9.191,
+     "selesai_s": 9.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "not",
+     "i": 18,
+     "mulai_s": 9.47,
+     "selesai_s": 9.75,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "finished.",
+     "i": 19,
+     "mulai_s": 9.75,
+     "selesai_s": 10.57,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u002",
+   "id_baris": "B14-01",
+   "babak": "BABAK II",
+   "teks_kanon": "That fight was Temujin's. He had once been a fatherless prisoner in a wooden collar. In 1204 he was still fighting for the steppe.",
+   "teks_tts": "That fight was Temujin's. He had once been a fatherless prisoner in a wooden collar. In 1204 he was still fighting for the steppe.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-01.mp3",
+   "sha256": "d0042b3df53d1abf4af411d8be8e1a4add9d5d0484b12e63655c65f028005db1",
+   "durasi_dtk": 9.645,
+   "onset_dtk": 0.1,
+   "offset_dtk": 9.592,
+   "rms_dbfs": -21.26,
+   "peak_dbfs": -1.3,
+   "kata_kanon": 24,
+   "kata_tts": 24,
+   "pace": 2.488,
+   "laju_naskah": 2.488,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "That",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.432,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fight",
+     "i": 1,
+     "mulai_s": 0.432,
+     "selesai_s": 0.784,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 2,
+     "mulai_s": 0.784,
+     "selesai_s": 1.096,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin's.",
+     "i": 3,
+     "mulai_s": 1.096,
+     "selesai_s": 2.01,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 4,
+     "mulai_s": 2.31,
+     "selesai_s": 2.514,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 5,
+     "mulai_s": 2.514,
+     "selesai_s": 2.732,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 6,
+     "mulai_s": 2.732,
+     "selesai_s": 2.95,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "been",
+     "i": 7,
+     "mulai_s": 2.95,
+     "selesai_s": 3.169,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 8,
+     "mulai_s": 3.169,
+     "selesai_s": 3.358,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fatherless",
+     "i": 9,
+     "mulai_s": 3.358,
+     "selesai_s": 4.027,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "prisoner",
+     "i": 10,
+     "mulai_s": 4.027,
+     "selesai_s": 4.668,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 11,
+     "mulai_s": 4.668,
+     "selesai_s": 4.872,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 12,
+     "mulai_s": 4.872,
+     "selesai_s": 5.061,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "wooden",
+     "i": 13,
+     "mulai_s": 5.061,
+     "selesai_s": 5.484,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collar.",
+     "i": 14,
+     "mulai_s": 5.484,
+     "selesai_s": 5.92,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "In",
+     "i": 15,
+     "mulai_s": 6.5,
+     "selesai_s": 6.709,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1204",
+     "i": 16,
+     "mulai_s": 6.709,
+     "selesai_s": 7.68,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 17,
+     "mulai_s": 7.68,
+     "selesai_s": 7.889,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 18,
+     "mulai_s": 7.889,
+     "selesai_s": 8.112,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "still",
+     "i": 19,
+     "mulai_s": 8.112,
+     "selesai_s": 8.365,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "fighting",
+     "i": 20,
+     "mulai_s": 8.365,
+     "selesai_s": 8.841,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 21,
+     "mulai_s": 8.841,
+     "selesai_s": 9.064,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 22,
+     "mulai_s": 9.064,
+     "selesai_s": 9.287,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe.",
+     "i": 23,
+     "mulai_s": 9.287,
+     "selesai_s": 9.54,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u003",
+   "id_baris": "B14-02",
+   "babak": "BABAK II",
+   "teks_kanon": "He had broken the Kereit, whose khan he once called father. Now the Naiman, a powerful people of the western steppe, stood in his way.",
+   "teks_tts": "He had broken the Kereit, whose khan he once called father. Now the Naiman, a powerful people of the western steppe, stood in his way.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-02.mp3",
+   "sha256": "95c40487effe64d429c95a306402febbe72715a32ba2bfa3b97f693de525d035",
+   "durasi_dtk": 9.463,
+   "onset_dtk": 0.073,
+   "offset_dtk": 9.365,
+   "rms_dbfs": -21.08,
+   "peak_dbfs": -0.98,
+   "kata_kanon": 25,
+   "kata_tts": 25,
+   "pace": 2.642,
+   "laju_naskah": 2.642,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "He",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.313,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 1,
+     "mulai_s": 0.313,
+     "selesai_s": 0.552,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "broken",
+     "i": 2,
+     "mulai_s": 0.552,
+     "selesai_s": 1.031,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 3,
+     "mulai_s": 1.031,
+     "selesai_s": 1.27,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kereit,",
+     "i": 4,
+     "mulai_s": 1.27,
+     "selesai_s": 1.732,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "whose",
+     "i": 5,
+     "mulai_s": 1.732,
+     "selesai_s": 1.987,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khan",
+     "i": 6,
+     "mulai_s": 1.987,
+     "selesai_s": 2.241,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 7,
+     "mulai_s": 2.241,
+     "selesai_s": 2.465,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 8,
+     "mulai_s": 2.465,
+     "selesai_s": 2.704,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 9,
+     "mulai_s": 2.704,
+     "selesai_s": 3.182,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "father.",
+     "i": 10,
+     "mulai_s": 3.182,
+     "selesai_s": 3.66,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Now",
+     "i": 11,
+     "mulai_s": 4.23,
+     "selesai_s": 4.538,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 12,
+     "mulai_s": 4.538,
+     "selesai_s": 4.845,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Naiman,",
+     "i": 13,
+     "mulai_s": 4.845,
+     "selesai_s": 5.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 14,
+     "mulai_s": 5.56,
+     "selesai_s": 5.7,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "powerful",
+     "i": 15,
+     "mulai_s": 5.82,
+     "selesai_s": 6.51,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "people",
+     "i": 16,
+     "mulai_s": 6.51,
+     "selesai_s": 6.964,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 17,
+     "mulai_s": 6.964,
+     "selesai_s": 7.184,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 18,
+     "mulai_s": 7.184,
+     "selesai_s": 7.419,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "western",
+     "i": 19,
+     "mulai_s": 7.419,
+     "selesai_s": 7.904,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe,",
+     "i": 20,
+     "mulai_s": 7.904,
+     "selesai_s": 8.17,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "stood",
+     "i": 21,
+     "mulai_s": 8.38,
+     "selesai_s": 8.634,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 22,
+     "mulai_s": 8.634,
+     "selesai_s": 8.858,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 23,
+     "mulai_s": 8.858,
+     "selesai_s": 9.097,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "way.",
+     "i": 24,
+     "mulai_s": 9.097,
+     "selesai_s": 9.32,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u004",
+   "id_baris": "B14-03",
+   "babak": "BABAK II",
+   "teks_kanon": "Their khan gathered Temujin's enemies against him. With them rode a man he once called brother.",
+   "teks_tts": "Their khan gathered Temujin's enemies against him. With them rode a man he once called brother.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-03.mp3",
+   "sha256": "fbe0d5d8480841a89db97c5603f1cde3fd014bf86eb40c1ac2bd74b86a3cdf54",
+   "durasi_dtk": 6.918,
+   "onset_dtk": 0.082,
+   "offset_dtk": 6.833,
+   "rms_dbfs": -20.83,
+   "peak_dbfs": -0.86,
+   "kata_kanon": 16,
+   "kata_tts": 16,
+   "pace": 2.313,
+   "laju_naskah": 2.313,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Their",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.341,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khan",
+     "i": 1,
+     "mulai_s": 0.341,
+     "selesai_s": 0.602,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gathered",
+     "i": 2,
+     "mulai_s": 0.602,
+     "selesai_s": 1.32,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin's",
+     "i": 3,
+     "mulai_s": 1.32,
+     "selesai_s": 2.039,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "enemies",
+     "i": 4,
+     "mulai_s": 2.039,
+     "selesai_s": 2.725,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "against",
+     "i": 5,
+     "mulai_s": 2.725,
+     "selesai_s": 3.215,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him.",
+     "i": 6,
+     "mulai_s": 3.215,
+     "selesai_s": 3.46,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "With",
+     "i": 7,
+     "mulai_s": 4.05,
+     "selesai_s": 4.297,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "them",
+     "i": 8,
+     "mulai_s": 4.297,
+     "selesai_s": 4.544,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rode",
+     "i": 9,
+     "mulai_s": 4.544,
+     "selesai_s": 4.775,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 10,
+     "mulai_s": 4.775,
+     "selesai_s": 4.977,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "man",
+     "i": 11,
+     "mulai_s": 4.977,
+     "selesai_s": 5.208,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "he",
+     "i": 12,
+     "mulai_s": 5.208,
+     "selesai_s": 5.425,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once",
+     "i": 13,
+     "mulai_s": 5.425,
+     "selesai_s": 5.657,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "called",
+     "i": 14,
+     "mulai_s": 5.657,
+     "selesai_s": 6.12,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother.",
+     "i": 15,
+     "mulai_s": 6.26,
+     "selesai_s": 6.79,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u005",
+   "id_baris": "B14-04",
+   "babak": "BABAK II",
+   "teks_kanon": "The khan, Tayang, had planned to strike first. Alaqush, chief of the Ongud, warned Temujin. Temujin marched to meet him.",
+   "teks_tts": "The khan, Tayang, had planned to strike first. Alaqush, chief of the Ongud, warned Temujin. Temujin marched to meet him.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-04.mp3",
+   "sha256": "3abaa7d40263eacfc5ae5caca9f22d0e97a84d5e3e2b9972f9e0220812ff774e",
+   "durasi_dtk": 9.827,
+   "onset_dtk": 0.088,
+   "offset_dtk": 9.714,
+   "rms_dbfs": -21.03,
+   "peak_dbfs": -1.11,
+   "kata_kanon": 20,
+   "kata_tts": 20,
+   "pace": 2.035,
+   "laju_naskah": 2.035,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.08,
+     "selesai_s": 0.404,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khan,",
+     "i": 1,
+     "mulai_s": 0.404,
+     "selesai_s": 0.75,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tayang,",
+     "i": 2,
+     "mulai_s": 0.92,
+     "selesai_s": 1.272,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 3,
+     "mulai_s": 1.272,
+     "selesai_s": 1.602,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "planned",
+     "i": 4,
+     "mulai_s": 1.602,
+     "selesai_s": 2.284,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 5,
+     "mulai_s": 2.284,
+     "selesai_s": 2.593,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "strike",
+     "i": 6,
+     "mulai_s": 2.593,
+     "selesai_s": 2.967,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "first.",
+     "i": 7,
+     "mulai_s": 2.967,
+     "selesai_s": 3.34,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Alaqush,",
+     "i": 8,
+     "mulai_s": 3.96,
+     "selesai_s": 4.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chief",
+     "i": 9,
+     "mulai_s": 4.99,
+     "selesai_s": 5.23,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 10,
+     "mulai_s": 5.23,
+     "selesai_s": 5.44,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 11,
+     "mulai_s": 5.44,
+     "selesai_s": 5.665,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Ongud,",
+     "i": 12,
+     "mulai_s": 5.665,
+     "selesai_s": 6.1,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "warned",
+     "i": 13,
+     "mulai_s": 6.39,
+     "selesai_s": 6.829,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin.",
+     "i": 14,
+     "mulai_s": 6.829,
+     "selesai_s": 7.46,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin",
+     "i": 15,
+     "mulai_s": 7.96,
+     "selesai_s": 8.565,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "marched",
+     "i": 16,
+     "mulai_s": 8.565,
+     "selesai_s": 9.001,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 17,
+     "mulai_s": 9.001,
+     "selesai_s": 9.198,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "meet",
+     "i": 18,
+     "mulai_s": 9.198,
+     "selesai_s": 9.409,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him.",
+     "i": 19,
+     "mulai_s": 9.409,
+     "selesai_s": 9.62,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u006",
+   "id_baris": "B14-05",
+   "babak": "BABAK II",
+   "teks_kanon": "At Chakirmaut, Temujin destroyed their army. Tayang was killed.",
+   "teks_tts": "At Chakirmaut, Temujin destroyed their army. Tayang was killed.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-05.mp3",
+   "sha256": "14dd27dbae14c919531803ae8ea777dfbdc7e1eb8fc8aeffb563ddaf5eaae808",
+   "durasi_dtk": 5.145,
+   "onset_dtk": 0.069,
+   "offset_dtk": 5.029,
+   "rms_dbfs": -20.44,
+   "peak_dbfs": -2.16,
+   "kata_kanon": 9,
+   "kata_tts": 9,
+   "pace": 1.749,
+   "laju_naskah": 1.749,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "At",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.366,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Chakirmaut,",
+     "i": 1,
+     "mulai_s": 0.366,
+     "selesai_s": 1.25,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin",
+     "i": 2,
+     "mulai_s": 1.49,
+     "selesai_s": 2.212,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "destroyed",
+     "i": 3,
+     "mulai_s": 2.212,
+     "selesai_s": 2.732,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 4,
+     "mulai_s": 2.732,
+     "selesai_s": 3.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "army.",
+     "i": 5,
+     "mulai_s": 3.0,
+     "selesai_s": 3.47,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Tayang",
+     "i": 6,
+     "mulai_s": 3.87,
+     "selesai_s": 4.163,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 7,
+     "mulai_s": 4.163,
+     "selesai_s": 4.439,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "killed.",
+     "i": 8,
+     "mulai_s": 4.439,
+     "selesai_s": 4.99,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u007",
+   "id_baris": "B14-06",
+   "babak": "BABAK II",
+   "teks_kanon": "The dead khan's son Kuchlug escaped west. Remember Kuchlug.",
+   "teks_tts": "The dead khan's son Kuchlug escaped west. Remember Kuchlug.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-06.mp3",
+   "sha256": "89caea72f254cad9bed68173a5a6d7b31df3f523d1bc7e6fdf8768cb90cde94c",
+   "durasi_dtk": 5.099,
+   "onset_dtk": 0.079,
+   "offset_dtk": 5.027,
+   "rms_dbfs": -19.6,
+   "peak_dbfs": -1.09,
+   "kata_kanon": 9,
+   "kata_tts": 9,
+   "pace": 1.765,
+   "laju_naskah": 1.765,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.12,
+     "selesai_s": 0.457,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "dead",
+     "i": 1,
+     "mulai_s": 0.457,
+     "selesai_s": 0.793,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "khan's",
+     "i": 2,
+     "mulai_s": 0.793,
+     "selesai_s": 1.174,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "son",
+     "i": 3,
+     "mulai_s": 1.174,
+     "selesai_s": 1.51,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kuchlug",
+     "i": 4,
+     "mulai_s": 1.51,
+     "selesai_s": 2.206,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "escaped",
+     "i": 5,
+     "mulai_s": 2.206,
+     "selesai_s": 3.171,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "west.",
+     "i": 6,
+     "mulai_s": 3.171,
+     "selesai_s": 3.53,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Remember",
+     "i": 7,
+     "mulai_s": 3.86,
+     "selesai_s": 4.32,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kuchlug.",
+     "i": 8,
+     "mulai_s": 4.44,
+     "selesai_s": 5.0,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u008",
+   "id_baris": "B14-07",
+   "babak": "BABAK II",
+   "teks_kanon": "The sworn brother escaped too.",
+   "teks_tts": "The sworn brother escaped too.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-07.mp3",
+   "sha256": "3019009b8b06721350684de2b0ece8ce219945010a0287b4348e5895fcbd62d9",
+   "durasi_dtk": 3.009,
+   "onset_dtk": 0.09,
+   "offset_dtk": 2.914,
+   "rms_dbfs": -20.32,
+   "peak_dbfs": -2.32,
+   "kata_kanon": 5,
+   "kata_tts": 5,
+   "pace": 1.662,
+   "laju_naskah": 1.662,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.438,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sworn",
+     "i": 1,
+     "mulai_s": 0.438,
+     "selesai_s": 0.83,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother",
+     "i": 2,
+     "mulai_s": 0.83,
+     "selesai_s": 1.548,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "escaped",
+     "i": 3,
+     "mulai_s": 1.548,
+     "selesai_s": 2.545,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "too.",
+     "i": 4,
+     "mulai_s": 2.545,
+     "selesai_s": 2.87,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u009",
+   "id_baris": "B14-08",
+   "babak": "BABAK II",
+   "teks_kanon": "His name was Jamukha. They had sworn brotherhood once, then become rivals for the steppe.",
+   "teks_tts": "His name was Jamukha. They had sworn brotherhood once, then become rivals for the steppe.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-08.mp3",
+   "sha256": "f41718000ec7ac421f93d52daefdc4feadb1964adbbba17a334e8d7c3ea6ed39",
+   "durasi_dtk": 6.918,
+   "onset_dtk": 0.091,
+   "offset_dtk": 6.803,
+   "rms_dbfs": -22.13,
+   "peak_dbfs": -3.18,
+   "kata_kanon": 15,
+   "kata_tts": 15,
+   "pace": 2.168,
+   "laju_naskah": 2.168,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "His",
+     "i": 0,
+     "mulai_s": 0.11,
+     "selesai_s": 0.345,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "name",
+     "i": 1,
+     "mulai_s": 0.345,
+     "selesai_s": 0.58,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 2,
+     "mulai_s": 0.58,
+     "selesai_s": 0.815,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jamukha.",
+     "i": 3,
+     "mulai_s": 0.815,
+     "selesai_s": 1.49,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "They",
+     "i": 4,
+     "mulai_s": 2.13,
+     "selesai_s": 2.431,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 5,
+     "mulai_s": 2.431,
+     "selesai_s": 2.732,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "sworn",
+     "i": 6,
+     "mulai_s": 2.732,
+     "selesai_s": 3.072,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brotherhood",
+     "i": 7,
+     "mulai_s": 3.072,
+     "selesai_s": 3.994,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "once,",
+     "i": 8,
+     "mulai_s": 3.994,
+     "selesai_s": 4.294,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "then",
+     "i": 9,
+     "mulai_s": 4.294,
+     "selesai_s": 4.615,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "become",
+     "i": 10,
+     "mulai_s": 4.615,
+     "selesai_s": 5.197,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rivals",
+     "i": 11,
+     "mulai_s": 5.197,
+     "selesai_s": 5.798,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 12,
+     "mulai_s": 5.798,
+     "selesai_s": 6.099,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 13,
+     "mulai_s": 6.099,
+     "selesai_s": 6.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe.",
+     "i": 14,
+     "mulai_s": 6.4,
+     "selesai_s": 6.74,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u010",
+   "id_baris": "B14-09",
+   "babak": "BABAK II",
+   "teks_kanon": "His own followers seized Jamukha and delivered him to Temujin.",
+   "teks_tts": "His own followers seized Jamukha and delivered him to Temujin.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-09.mp3",
+   "sha256": "d8fbc9d22477a5171d0d03bf101203f19171b89476020c2bc5b9e18d1613856a",
+   "durasi_dtk": 5.008,
+   "onset_dtk": 0.1,
+   "offset_dtk": 4.908,
+   "rms_dbfs": -22.02,
+   "peak_dbfs": -3.69,
+   "kata_kanon": 10,
+   "kata_tts": 10,
+   "pace": 1.997,
+   "laju_naskah": 1.997,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "His",
+     "i": 0,
+     "mulai_s": 0.12,
+     "selesai_s": 0.366,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "own",
+     "i": 1,
+     "mulai_s": 0.366,
+     "selesai_s": 0.611,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "followers",
+     "i": 2,
+     "mulai_s": 0.611,
+     "selesai_s": 1.349,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "seized",
+     "i": 3,
+     "mulai_s": 1.349,
+     "selesai_s": 1.824,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jamukha",
+     "i": 4,
+     "mulai_s": 1.824,
+     "selesai_s": 2.529,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 5,
+     "mulai_s": 2.529,
+     "selesai_s": 2.775,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "delivered",
+     "i": 6,
+     "mulai_s": 2.775,
+     "selesai_s": 3.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "him",
+     "i": 7,
+     "mulai_s": 3.71,
+     "selesai_s": 3.955,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 3.955,
+     "selesai_s": 4.185,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin.",
+     "i": 9,
+     "mulai_s": 4.185,
+     "selesai_s": 4.89,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u011",
+   "id_baris": "B14-10",
+   "babak": "BABAK II",
+   "teks_kanon": "Temujin executed the men for betraying their master. He offered his old brother friendship again.",
+   "teks_tts": "Temujin executed the men for betraying their master. He offered his old brother friendship again.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-10.mp3",
+   "sha256": "26c123bddef4947e2d4383a8ea59d11c92fe2f78f8ca97fecc760069cd9c19c2",
+   "durasi_dtk": 6.781,
+   "onset_dtk": 0.095,
+   "offset_dtk": 6.653,
+   "rms_dbfs": -22.01,
+   "peak_dbfs": -1.31,
+   "kata_kanon": 15,
+   "kata_tts": 15,
+   "pace": 2.212,
+   "laju_naskah": 2.212,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Temujin",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "executed",
+     "i": 1,
+     "mulai_s": 0.93,
+     "selesai_s": 1.825,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.825,
+     "selesai_s": 2.064,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "men",
+     "i": 3,
+     "mulai_s": 2.064,
+     "selesai_s": 2.303,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "for",
+     "i": 4,
+     "mulai_s": 2.303,
+     "selesai_s": 2.542,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "betraying",
+     "i": 5,
+     "mulai_s": 2.542,
+     "selesai_s": 3.037,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "their",
+     "i": 6,
+     "mulai_s": 3.037,
+     "selesai_s": 3.291,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "master.",
+     "i": 7,
+     "mulai_s": 3.291,
+     "selesai_s": 3.77,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "He",
+     "i": 8,
+     "mulai_s": 4.36,
+     "selesai_s": 4.537,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "offered",
+     "i": 9,
+     "mulai_s": 4.537,
+     "selesai_s": 5.08,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "his",
+     "i": 10,
+     "mulai_s": 5.08,
+     "selesai_s": 5.27,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "old",
+     "i": 11,
+     "mulai_s": 5.27,
+     "selesai_s": 5.459,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother",
+     "i": 12,
+     "mulai_s": 5.459,
+     "selesai_s": 5.85,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "friendship",
+     "i": 13,
+     "mulai_s": 5.85,
+     "selesai_s": 6.266,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "again.",
+     "i": 14,
+     "mulai_s": 6.266,
+     "selesai_s": 6.62,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u012",
+   "id_baris": "B14-11",
+   "babak": "BABAK II",
+   "teks_kanon": "The Mongols' chronicle says Jamukha refused and asked to die without spilled blood, and Temujin granted it. Rashid al-Din tells it differently: Jamukha was dismembered.",
+   "teks_tts": "The Mongols' chronicle says Jamukha refused and asked to die without spilled blood, and Temujin granted it. Rashid al-Din tells it differently: Jamukha was dismembered.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-11.mp3",
+   "sha256": "dc928daefb7f1e5edf7a8871f94a1e668a618fba7d95afa773f93274df860b96",
+   "durasi_dtk": 13.008,
+   "onset_dtk": 0.085,
+   "offset_dtk": 12.901,
+   "rms_dbfs": -21.66,
+   "peak_dbfs": -1.02,
+   "kata_kanon": 25,
+   "kata_tts": 25,
+   "pace": 1.922,
+   "laju_naskah": 1.922,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.356,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongols'",
+     "i": 1,
+     "mulai_s": 0.356,
+     "selesai_s": 0.904,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "chronicle",
+     "i": 2,
+     "mulai_s": 0.904,
+     "selesai_s": 1.701,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "says",
+     "i": 3,
+     "mulai_s": 1.701,
+     "selesai_s": 1.967,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jamukha",
+     "i": 4,
+     "mulai_s": 1.967,
+     "selesai_s": 2.729,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "refused",
+     "i": 5,
+     "mulai_s": 2.729,
+     "selesai_s": 3.491,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 6,
+     "mulai_s": 3.491,
+     "selesai_s": 3.757,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "asked",
+     "i": 7,
+     "mulai_s": 3.757,
+     "selesai_s": 4.271,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "to",
+     "i": 8,
+     "mulai_s": 4.271,
+     "selesai_s": 4.519,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "die",
+     "i": 9,
+     "mulai_s": 4.519,
+     "selesai_s": 4.767,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "without",
+     "i": 10,
+     "mulai_s": 4.767,
+     "selesai_s": 5.298,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "spilled",
+     "i": 11,
+     "mulai_s": 5.298,
+     "selesai_s": 5.847,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "blood,",
+     "i": 12,
+     "mulai_s": 5.847,
+     "selesai_s": 6.13,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 13,
+     "mulai_s": 6.55,
+     "selesai_s": 6.752,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin",
+     "i": 14,
+     "mulai_s": 6.752,
+     "selesai_s": 7.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "granted",
+     "i": 15,
+     "mulai_s": 7.333,
+     "selesai_s": 7.751,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it.",
+     "i": 16,
+     "mulai_s": 7.751,
+     "selesai_s": 7.94,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Rashid",
+     "i": 17,
+     "mulai_s": 8.59,
+     "selesai_s": 9.017,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "al-Din",
+     "i": 18,
+     "mulai_s": 9.017,
+     "selesai_s": 9.43,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "tells",
+     "i": 19,
+     "mulai_s": 9.43,
+     "selesai_s": 9.671,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "it",
+     "i": 20,
+     "mulai_s": 9.671,
+     "selesai_s": 9.87,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "differently:",
+     "i": 21,
+     "mulai_s": 9.87,
+     "selesai_s": 10.71,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Jamukha",
+     "i": 22,
+     "mulai_s": 11.05,
+     "selesai_s": 11.708,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 23,
+     "mulai_s": 11.708,
+     "selesai_s": 11.938,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "dismembered.",
+     "i": 24,
+     "mulai_s": 11.938,
+     "selesai_s": 12.84,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u013",
+   "id_baris": "B14-12",
+   "babak": "BABAK II",
+   "teks_kanon": "Tatars, Kereit, and Naiman were beaten. The brother turned rival was dead.",
+   "teks_tts": "Tatars, Kereit, and Naiman were beaten. The brother turned rival was dead.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-12.mp3",
+   "sha256": "a01a7d724052d831386e8832716ad90ec483a258d75dcfe39e67d0d1056a587d",
+   "durasi_dtk": 6.554,
+   "onset_dtk": 0.089,
+   "offset_dtk": 6.479,
+   "rms_dbfs": -19.78,
+   "peak_dbfs": -1.06,
+   "kata_kanon": 12,
+   "kata_tts": 12,
+   "pace": 1.831,
+   "laju_naskah": 1.831,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "Tatars,",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.739,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Kereit,",
+     "i": 1,
+     "mulai_s": 0.739,
+     "selesai_s": 1.366,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "and",
+     "i": 2,
+     "mulai_s": 1.366,
+     "selesai_s": 1.691,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Naiman",
+     "i": 3,
+     "mulai_s": 1.691,
+     "selesai_s": 2.318,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "were",
+     "i": 4,
+     "mulai_s": 2.318,
+     "selesai_s": 2.642,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "beaten.",
+     "i": 5,
+     "mulai_s": 2.642,
+     "selesai_s": 3.27,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 6,
+     "mulai_s": 3.91,
+     "selesai_s": 4.189,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "brother",
+     "i": 7,
+     "mulai_s": 4.189,
+     "selesai_s": 4.765,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "turned",
+     "i": 8,
+     "mulai_s": 4.765,
+     "selesai_s": 5.323,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "rival",
+     "i": 9,
+     "mulai_s": 5.323,
+     "selesai_s": 5.862,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 10,
+     "mulai_s": 5.862,
+     "selesai_s": 6.141,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "dead.",
+     "i": 11,
+     "mulai_s": 6.141,
+     "selesai_s": 6.42,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u014",
+   "id_baris": "B14-13",
+   "babak": "BABAK II",
+   "teks_kanon": "In 1206, the Mongol clans met at the source of the Onon river in a great assembly, a kurultai.",
+   "teks_tts": "In 1206, the Mongol clans met at the source of the Onon river in a great assembly, a kurultai.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-13.mp3",
+   "sha256": "13a7c91aa359349bcf1f176705d165aa33384d3315a80b6a3c155b428cb13fcd",
+   "durasi_dtk": 8.145,
+   "onset_dtk": 0.089,
+   "offset_dtk": 8.035,
+   "rms_dbfs": -22.22,
+   "peak_dbfs": -1.22,
+   "kata_kanon": 19,
+   "kata_tts": 19,
+   "pace": 2.333,
+   "laju_naskah": 2.333,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "In",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.338,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "1206,",
+     "i": 1,
+     "mulai_s": 0.338,
+     "selesai_s": 1.489,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 2,
+     "mulai_s": 1.489,
+     "selesai_s": 1.754,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Mongol",
+     "i": 3,
+     "mulai_s": 1.754,
+     "selesai_s": 2.284,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "clans",
+     "i": 4,
+     "mulai_s": 2.284,
+     "selesai_s": 2.583,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "met",
+     "i": 5,
+     "mulai_s": 2.583,
+     "selesai_s": 2.848,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "at",
+     "i": 6,
+     "mulai_s": 2.848,
+     "selesai_s": 3.096,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 7,
+     "mulai_s": 3.096,
+     "selesai_s": 3.36,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "source",
+     "i": 8,
+     "mulai_s": 3.36,
+     "selesai_s": 3.643,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "of",
+     "i": 9,
+     "mulai_s": 3.643,
+     "selesai_s": 3.89,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "the",
+     "i": 10,
+     "mulai_s": 3.89,
+     "selesai_s": 4.155,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Onon",
+     "i": 11,
+     "mulai_s": 4.155,
+     "selesai_s": 4.65,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "river",
+     "i": 12,
+     "mulai_s": 4.65,
+     "selesai_s": 5.163,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "in",
+     "i": 13,
+     "mulai_s": 5.163,
+     "selesai_s": 5.41,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 14,
+     "mulai_s": 5.41,
+     "selesai_s": 5.641,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "great",
+     "i": 15,
+     "mulai_s": 5.641,
+     "selesai_s": 5.923,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "assembly,",
+     "i": 16,
+     "mulai_s": 5.923,
+     "selesai_s": 6.7,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 17,
+     "mulai_s": 6.92,
+     "selesai_s": 7.171,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "kurultai.",
+     "i": 18,
+     "mulai_s": 7.171,
+     "selesai_s": 8.0,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u015",
+   "id_baris": "B14-14",
+   "babak": "BABAK II",
+   "teks_kanon": "There they proclaimed Temujin under a new title: Genghis Khan.",
+   "teks_tts": "There they proclaimed Temujin under a new title: Genghis Khan.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-14.mp3",
+   "sha256": "a447339f9475f03e279ec1e8c2bee04a2675f2882f94ee598c3a316c3d26390a",
+   "durasi_dtk": 5.19,
+   "onset_dtk": 0.104,
+   "offset_dtk": 5.101,
+   "rms_dbfs": -20.94,
+   "peak_dbfs": -2.93,
+   "kata_kanon": 10,
+   "kata_tts": 10,
+   "pace": 1.927,
+   "laju_naskah": 1.927,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "There",
+     "i": 0,
+     "mulai_s": 0.1,
+     "selesai_s": 0.368,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "they",
+     "i": 1,
+     "mulai_s": 0.368,
+     "selesai_s": 0.62,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "proclaimed",
+     "i": 2,
+     "mulai_s": 0.62,
+     "selesai_s": 1.374,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Temujin",
+     "i": 3,
+     "mulai_s": 1.374,
+     "selesai_s": 2.096,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "under",
+     "i": 4,
+     "mulai_s": 2.096,
+     "selesai_s": 2.583,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "a",
+     "i": 5,
+     "mulai_s": 2.583,
+     "selesai_s": 2.802,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "new",
+     "i": 6,
+     "mulai_s": 2.802,
+     "selesai_s": 3.053,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "title:",
+     "i": 7,
+     "mulai_s": 3.053,
+     "selesai_s": 3.54,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Genghis",
+     "i": 8,
+     "mulai_s": 3.86,
+     "selesai_s": 4.652,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "Khan.",
+     "i": 9,
+     "mulai_s": 4.652,
+     "selesai_s": 5.06,
+     "ts_sumber": "estimated"
+    }
+   ]
+  },
+  {
+   "id_unit": "u016",
+   "id_baris": "B14-15",
+   "babak": "BABAK II",
+   "teks_kanon": "The collar was long gone. The steppe had one ruler.",
+   "teks_tts": "The collar was long gone. The steppe had one ruler.",
+   "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+   },
+   "param": {
+    "speed": 88,
+    "pitch": null,
+    "gaya": null
+   },
+   "batch_id": "batch-2027-01-01-s88",
+   "take": 1,
+   "berkas": "B14-15.mp3",
+   "sha256": "becb07de3068cb821133ab8f03c937c102ba63c0998b502fa321c355becc5f59",
+   "durasi_dtk": 4.418,
+   "onset_dtk": 0.085,
+   "offset_dtk": 4.316,
+   "rms_dbfs": -21.66,
+   "peak_dbfs": -2.19,
+   "kata_kanon": 10,
+   "kata_tts": 10,
+   "pace": 2.263,
+   "laju_naskah": 2.263,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_antarunit_dtk": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "penanda_jeda": null,
+   "penanda_jeda_rinci": [],
+   "kata_aksen": [],
+   "jeda_jenis": null,
+   "jeda_fungsi": null,
+   "kata_ts": [
+    {
+     "kata": "The",
+     "i": 0,
+     "mulai_s": 0.09,
+     "selesai_s": 0.395,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "collar",
+     "i": 1,
+     "mulai_s": 0.395,
+     "selesai_s": 1.005,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "was",
+     "i": 2,
+     "mulai_s": 1.005,
+     "selesai_s": 1.31,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "long",
+     "i": 3,
+     "mulai_s": 1.31,
+     "selesai_s": 1.635,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "gone.",
+     "i": 4,
+     "mulai_s": 1.635,
+     "selesai_s": 1.94,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "The",
+     "i": 5,
+     "mulai_s": 2.24,
+     "selesai_s": 2.58,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "steppe",
+     "i": 6,
+     "mulai_s": 2.58,
+     "selesai_s": 2.964,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "had",
+     "i": 7,
+     "mulai_s": 2.964,
+     "selesai_s": 3.304,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "one",
+     "i": 8,
+     "mulai_s": 3.304,
+     "selesai_s": 3.622,
+     "ts_sumber": "estimated"
+    },
+    {
+     "kata": "ruler.",
+     "i": 9,
+     "mulai_s": 3.622,
+     "selesai_s": 4.28,
+     "ts_sumber": "estimated"
+    }
+   ]
+  }
+ ]
+}

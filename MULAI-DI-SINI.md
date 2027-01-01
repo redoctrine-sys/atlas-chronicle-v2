@@ -529,6 +529,21 @@ menirunya.
 Contoh alat dan rencana dari episode 2:
 `reference/alat-contoh-episode-02/`.
 
+## Mesin lama
+
+Sebagian skrip lama (peta dunia 1258, prolog, rel fullscreen) meminta mesin
+yang tidak ada di repo ini. Letaknya (jawaban Skipper 2027-01-01):
+
+- Repo `redoctrine-sys/atlas-chronicle` (repo sebelumnya; dicek pada komit
+  `6268ab1`): `engines/atlas-chronicle-1204/`, `engines/atlas-chronicle-1258/`,
+  `engines/rel-fullscreen-engine/`.
+- Mesin lokal Muse: ruang kerja lama, termasuk
+  `~/workspace/engine-lanjut-20261218/`.
+
+Skrip di repo ini mencari `engines/atlas-chronicle-1204/` di bawah
+`skill/03-raw-asset/`: salin folder itu ke sana di salinan kerja, jangan
+dikomit. Belum pernah diuji dari salinan baru.
+
 ## Episode baru: profil episode
 
 `buat_blok.py` membaca data episode dari satu berkas profil

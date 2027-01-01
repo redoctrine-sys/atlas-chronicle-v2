@@ -147,6 +147,18 @@ def cek_perintah_skipper(path, episode):
             "sha256": sha256_file(p), "file": str(p)}
 
 
+def nama_keluaran(nama, kind, cakupan):
+    """Nama video: _UJI / _ANIMATIC untuk non-FINAL, _BLOK untuk FINAL
+    blok (satu-satunya yang diterima 05 kunci_blok.py)."""
+    if kind != "FINAL":
+        akhiran = "_UJI" if cakupan == "klip-uji" else "_ANIMATIC"
+    elif cakupan == "blok":
+        akhiran, nama = "_BLOK", re.sub(r"\.mp4$", "", nama, flags=re.I)
+    else:
+        return nama
+    return nama if nama.endswith(akhiran) else nama + akhiran
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True,
@@ -199,6 +211,17 @@ def main(argv=None):
         print("FAIL --wajib-final tapi output.kind ANIMATIC")
         return 1
     cakupan = man.get("cakupan") or "episode-penuh"
+    if kind == "FINAL":
+        # penanda _BLOK hanya milik FINAL blok (dibaca kunci_blok.py)
+        dasar = re.sub(r"\.mp4$", "", str(out_cfg.get("nama_file") or ""),
+                       flags=re.I).lower()
+        if cakupan == "blok" and ("uji" in dasar or "animatic" in dasar):
+            print(f"FAIL FINAL blok: output.nama_file {dasar!r} memuat "
+                  "uji/animatic")
+            return 1
+        if cakupan != "blok" and dasar.endswith("_blok"):
+            print('FAIL nama berakhiran _BLOK hanya untuk cakupan "blok"')
+            return 1
     perintah = None
     if kind == "FINAL" or cakupan == "episode-penuh":
         if not a.skipper_order:
@@ -506,9 +529,10 @@ def main(argv=None):
         else:
             bed_stem = stem("bed_stem", bed_events)
         room_vol = float(audio.get("room_tone_volume_db", RUANG_DB))
-        room_stem = stem("ruang_stem" if campur else "room_stem", [
-            (resolve(audio["room_tone"]), 0.0, room_vol, True,
-             (0.0, total_s, 0.0, 0.0))]
+        room_stem = stem("ruang_stem" if campur else "room_stem", (
+            [(resolve(audio["room_tone"]), 0.0, room_vol, True,
+              (0.0, total_s, 0.0, 0.0))]
+            if audio.get("room_tone") else [])
             + ([(jalur.out / "room_stem.wav", 0.0, 0.0, False, None)]
                if campur else []))
         # SFX file: cue file / cues.json file / credits catatan
@@ -612,10 +636,7 @@ def main(argv=None):
         # 8. mux dari burned + assembly_qc
         nama = out_cfg.get("nama_file") or \
             f"atlas-ep{episode}-assembly"
-        if kind != "FINAL":
-            suffix = "_UJI" if cakupan == "klip-uji" else "_ANIMATIC"
-            if not nama.endswith(suffix):
-                nama += suffix
+        nama = nama_keluaran(nama, kind, cakupan)
         final = jalur.out / (nama if nama.endswith(".mp4")
                              else nama + ".mp4")
         jalur.run(["ffmpeg", "-y", "-i", burned, "-i", master,

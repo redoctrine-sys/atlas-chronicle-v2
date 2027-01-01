@@ -311,7 +311,8 @@ tidak menurunkannya jadi WARN.
   exit right, enter left, a time/place jump carries an establishing
   cue; (3) light/grade/light direction; (4) screen direction —
   movement keeps its direction, a reversal needs motivation plus a
-  neutral buffer; (5) sound — room tone continuous, a hard audio cut
+  neutral buffer; (5) sound — ambient sound continuous (room tone optional,
+  user 2027-01-01), a hard audio cut
   over a soft visual (or the reverse) reads as damage. Fixes:
   regenerate the weak side with a Preserve slot naming exactly what
   must match; bridge with a cutaway/insert; or cut one shot. Black
@@ -394,7 +395,7 @@ tidak menurunkannya jadi WARN.
   stills, holds, designed silence and flat parchment that a naive
   detector reads as damage. **Whitelist limits [LOCKED]: a
   whitelist can never whitewash a majority/full black picture
-  or whole-file digital silence** (room tone fills silence,
+  or whole-file digital silence** (music or other sound fills silence,
   digital silence is forbidden [LOCKED 2026-12-23]; no black
   frames at joins, 07-assembly). Majority black is cumulative:
   black intervals totalling >= 50% of the duration, single or

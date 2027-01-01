@@ -134,10 +134,12 @@ dari tabel narasi yang terkunci, sebelum mencari lagu.
 - Tiap baris tabel narasi masuk satu adegan. Adegan tanpa musik menulis
   sebabnya di `tanpa_musik`.
 - `hening` di peta = musik berhenti sementara narator tetap bicara dan
-  suara ruang tetap ada. Ini bukan cue `HENING` di bagian 1, yang juga
+  suara ruang, bila dipakai, tetap ada. Ini bukan cue `HENING` di bagian 1, yang juga
   menghentikan narator; aturan tempatnya (batas babak dan pukulan
   terberat) tidak berubah.
-- FINAL tanpa rekaman suara ruang berlisensi [Skipper 2026-12-30:
+- Room tone / suara tempat tidak wajib [disetujui pemilik 2027-01-01];
+  rekaman suara ruang asli, bila dipakai, wajib berlisensi. FINAL tanpa
+  rekaman itu [Skipper 2026-12-30:
   suara ruang buatan mesin "Buang"; lalu "A" = musik menutup celah]:
   setiap jeda 0,5 detik atau lebih tanpa narator harus berisi musik.
   Di rentang `hening`, musik tidak dimatikan tetapi diturunkan lewat

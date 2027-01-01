@@ -1,5 +1,17 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: buat_gate_inputs menulis effects.json, sync.json (hanya kata_ts asr), dan states.json berkutipan dari catatan render; susun_manifest --blok.
+- Why: persetujuan Skipper 2027-01-01 (berkas gate FINAL dari pipeline).
+
+## [2.20.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: Jenis FINAL blok (cakupan "blok", keluaran _BLOK); room tone opsional di FINAL; mode_uji ditolak di FINAL.
+- Why: persetujuan Skipper 2027-01-01 (review R01, R06).
+
 ## [2.20.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

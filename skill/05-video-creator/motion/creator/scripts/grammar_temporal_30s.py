@@ -2345,6 +2345,7 @@ def _gambar_jalan_sorot(im, sorot, t, bbox, ukuran, jenis="jalan"):
     ImageDraw.Draw(lapis).line(p, fill=inti, width=w2,
                                joint="curve")
     im.alpha_composite(lapis)
+    return True
 
 
 def _halangan_alam(beat, panel, e, ukuran, ingatan, banners, jalan_im,
@@ -2637,6 +2638,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             lapis_jalan.append((jalan_im, beat["jalan"]["bbox"],
                                 jalan_alpha))
         jalan_layer, simpang = None, 0.0
+        sorot_kini = []  # catatan saja: sorot yang benar digambar
         if lapis_jalan:
             bbox_f = bbox_kamera(panel, e, ukuran)
             gabung = Image.new("RGBA", ukuran)
@@ -2646,7 +2648,9 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                     lambda v: int(v * a_j)))
                 gabung.alpha_composite(jl)
             for s in beat["jalan"].get("sorot") or []:
-                _gambar_jalan_sorot(gabung, s, t, bbox_f, ukuran)
+                if _gambar_jalan_sorot(gabung, s, t, bbox_f, ukuran):
+                    sorot_kini.append(["jalan", "%s-%s" % (
+                        s.get("dari"), s.get("ke"))])
             jalan_layer = np.asarray(gabung)
         terpilih, tata = tata_furniture(
             labels, span, frame_km, beat.get("pin"),
@@ -2793,8 +2797,11 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                 if sisa <= 0:
                     continue
                 dasar = lapis.copy() if sisa < 1 else lapis
-                _gambar_jalan_sorot(dasar, s, t, bbox_kamera(
-                    panel, e, ukuran), ukuran, "sungai")
+                if _gambar_jalan_sorot(dasar, s, t, bbox_kamera(
+                        panel, e, ukuran), ukuran, "sungai"):
+                    sorot_kini.append(["sungai", s.get("nama")])
+                    if u > 0:
+                        sorot_kini.append(["sungai-padam", s.get("nama")])
                 if sisa < 1:
                     lapis = Image.blend(lapis, dasar, sisa)
             sungai_layer = np.asarray(lapis)
@@ -2849,6 +2856,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             "span_deg": round(span, 2),
             "frame_km": round(frame_km),
             "alpha_wash": alpha_wash,
+            **({"sorot_tergambar": sorot_kini} if beat.get("sungai_sorot")
+               or (beat.get("jalan") or {}).get("sorot") else {}),
             "jumlah_label": len(terpilih),
             "jumlah_banner": len(banner_info),
             "ikon": ikon_info,

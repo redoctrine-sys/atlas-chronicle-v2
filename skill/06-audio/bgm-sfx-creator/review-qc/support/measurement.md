@@ -1,7 +1,7 @@
 # Measurement method — VO protection [TEST]
 
-Method only; the thresholds (hard gate 6 LU, musik sekitar
-13 LU di bawah VO dan paling dekat 10 LU) are rules in `../../creator/audio-rules.md`, and
+Method only; the thresholds (hard gate 10 LU, musik sekitar
+13 LU di bawah VO) are rules in `../../creator/audio-rules.md`, and
 the VO-window definition lives there too. This method is [TEST]
 until it passes a listening test in a real production.
 

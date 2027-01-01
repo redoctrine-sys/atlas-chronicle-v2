@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.26.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; disetujui user 2027-01-01.
+- What: room tone tidak wajib; larangan hening digital total tetap.
+- Why: selaras dengan aturan audio.
+
 ## [1.26.6] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

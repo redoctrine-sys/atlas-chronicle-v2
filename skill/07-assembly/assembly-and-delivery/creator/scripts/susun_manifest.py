@@ -16,6 +16,9 @@ audio.json = isi objek `audio` manifest (contoh lengkap di
 creator/support/manifest-and-ffmpeg.md), jalur relatif ke file itu.
 Bed babak yang bloknya tidak dirakit dilewati.
 Semua blok naskah ada = cakupan episode-penuh; kalau tidak, klip-uji.
+--blok (dengan --kind FINAL, tepat satu blok) = cakupan "blok".
+--kind FINAL menulis gate_inputs yang bisa diturunkan dari render
+(buat_gate_inputs.py); --gate-input menggantikan yang senama.
 """
 import argparse
 import hashlib
@@ -30,6 +33,7 @@ SKILL = HERE.parents[1]
 ENV = SKILL.parents[1] / "03-raw-asset/environment/creator/scripts"
 for _p in (HERE, SKILL / "review-qc" / "scripts", ENV):
     sys.path.insert(0, str(_p))
+import buat_gate_inputs as bg  # noqa: E402
 import manifest_check as mc  # noqa: E402
 import model_30s as M  # noqa: E402
 import tulis_segments as ts  # noqa: E402
@@ -119,8 +123,17 @@ def waktu_baris(beats, awal, vo):
     return urut, baris
 
 
+def cakupan_rakit(satu_blok, kind, n_blok, n_naskah):
+    if not satu_blok:
+        return "episode-penuh" if n_blok == n_naskah else "klip-uji"
+    if kind != "FINAL" or n_blok != 1:
+        raise Kurang("--blok butuh --kind FINAL dan plan tepat satu blok "
+                     "(kind %s, %d blok)" % (kind, n_blok))
+    return "blok"
+
+
 def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
-          out, kind="ANIMATIC", nama=None):
+          out, kind="ANIMATIC", nama=None, satu_blok=False):
     out = pathlib.Path(out).resolve()
     base = out.parent
     rel = lambda p: pathlib.Path(os.path.relpath(pathlib.Path(p).resolve(), base)).as_posix()  # manifest_check membaca nama berkas gaya posix
@@ -157,6 +170,8 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
     if asing:
         raise Kurang("plan untuk blok yang tidak ada di naskah: %s"
                      % sorted(map(str, asing)))
+    cakupan = cakupan_rakit(satu_blok, kind, len(urut_blok),
+                            len(segs_naskah))
     beats, jalur = [], []
     for s in urut_blok:
         for b in blok[_nomor(s["heading"])]["beats"]:
@@ -228,7 +243,6 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
     if kurang:
         raise Kurang("\n  ".join(kurang))
     kepala = blok[_nomor(urut_blok[0]["heading"])]
-    penuh = len(urut_blok) == len(segs_naskah)
     a_path = pathlib.Path(audio_path).resolve()
     audio = json.loads(a_path.read_text(encoding="utf-8"))
     ke = lambda f: f if os.path.isabs(f) else rel(a_path.parent / f)
@@ -263,7 +277,7 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
     total = sum(g["durasi_s"] for g in segmen)
     return {
         "schema": "assembly-manifest/1", "episode": kepala["episode"],
-        "cakupan": "episode-penuh" if penuh else "klip-uji",
+        "cakupan": cakupan,
         "script_file": rel(naskah), "script_sha256": sha,
         "vo_manifest": vm.name, "format_file": fmt.name,
         "font_dir": rel(FONT),
@@ -320,6 +334,8 @@ def main(argv=None):
     ap.add_argument("--kind", choices=("ANIMATIC", "FINAL"),
                     default="ANIMATIC")
     ap.add_argument("--nama", help="nama file video keluaran")
+    ap.add_argument("--blok", action="store_true",
+                    help="FINAL satu blok lengkap: cakupan \"blok\"")
     ap.add_argument("--gate-input", action="append", default=[],
                     metavar="NAMA=FILE",
                     help="masukan pemeriksa untuk --kind FINAL, mis. "
@@ -327,8 +343,18 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         man = susun(a.naskah, a.vo_manifest, a.vo_dir, a.plan,
-                    a.segmen_dir, a.audio, a.out, a.kind, a.nama)
+                    a.segmen_dir, a.audio, a.out, a.kind, a.nama,
+                    a.blok)
         man["gate_inputs"] = isi_gate_inputs(a.out, a.plan, a.gate_input)
+        if a.kind == "FINAL":
+            dibuat, catatan = bg.buat(man, a.out)
+            dasar = pathlib.Path(a.out).resolve().parent
+            for nama, berkas in dibuat.items():
+                man["gate_inputs"].setdefault(nama, [
+                    f.relative_to(dasar).as_posix() for f in berkas])
+            for x in catatan:
+                if x.split(":")[0] not in man["gate_inputs"]:
+                    print("gate_inputs tidak dibuat -", x)
     except (Kurang, ValueError, OSError, KeyError) as e:
         print("FAIL susun_manifest: belum bisa disusun:\n  %s" % (
             e if not isinstance(e, KeyError) else "field %s hilang" % e),

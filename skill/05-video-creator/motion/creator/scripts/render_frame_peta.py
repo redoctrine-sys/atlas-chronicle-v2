@@ -692,6 +692,71 @@ def render_beat_peta(beat, akar=".", mode_uji=False, tanpa_troop=False):
     return hasil["frame"], deklarasi
 
 
+def _catat_mulai(mulai, sek, settle, t, inf):
+    """Detik frame pertama tiap efek benar tergambar (catatan saja)."""
+    from grammar_temporal_30s import timing_wash
+    for a in sek.get("areas") or []:
+        neg = a["negara"]
+        alpha = (inf.get("alpha_wash") or {}).get(neg, 0)
+        lanjut = a.get("lanjutan")
+        if alpha > 0 and not lanjut:
+            mulai.setdefault(("wash", neg), t)
+        if a.get("padam_di_kata"):
+            penuh = timing_wash(a, settle)["penuh_detik"]
+            awal = lanjut["turun_detik"] if lanjut else penuh
+            if t >= awal and alpha < (lanjut["sisa"] if lanjut else 1) - 5e-4:
+                mulai.setdefault(("padam", neg), t)
+    for i, b in enumerate(inf.get("banner") or []):
+        if (b.get("fraksi_jejak") or 0) > 0:
+            mulai.setdefault(("jejak", i), t)
+    for jenis, nama in inf.get("sorot_tergambar") or []:
+        mulai.setdefault((jenis, nama), t)
+
+
+def _efek_tergambar(sek, mulai):
+    """Efek yang benar tergambar. trigger_word = kata yang menggerakkan
+    timingnya di plan; None bila beat tidak membawanya (tidak ditebak)."""
+    from grammar_temporal_30s import FADE_HILANG, REVEAL_DURASI
+    out = []
+
+    def catat(kunci, eid, jenis, kata, lama, data):
+        if kunci in mulai:
+            out.append({"id": eid, "kind": jenis, "trigger_word": kata,
+                        "mulai_detik": round(mulai[kunci], 3),
+                        "duration_s": round(lama, 3), "data": data})
+
+    for a in sek.get("areas") or []:
+        neg = a["negara"]
+        data = {"negara": neg, "rgb": list(a["rgb"])}
+        catat(("wash", neg), "wash-%s" % neg, "wash-reveal",
+              a.get("kata_pemicu_wash"), REVEAL_DURASI, data)
+        catat(("padam", neg), "padam-%s" % neg, "dim",
+              a.get("padam_di_kata"),
+              1.2 if a.get("lanjutan") else FADE_HILANG, data)
+    for i, b in enumerate(sek.get("banner") or []):
+        j = b.get("jejak")
+        if j:
+            catat(("jejak", i), "jejak-%d" % i, "route-draw",
+                  j.get("kata_pemicu"),
+                  j.get("durasi_detik")
+                  or sek["durasi_detik"] - j["mulai_detik"],
+                  {"pihak": b.get("pihak"), "dari": j["dari"].get("nama"),
+                   "ke": j["ke"].get("nama")})
+    for s in (sek.get("jalan") or {}).get("sorot") or []:
+        nama = "%s-%s" % (s.get("dari"), s.get("ke"))
+        catat(("jalan", nama), "jalan-%s" % nama, "highlight",
+              s.get("kata_pemicu"), s["durasi_detik"],
+              {"dari": s.get("dari"), "ke": s.get("ke")})
+    for s in sek.get("sungai_sorot") or []:
+        nama = s.get("nama")
+        catat(("sungai", nama), "sungai-%s" % nama, "highlight",
+              s.get("kata_pemicu"), s["durasi_detik"], {"sungai": nama})
+        catat(("sungai-padam", nama), "sungai-padam-%s" % nama, "dim",
+              s.get("kata_padam"), s.get("padam_durasi") or 0,
+              {"sungai": nama})
+    return out
+
+
 def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
     """Segmen grammar temporal 30s -> mp4 preset medium."""
     tolak_flag(beat, (akar,))
@@ -713,7 +778,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
            (0, sek["durasi_detik"])):
         _font_wajib(FONT_CHIP, "chip AlegreyaSans-Bold")
     settle = sek["zoom"]["mulai_detik"] + sek["zoom"]["durasi_detik"]
-    info = []
+    info, mulai = [], {}
     with tulis_ke_ffmpeg(
             ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
@@ -723,6 +788,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
         for t, frame, inf in render_sekuens(
                 sek, akar, mode_uji=bakar):
             tulis(beku(frame).tobytes())
+            _catat_mulai(mulai, sek, settle, t, inf)
             if len(info) == 0 or inf != info[-1][1]:
                 info.append((round(t, 3), inf))
     wash_timing = [timing_wash(a, settle)
@@ -771,6 +837,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
         "cue_sfx": cue_sfx(sek, settle),
         "kartu_peta": None if not info else info[-1][1].get("kartu_peta"),
         "info_perubahan": info,
+        "efek_tergambar": _efek_tergambar(sek, mulai),
         "jalur_render": "render_frame_peta.py --beat beat.json "
                         "--out segmen.mp4 (beat berisi sekuens) "
                         "-> grammar_temporal_30s.py -> "
@@ -1797,6 +1864,8 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
                      "selesai_detik": float(dur), "quote": d["teks"]})
     return {"kode": beat.get("kode"), **vonis, "mode_data": d["jenis"],
             "varian": d.get("varian"), "teks": d.get("teks"),
+            **{k: d[k] for k in ("quote_verified", "act_boundary",
+                                 "heaviest") if k in d},
             "label_ai_layar": label,
             "asal_aset": beat.get("asal_aset") or [],
             "durasi_detik": float(dur), "subtitle_terbakar": False,

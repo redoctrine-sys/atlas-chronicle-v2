@@ -328,7 +328,17 @@ python3 skill/08-qc/video-qa/review-qc/scripts/video_qc.py \
 
 `assemble_ep2.py` sudah menjalankan assembly_qc; laporannya
 `<kerja>/rakit/assembly-qc-report.txt`. Nama berkas: FINAL `<nama>.mp4`;
-klip sebagian `_UJI`; episode penuh ANIMATIC `_ANIMATIC`. Bentuk
+klip sebagian `_UJI`; episode penuh ANIMATIC `_ANIMATIC`; FINAL blok
+`_BLOK` (satu blok lengkap, langkah di
+`skill/09-block-result/blok-final/README.md`; untuk FINAL blok beri
+`susun_manifest.py --kind FINAL --blok`, `asm.json` tidak diubah tangan).
+Berkas gate FINAL yang dibuat sendiri: `states.json`, `rects-*.json`,
+`frame-manifest.json`, `effects.json` dan `sync.json` (butuh render
+baru; `sync.json` juga butuh `kata_ts` `ts_sumber: asr`; kartu kutipan
+butuh `kutipan.verified` di plan). `shots.json` tidak dibuat: nyatakan
+flag pasukan di plan, jalankan `adapter_04_05.py`, lalu
+`--gate-input constraint_check=shots.json`. Room tone
+(`audio.room_tone`) opsional [Skipper 2027-01-01]. Bentuk
 `whitelist.json` ada di
 `skill/08-qc/video-qa/creator/support/evidence-pack.md`.
 

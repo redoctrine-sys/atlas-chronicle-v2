@@ -54,7 +54,7 @@ MUSIK_BAWAH_VO, MUSIK_CELAH = 13.0, 10.0
 RUANG_BAWAH_VO, RUANG_CELAH = 18.0, 13.0
 SFX_BAWAH_VO = 12.0
 # Musik lebih dekat dari ini ke narator diturunkan otomatis [TEST];
-# batas keras 6 LU ada di 06 audio-rules dan diperiksa suara_check.py.
+# batas keras 10 LU ada di 06 audio-rules dan diperiksa suara_check.py.
 MUSIK_MIN_LU = 10.0
 CELAH_MIN_S = 1.5      # jeda lebih pendek tidak menaikkan musik
 HALUS_S = 3.0          # gerak volume dihaluskan sepanjang ini
@@ -598,7 +598,7 @@ def main():
     print(f"jadi {hasil}: {i} LUFS, {tp} dBTP, {len(lap['cue'])} cue, "
           f"aset {', '.join(lap['aset_dipakai'])}")
     # suara_check ikut dijalankan; yang menggagalkan hanya batas keras
-    # terkunci 6 LU narator di atas musik, temuan lain dilaporkan
+    # terkunci 10 LU narator di atas musik, temuan lain dilaporkan
     cek = HERE.parents[3] / "06-audio/bgm-sfx-creator/review-qc/scripts/suara_check.py"
     lapcek = out / "laporan-cek.json"
     subprocess.run([sys.executable, "-X", "utf8", str(cek), "--klip", str(hasil),

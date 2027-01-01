@@ -15,7 +15,8 @@ FAIL:
   ("tanpa_musik": "<alasan>");
 - hening digital (di bawah -80 dBFS) 0,5 detik atau lebih [LOCKED:
   hening digital dilarang; ambang 0,5 detik TEST];
-- narator kurang dari 6 LU di atas musik+ruang di satu frasa [LOCKED];
+- narator kurang dari 10 LU di atas musik+ruang di satu frasa [LOCKED,
+  disetujui pemilik 2027-01-01];
 - musik masih terdengar di cue hening (kurang dari 25 LU di bawah
   suara narator) [TEST];
 - bunyi klik di tepi cue [TEST];
@@ -29,7 +30,6 @@ FAIL:
   di bawah 2 detik, tepi potongan lebih dari 1 detik dari batas frasa
   lagunya, atau volume digerakkan lebih dari 4 dB per detik;
 - efek tanpa `pemicu` tertulis, yaitu sumbernya di gambar atau cerita.
-WARN: narator kurang dari 10 LU di atas musik (usulan batas nyaman).
 
 Yang TIDAK dibuktikan: rasa. Lulus di sini bukan izin pakai; uji dengar
 Skipper (G-HUMAN) tetap wajib. Exit 0 lulus, 1 FAIL, 2 tidak bisa jalan.
@@ -44,7 +44,7 @@ sys.path.insert(0, str(SKILL / "07-assembly" / "assembly-and-delivery"
 import campur_suara as cs  # noqa: E402
 
 HENING_DBFS, HENING_S = -80.0, 0.5
-KERAS_LU, NYAMAN_LU = 6.0, 10.0
+KERAS_LU = 10.0
 HENING_LU = 25.0
 # Musik mengalir [TEST, menunggu telinga Skipper]
 LAGU_MAKS, SILANG_S, BERDEKATAN_S = 2, 3.0, 2.0
@@ -199,9 +199,6 @@ def main():
             if q["jarak_lu"] < KERAS_LU:
                 gagal.append(f"narator hanya {q['jarak_lu']} LU di atas "
                              f"musik di {q['baris']} \"{q['teks']}\"")
-            elif q["jarak_lu"] < NYAMAN_LU - 0.3:
-                ingat.append(f"{q['jarak_lu']} LU di {q['baris']} "
-                             f"\"{q['teks']}\"")
         celah = []
         for f, g in zip(L["frasa"], L["frasa"][1:]):
             if g["mulai_s"] - f["selesai_s"] >= cs.CELAH_MIN_S:

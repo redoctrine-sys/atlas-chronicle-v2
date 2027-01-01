@@ -1,6 +1,12 @@
 # Changelog — bgm-sfx-creator
 
 
+## [2.10.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: batas keras narator di atas musik/bed 6 -> 10 LU (aturan, `suara_check.py`, checklist); room tone tidak lagi wajib, rekaman asli yang dipakai tetap berlisensi. Teks lama di superseded.md; tes narator 8 LU ditambah.
+- Why: disetujui pemilik 2027-01-01 (R16, R06).
+
 ## [2.10.3] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

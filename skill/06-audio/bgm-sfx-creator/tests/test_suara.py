@@ -161,6 +161,10 @@ def main():
         kode, out = jalan(CEK, "--klip", td / "o/h.mp4", "--campur",
                           td / "o", "--peta", td / "peta.json")
         cek("musik terlalu keras ditolak", kode == 1 and "hanya" in out, out)
+        cs.tulis(td / "o/bed_stem.wav", bed * 1.8)     # sekitar 8 LU
+        kode, out = jalan(CEK, "--klip", td / "o/h.mp4", "--campur",
+                          td / "o", "--peta", td / "peta.json")
+        cek("narator 6-10 LU ditolak", kode == 1 and "hanya" in out, out)
         cs.tulis(td / "o/bed_stem.wav", bed)
         for nama, ubah, pesan in (
                 ("jangkar mati", ("mulai", "B7-01"), "B7-01"),

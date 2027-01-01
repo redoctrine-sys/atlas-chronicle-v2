@@ -2,6 +2,18 @@
 
 
 
+## [1.48.8] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: deklarasi render mencatat efek_tergambar (detik frame pertama + kata pemicu plan) dan verifikasi kutipan bila dinyatakan; piksel tidak berubah.
+- Why: persetujuan Skipper 2027-01-01 (berkas gate FINAL dari pipeline).
+
+## [1.48.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: kunci_blok.py mewajibkan penanda _BLOK (FINAL blok).
+- Why: persetujuan Skipper 2027-01-01 (review R01, R06).
+
 ## [1.48.6] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

@@ -21,7 +21,7 @@ Failure patterns already paid for; check these first at G-AUDIO.
   first panel of a block (episode 1 only; ep2+ pattern pending
   Skipper).
 - **Designed silence filled by accident.** Music bed, SFX or VO runs
-  through a `HENING` cue. Place ambience and room tone continue; the
+  through a `HENING` cue. Ambience and room tone, when used, continue; the
   -60 dB floor applies to the music bed only. Ordinary transitions
   growing silences the script never designed is the same defect.
   Silence is anchored and counted.

@@ -43,7 +43,7 @@ onsets (assembly-rules, VO placement).
   "format_file": "format/v<locked>.json",
   "font_dir": "peta/fonts/",
   "subtitle_names": ["Badr al-Din Lu'lu'"],
-  "episode_nomor": 2, "cakupan": "episode-penuh|klip-uji|sebagian",
+  "episode_nomor": 2, "cakupan": "episode-penuh|blok|klip-uji|sebagian",
   "script_file": "naskah-terkunci.md",
   "jalur_renderer": "render_frame_peta.py",
   "segments": [
@@ -150,7 +150,8 @@ onsets (assembly-rules, VO placement).
   (`onset_s` to next block onset / last line end); silence fase
   never overlaps VO.
 - `audio` keys are a closed set; unknown keys FAIL. `room_tone` is
-  required; `bed` (single) or `beds[]` (one `{act, file}` per act)
+  optional (silent all-zero WAV needs no licence entry; a real
+  recording does) [Skipper 2027-01-01]; `bed` (single) or `beds[]` (one `{act, file}` per act)
   is required unless `gate0_decision` records a written no-bed
   decision, or `peta_suara` (JSON `peta-suara/1`) plus `katalog`
   (asset-catalog.json) replaces `beds[]`: `campur_suara.py` then mixes
@@ -283,6 +284,9 @@ shot_plan.json/--assets/--render-dir/--config di jalur ep2+.
   tidak mem-bypass `manifest_check`/QC. Klip ANIMATIC/UJI
   `cakupan: "klip-uji"` tanpa perintah, nama `_UJI`/`_ANIMATIC`
   + label terlihat di frame.
+- FINAL blok [Skipper 2027-01-01]: `output.kind` FINAL + `cakupan`
+  `"blok"` = satu blok lengkap, nama `<nama>_BLOK.mp4` (langkah:
+  `skill/09-block-result/blok-final/README.md`).
 - `segments[]` divalidasi `manifest_check.py` (sha file+deklarasi,
   onset berurutan mulai 0 tanpa celah, durasi gabungan ==
   `output.durasi_s`, klaim bersih vs deklarasi 05, status

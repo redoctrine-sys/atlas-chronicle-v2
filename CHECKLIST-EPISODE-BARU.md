@@ -89,7 +89,8 @@ python -X utf8 skill/04-shot-plan/story-and-shots/creator/scripts/buat_blok.py N
 `peta/dari-muse/peta-mentah/ne_10m_rivers_lake_centerlines.zip`,
 `muse-v2/micro-20-baghdad-v2-UJI.png`; alat menambah `tiles/`, `vo/`,
 `kerja-blok/`. Asal berkas: `MANIFEST-DATA-LUAR.md`.
-`FOLDER_AUDIO`: `senyap.wav` dan `masuk/`. Buat `senyap.wav`:
+`FOLDER_AUDIO`: `senyap.wav` (placeholder senyap, tanpa entri lisensi;
+room tone opsional [Skipper 2027-01-01]) dan `masuk/`. Buat `senyap.wav`:
 `ffmpeg -f lavfi -i anullsrc=r=48000:cl=stereo -t 60 senyap.wav`
 (assembly mengulang berkas ini sepanjang video).
 

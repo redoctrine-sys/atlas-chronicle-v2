@@ -53,7 +53,8 @@ inputs, FINAL/ANIMATIC gate):
   potong_kata or written reason on multi-image lines, no duplicate
   image content (sha256) across line contexts, Rel still unique
   per block;
-- audio: unknown audio keys FAIL; room_tone always required; a bed
+- audio: unknown audio keys FAIL; room_tone optional (silent WAV
+  needs no licence, a real recording does); a bed
   (audio.bed, or audio.beds[] per act) required unless a written
   Gate 0 decision (audio.gate0_decision) says no bed; every used
   non-VO audio file (beds, room_tone, SFX cue files) and every SFX
@@ -98,6 +99,7 @@ audio.assets_dir names the folder ledger file= paths resolve under
 Exit 0 pass, 1 validation failure (refuse, return to owner stage),
 2 cannot run, 3 incomplete (NOT MEASURED items; gate not passed).
 """
+import wave
 import argparse, datetime, hashlib, importlib.util, json, math, pathlib, re
 import subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve()
@@ -349,9 +351,11 @@ def cakupan_naskah(man, segments, rows):
     (cakupan klip-uji/sebagian, bukan FINAL) dinilai penuh untuk blok
     yang disebutnya saja; baris yang hilang di dalam blok tetap FAIL.
     Blok pertama boleh hanya berisi JN penutup blok sebelumnya, karena
-    JN itu diucapkan di atas pembuka blok sesudahnya."""
-    if man.get("cakupan") not in ("klip-uji", "sebagian") \
-            or (man.get("output") or {}).get("kind") == "FINAL" \
+    JN itu diucapkan di atas pembuka blok sesudahnya.
+    cakupan "blok" (FINAL blok, satu blok lengkap) disaring sama."""
+    if man.get("cakupan") != "blok" and (
+            man.get("cakupan") not in ("klip-uji", "sebagian")
+            or (man.get("output") or {}).get("kind") == "FINAL") \
             or not segments:
         return segments, rows
     blok = [b for a in man.get("acts") or [] for b in a.get("blocks") or []]
@@ -491,6 +495,37 @@ def cek_label_ai(man, base, placement):
                 encoding="utf-8"))]
 
 
+def masalah_blok_final(man, segments):
+    """cakupan "blok" [Skipper 2027-01-01]: FINAL satu blok naskah yang
+    lengkap. Selain blok itu hanya boleh ada JN penutup blok sebelumnya
+    (diucapkan di atas pembukanya). -> daftar masalah."""
+    masalah = []
+    if (man.get("output") or {}).get("kind") != "FINAL":
+        masalah.append('cakupan "blok" hanya untuk output.kind FINAL '
+                       '(klip uji pakai "klip-uji")')
+    rapi = lambda h: re.sub(r"\s+", " ", str(h)).strip()
+    urut = [s["heading"] for s in segments]
+    blok = [(rapi(b.get("heading", "")),
+             [x.get("id") for x in b.get("lines") or []])
+            for a in man.get("acts") or [] for b in a.get("blocks") or []]
+    asing = [h for h, _ in blok if h not in urut]
+    if asing:
+        return masalah + [f'cakupan "blok": judul tidak ada di naskah {asing}']
+    if len(blok) == 2:
+        i = urut.index(blok[1][0])
+        jn = segments[i - 1]["line_ids"][-1]
+        if i and blok[0] == (urut[i - 1], [jn]) and JN_AKHIR.fullmatch(jn):
+            blok = blok[1:]
+    if len(blok) != 1:
+        masalah.append(f'cakupan "blok" harus tepat satu blok naskah, '
+                       f'manifest memuat {[h for h, _ in blok]}')
+    elif blok[0][0] == urut[-1] \
+            and blok[0][1] != segments[-1]["line_ids"]:
+        masalah.append('cakupan "blok": blok penutup naskah wajib memuat '
+                       'semua barisnya')
+    return masalah
+
+
 def _kunci_blok(b):
     n = rel_blok.nomor_blok(b)
     return str(b).strip().lower() if n is None else n
@@ -624,6 +659,10 @@ def masalah_segments(man, base, want_final):
         elif want_final or klaim_bersih:
             fails.append(f"{tag}: deklarasi 05 missing (klaim "
                          "bersih/FINAL tanpa bukti deklarasi)")
+        if want_final and (seg.get("mode_uji") is True or (
+                isinstance(dek, dict) and dek.get("mode_uji") is True)):
+            fails.append(f"{tag}: mode_uji di FINAL (bahan UJI tidak "
+                         "pernah FINAL)")
         if isinstance(dek, dict):
             if klaim_bersih and dek.get("subtitle_terbakar") is True:
                 fails.append(f"{tag}: dinyatakan bersih subtitle "
@@ -667,6 +706,22 @@ def masalah_segments(man, base, want_final):
         fails.append(f"segments durasi gabungan {total:.3f}s != "
                      f"output.durasi_s {out['durasi_s']}")
     return fails, warns, {"durasi_total_s": total, "ids": ids}
+
+
+def wav_senyap(path):
+    """True hanya bila berkas WAV PCM yang semua sampelnya nol. Berkas
+    lain (tak terbaca, bukan WAV PCM) dianggap rekaman berisi."""
+    try:
+        with wave.open(str(path), "rb") as w:
+            nol = 0x80 if w.getsampwidth() == 1 else 0
+            while True:
+                data = w.readframes(65536)
+                if not data:
+                    return True
+                if data.count(nol) != len(data):
+                    return False
+    except (OSError, EOFError, wave.Error):
+        return False
 
 
 def audio_used(man, base):
@@ -780,12 +835,13 @@ def audio_used(man, base):
         problems.append("no audio bed (audio.bed / audio.beds[]) and "
                         "no written Gate 0 decision; bed is required "
                         "or its absence is decided in writing")
-    if audio.get("room_tone"):
-        used_files.append(("room_tone", audio["room_tone"]))
-    else:
-        problems.append("audio.room_tone missing (room tone runs "
-                        "across the whole cut; digital silence is "
-                        "forbidden)")
+    # room tone opsional [Skipper 2027-01-01]; placeholder senyap tidak
+    # butuh entri lisensi, rekaman ruang asli tetap butuh
+    ruang = audio.get("room_tone")
+    if ruang and not wav_senyap(resolve(ruang)):
+        used_files.append(("room_tone", ruang))
+    elif ruang and not resolve(ruang).exists():
+        problems.append(f"audio room_tone not found: {ruang}")
     for label, rel in used_files:
         if not resolve(rel).exists():
             problems.append(f"audio {label} not found: {rel}")
@@ -992,6 +1048,23 @@ def perintah_gate(nama, man, base, args):
     return runs, kurang
 
 
+HILANG = re.compile(r"FAIL (\S+): locked script line missing from manifest")
+
+
+def hanya_luar_blok(man, args, keluaran):
+    """True bila satu-satunya FAIL manifest_audit adalah baris naskah di
+    luar blok ini (dan tidak ada yang NOT MEASURED)."""
+    baris = keluaran.splitlines()
+    gagal = [HILANG.match(x) for x in baris if x.startswith("FAIL ")]
+    if not gagal or not all(gagal) or not any(
+            x.startswith("summary:") and x.endswith(", 0 NOT MEASURED")
+            for x in baris):
+        return False
+    dalam = {x.get("id") for a in man.get("acts") or []
+             for b in a.get("blocks") or [] for x in b.get("lines") or []}
+    return not any(m.group(1) in dalam for m in gagal)
+
+
 def jalankan_gate(man, base, args):
     """Jalankan semua REQUIRED_GATES; hasil PASS | FAIL | BELUM LENGKAP.
 
@@ -1009,6 +1082,10 @@ def jalankan_gate(man, base, args):
                 rc, out = r.returncode, (r.stdout + r.stderr).strip()
             except (OSError, subprocess.TimeoutExpired) as e:
                 rc, out = 2, str(e)
+            if rc == 1 and nama == "manifest_audit" \
+                    and man.get("cakupan") == "blok" \
+                    and hanya_luar_blok(man, args, out):
+                rc = 0
             kode.append(rc)
             jalan.append({"perintah": argv, "exit": rc, "keluaran": out,
                           "input": {str(f): sha256_file(f) for f in files}})
@@ -1147,7 +1224,11 @@ def main():
             fail(f"locked script unparseable by 02 parse_naskah: {e}")
         if rows:
             segments, seg_err = script_segments(sp, rows)
-            if not seg_err and not want_final:
+            blok_final = man.get("cakupan") == "blok"
+            if blok_final and segments:
+                for masalah in masalah_blok_final(man, segments):
+                    fail(masalah)
+            if not seg_err and (not want_final or blok_final):
                 segments, rows = cakupan_naskah(man, segments, rows)
             quotes = script_quotes(rows)
             if seg_err:
@@ -1870,7 +1951,18 @@ def run_ledger_check(ledger_path, assets_dir, placement):
         cmd += ["--description", str(placement[0]),
                 "--credit-card", str(placement[1])]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
-    return r.returncode, (r.stdout + r.stderr).splitlines()
+    baris = (r.stdout + r.stderr).splitlines()
+    # placeholder senyap tidak butuh entri ledger [Skipper 2027-01-01]:
+    # bila satu-satunya FAIL adalah orphan WAV yang semua sampelnya nol
+    orphan = "FAIL: orphan asset file with no ledger entry: "
+    gagal = [x for x in baris if x.startswith("FAIL: ")
+             and not re.match(r"FAIL: \d+ fail\(s\)", x)]
+    if r.returncode == 1 and gagal and all(
+            x.startswith(orphan)
+            and wav_senyap(pathlib.Path(assets_dir) / x[len(orphan):])
+            for x in gagal):
+        return 0, ["PASS: hanya placeholder senyap tanpa entri ledger"]
+    return r.returncode, baris
 
 
 def normalise_catalog_licence(lic):

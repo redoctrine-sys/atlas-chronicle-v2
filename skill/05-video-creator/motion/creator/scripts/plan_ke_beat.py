@@ -883,6 +883,7 @@ class Adapter:
         settle = float(z.get("mulai_detik") or 0) + float(
             z.get("durasi_detik") or 0)
         return {"dari": s["dari"], "ke": s["ke"], "titik": titik,
+                "kata_pemicu": s.get("kata_pemicu"),
                 "mulai_detik": max(detik, settle),
                 "durasi_detik": float(s.get("durasi_detik", 1.5))}
 
@@ -909,6 +910,7 @@ class Adapter:
                     f"tidak sempat terlihat (tahan {SOROT_TAHAN_MIN} "
                     "detik): panjangkan beat atau percepat sorotnya")
             out.append({"nama": s["sungai"], "mulai_detik": detik,
+                        "kata_pemicu": s.get("kata_pemicu"),
                         "durasi_detik": lama,
                         "titik": fakta_peta.data()["sungai"]
                         [s["sungai"]]["titik"]})
@@ -919,6 +921,7 @@ class Adapter:
                     and all(x["nama"] != n for x in out):
                 detik, _est = self.disebut_vo(kode, beat, n)
                 out.append({"nama": n, "mulai_detik": detik,
+                            "kata_pemicu": n,
                             "durasi_detik": 1.5,
                             "titik": fakta_peta.data()["sungai"][n]
                             ["titik"]})
@@ -935,7 +938,7 @@ class Adapter:
                     raise TolakBeat(
                         f"{kode}: sungai_padam mulai {detik} detik: terlalu "
                         "dekat dengan nyalanya atau akhir beat")
-                x.update(padam_detik=detik,
+                x.update(padam_detik=detik, kata_padam=p.get("kata_pemicu"),
                          padam_durasi=SUNGAI_PADAM_DETIK)
         return out
 
@@ -1485,6 +1488,11 @@ class Adapter:
             if galat:
                 raise TolakBeat(f"{kode}: " + "; ".join(galat))
             q = beat["kutipan"]
+            # catatan untuk gate 07: hanya yang dinyatakan di plan
+            if "verified" in q:
+                data["quote_verified"] = q["verified"] is True
+            data.update({k: q[k] is True for k in
+                         ("act_boundary", "heaviest") if k in q})
             data.update(teks=q["teks"], sumber=q["sumber"],
                         hening_detik=float(q.get("hening_detik", 0)),
                         latar=ambil("latar quote", data_pakai.LATAR))

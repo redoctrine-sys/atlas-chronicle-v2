@@ -30,6 +30,15 @@ in `support/superseded.md`.
   berlabel `_ANIMATIC`/`_UJI` + label terlihat di frame. Bentuk
   file perintah adalah [keputusan Skipper tertunda] — format
   sederhana ini dicatat, bukan dikunci.
+- [LOCKED Skipper 2027-01-01, disetujui di sesi] **FINAL blok**
+  jenis tersendiri: `output.kind: "FINAL"` + `cakupan: "blok"` =
+  tepat satu blok naskah LENGKAP (plus JN penutup blok sebelumnya
+  di pembukanya), VO asli, aset final berlisensi, semua gate yang
+  berlaku bagi blok lulus, tanpa bahan UJI/placeholder. Keluaran
+  `<nama>_BLOK.mp4`, satu-satunya yang diterima 05
+  `kunci_blok.py`. Klip sebagian atau banyak blok tidak memenuhi.
+  FINAL episode penuh tetap menuntut seluruh naskah. Perintah
+  `--skipper-order` tetap wajib.
 - [LOCKED, date unknown] Stage labels are honest: draft / animatic /
   assembly / render / SIAP TINJAU. Never claim "finished" or
   "assembly done" before the file, VO/BGM and QC exist. NOT MEASURED
@@ -360,8 +369,10 @@ hold, NOT MEASURED is never PASS.
 - [LOCKED, date unknown] SFX cue gain safe
   band -18…-14 dB (outside = manifest warning); per-cue variation
   `gain_db` + `pitch_semitones` -2…+2. Identical SFX cues < 3 frames
-  apart merge. Room tone runs across the whole cut and is required
-  in the manifest; a bed (`audio.bed`, or `audio.beds[]` one entry
+  apart merge. Room tone (`audio.room_tone`) is optional, also in
+  FINAL: absent or a silent placeholder (all-zero WAV, no licence
+  entry) passes; a real room recording still needs its licence
+  [Skipper 2027-01-01, disetujui di sesi]. A bed (`audio.bed`, or `audio.beds[]` one entry
   per act) is required unless a written Gate 0 decision
   (`audio.gate0_decision`) records no bed. Unknown `audio` keys
   FAIL — an unrecognised bed list is never silently ignored.

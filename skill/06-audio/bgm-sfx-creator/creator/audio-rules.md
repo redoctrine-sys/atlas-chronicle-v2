@@ -65,7 +65,7 @@ bed-to-VO relations, cue density, licence completeness.
 - [LOCKED 2026-12-03] A `HENING` cue drops bed + SFX and stops VO for
   its designed duration, anchored to one line ID; one cue = one
   silence. The bed floor inside it is about -60 dB, not digital zero;
-  room tone (and ambience, when used) continues through it — the -60 dB floor
+  room tone and ambience, when used, continue through it — the -60 dB floor
   applies to the music bed only.
 - [TEST 2026-12-25, review clarification, pending Skipper] A HENING cue
   records a silence the script / Rel `fase` already designs; it never
@@ -228,10 +228,11 @@ turun dalam 0,3-0,45 detik, gema buatan, dan 3 efek panel.
 
 ## VO protection (measured here, mixed in assembly)
 
-- [LOCKED 2026-12-15] Hard gate: while VO speaks, VO sits at least
-  6 LU above the bed, measured per VO window from stems; below 6 LU
-  is a render FAIL, not a warning. The mechanism is free, including
-  sidechain ducking — the measured result is what is mandatory.
+- [LOCKED 2026-12-15; angka diubah, disetujui pemilik 2027-01-01]
+  Hard gate: while VO speaks, VO sits at least 10 LU above the
+  music/bed, measured per VO window from stems; below 10 LU is a render
+  FAIL, not a warning. The mechanism is free, including sidechain
+  ducking — the measured result is what is mandatory.
 - [LOCKED Skipper 2026-12-29 17:31 WIB, "boleh", atas pertanyaan "Dua
   aturan lamamu bertentangan dengan gaya ini: suara tempat wajib ada,
   dan musik harus jauh lebih pelan. Kalau musiknya cocok, boleh dua
@@ -256,12 +257,14 @@ turun dalam 0,3-0,45 detik, gema buatan, dan 3 efek panel.
 - SFX cue gain ranges, per-cue variation, and merging identical cues
   closer than 3 frames are assembly parameters — see `07-assembly`,
   not restated here.
-- [LOCKED Skipper 2026-12-29 17:31 WIB, "boleh"] Suara tempat tidak
+- [LOCKED Skipper 2026-12-29 17:31 WIB, "boleh"; diperluas ke room
+  tone, disetujui pemilik 2027-01-01] Room tone / suara tempat tidak
   wajib. Bawaannya tanpa suara tempat, seperti klip A2; dipakai hanya
   bila adegannya membutuhkan, berkasnya berlisensi, dan Skipper sudah
-  mendengarnya. Menggantikan "Ambience per place" (`support/superseded.md`).
-- [LOCKED, date unknown] Room tone runs under the whole cut; digital
-  silence is forbidden. When ambience is used, it must be
+  mendengarnya. Rekaman suara ruang asli yang dipakai tetap wajib
+  berlisensi. Menggantikan "Ambience per place" (`support/superseded.md`).
+- [LOCKED, date unknown; kewajiban room tone dicabut, disetujui pemilik
+  2027-01-01] Digital silence is forbidden. When ambience is used, it must be
   plausible for period and place: no audible modern elements
   (traffic, engines, sirens, aircraft, caught modern speech, recorded
   music in the background); a candidate containing them is out, with

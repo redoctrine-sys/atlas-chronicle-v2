@@ -25,9 +25,10 @@ def kunci(video, blok, vonis, tanggal, versi, episode="baghdad", rak=RAK):
         raise ValueError("video tidak ada: %s" % video)
     if not vonis.strip():
         raise ValueError("--vonis wajib berisi kata vonis Skipper")
-    if "uji" in video.name.lower():
-        raise ValueError("nama berkas memuat 'uji': render ulang dengan "
-                         "--mode final dulu")
+    if "uji" in video.name.lower() or not video.stem.endswith("_BLOK"):
+        raise ValueError("bukan FINAL blok: nama harus berakhiran _BLOK "
+                         "tanpa 'uji' (manifest kind FINAL + cakupan "
+                         "'blok', lihat 09-block-result/blok-final/README.md)")
     if not re.fullmatch(r"\d+\.\d+\.\d+", versi):
         raise ValueError("--versi harus major.minor.patch")
     tgl = datetime.date.fromisoformat(tanggal)

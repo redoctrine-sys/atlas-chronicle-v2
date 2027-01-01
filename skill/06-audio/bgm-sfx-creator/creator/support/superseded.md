@@ -44,3 +44,11 @@
   continue through it" (cue `HENING`) menjadi room tone, dan ambience
   bila dipakai; "the bed/ambience runs under the JN summary" menjadi
   "the bed runs under the JN summary".
+- "[LOCKED 2026-12-15] Hard gate: while VO speaks, VO sits at least
+  6 LU above the bed ... below 6 LU is a render FAIL" (dan "batas keras
+  6 LU tetap" di atas) -> paling sedikit 10 LU [disetujui pemilik
+  2027-01-01].
+- "[LOCKED, date unknown] Room tone runs under the whole cut" (dan "room
+  tone ... tetap" di atas) -> room tone / suara tempat tidak wajib;
+  larangan hening digital tetap; rekaman asli yang dipakai tetap wajib
+  berlisensi [disetujui pemilik 2027-01-01].

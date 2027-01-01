@@ -70,8 +70,9 @@ never hold this technical gate.
 - [ ] Final onsets used as-is; no extra shift parameters combined
       with final onsets; silence/quote cues read from Rel `fase`.
 - [ ] JN spoken over rail movement; silence only at act boundaries /
-      heaviest beats; quote hold and act title only there; room tone
-      fills silence, no digital silence.
+      heaviest beats; quote hold and act title only there; music/room
+      sound fills silence, no digital silence (room tone optional
+      [Skipper 2027-01-01]).
 - [ ] Every image held full segment duration (no 1-frame segments);
       per-segment A/V duration difference within limit.
 - [ ] Concat via uniform `.ts` + demuxer (command in log); segment
@@ -121,7 +122,8 @@ never hold this technical gate.
       recorded vs all cues), merged duplicates, gain band warnings
       recorded; every placed cue linked `sfx_cues -> cues.json
       asset_id -> credits entry` and licence-checked; bed per act
-      or written Gate 0 decision; room tone across the cut;
+      or written Gate 0 decision; a real room-tone
+      recording, if used, is licensed (optional [Skipper 2027-01-01]);
       silent-intro tracks offset + fade-in proven by per-second
       levels.
 - [ ] Loudness re-measured on the encoded file within the

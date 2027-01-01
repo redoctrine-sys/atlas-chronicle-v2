@@ -15,7 +15,7 @@ because a gate that passes a damaged file is worse than no gate:
   <= -1.0 [LOCKED]), no black frames at joins / visible damage
   (a majority-black picture FAILs; the fraction is an
   operational threshold, not a Skipper number), digital silence
-  as a whole file (-inf LUFS; room tone fills silence
+  as a whole file (-inf LUFS; other sound fills silence
   [LOCKED 2026-12-23]), subtitles mandatory [LOCKED], and the
   declared brief itself (fps/codec/duration expectations the
   caller declares from the episode lock / shot plan — the brief
@@ -75,7 +75,7 @@ TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0  # master lock [LOCKED],
 # Skipper. "Newer wins" between two agent constants is not a
 # lock, so the threshold is [TEST pending Skipper] and an
 # interval over it WARNs here, never FAILs on the number alone.
-# The prohibition (room tone fills silence) is [LOCKED
+# The prohibition (music or other sound fills silence) is [LOCKED
 # 2026-12-23] and FAILs in its unambiguous forms: -inf LUFS
 # whole file, no audio stream, gross missing audio coverage.
 DIGITAL_SILENCE_S, DIGITAL_SILENCE_DB = 0.5, -80
@@ -791,7 +791,7 @@ def run_qc(a, src, exp_w, exp_h):
             for s, e in ds:
                 warn(f"digital silence {s:.2f}-{e:.2f}s (>= "
                      f"{DIGITAL_SILENCE_S}s at/below "
-                     f"{DIGITAL_SILENCE_DB} dB) — room tone fills "
+                     f"{DIGITAL_SILENCE_DB} dB) — other sound fills "
                      "silence, digital silence is forbidden "
                      "[LOCKED 2026-12-23], but the 0.5 s number "
                      "is agent-origin [TEST pending Skipper], so "

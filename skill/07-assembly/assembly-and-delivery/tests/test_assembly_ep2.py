@@ -295,6 +295,13 @@ def main():
         check("final 1920x1080@24 yuv420p",
               r.stdout.strip() == "1920,1080,yuv420p,24/1", r.stdout)
 
+        # tanpa room tone [Skipper 2027-01-01] tetap terakit
+        m = salin(); del m["audio"]["room_tone"]
+        code, out = run(asm, "--episode", "2", "--manifest",
+                        str(tulis(m, "m-noruang.json")), "--out",
+                        str(td / "o-noruang"))
+        check("tanpa room_tone terakit exit 3", code == 3, out)
+
         # peta_suara: musik per emosi adegan lewat campur_suara.py
         write_wav(td / "audio/bed-panjang.wav", 9.0, 220, amp=0.05)
         cr = json.loads((td / "credits.json").read_text(encoding="utf-8"))

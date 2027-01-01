@@ -443,6 +443,25 @@ def main():
         check("manifest_check good PASS", code == 0, out)
         probe("FINAL good PASS (ledger+placement+VO binding)",
               final_manifest(sha), 0, "RESULT PASS")
+        # --- FINAL blok [Skipper 2027-01-01]: satu blok lengkap
+        def blok_final(*ids):
+            m = final_manifest(sha)
+            m["cakupan"] = "blok"
+            for a in m["acts"]:
+                a["blocks"] = [b for b in a["blocks"] if b["id"] in ids]
+            m["acts"] = [a for a in m["acts"] if a["blocks"]]
+            return m
+        probe("FINAL blok satu blok lengkap PASS", blok_final("PROLOG"), 0,
+              "RESULT PASS")
+        probe("FINAL blok dua blok FAIL", blok_final("PROLOG", "B01"), 1,
+              "tepat satu blok")
+        m = blok_final("PROLOG"); del m["cakupan"]
+        probe("FINAL satu blok tanpa cakupan blok FAIL", m, 1)
+        m = blok_final("B01"); del m["acts"][0]["blocks"][0]["lines"][0]
+        probe("FINAL blok baris hilang FAIL", m, 1, "B1-01")
+        m = blok_final("PROLOG"); m["output"]["kind"] = "ANIMATIC"
+        probe("cakupan blok non-FINAL FAIL", m, 1, "hanya untuk")
+
         # --- lima vonis terkunci 2026-12-28 07:03
         m = final_manifest(sha); m["output"]["fps"] = 30
         probe("vonis1 FINAL fps 30 FAIL", m, 1, "lima_vonis")
@@ -654,7 +673,7 @@ def main():
         # --- P0-4 audio coverage
         m = final_manifest(sha)
         del m["audio"]["room_tone"]
-        probe("P0-4 no room_tone FAIL", m, 1, "room_tone")
+        probe("no room_tone in FINAL passes", m, 0)
         m = final_manifest(sha)
         del m["audio"]["bed"]
         probe("P0-4 no bed, no Gate 0 decision FAIL", m, 1, "Gate 0")

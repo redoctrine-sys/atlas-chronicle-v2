@@ -61,3 +61,8 @@ a rule home. Resolves v1 internal conflicts K1–K8 (research report
 - Open-source rejections (Remotion core, GPL GUI editors, MoviePy
   final, unmaintained deps, ASR subtitle author, ffmpeg.wasm, Manim)
   -> recorded with reasons in open-source-synthesis.md.
+- Room tone wajib di manifest ("Room tone runs across the whole cut and is
+  required") -> opsional, placeholder senyap tanpa lisensi [Skipper
+  2027-01-01].
+- FINAL hanya untuk seluruh naskah -> ditambah jenis FINAL blok
+  (`cakupan: "blok"`) [Skipper 2027-01-01].

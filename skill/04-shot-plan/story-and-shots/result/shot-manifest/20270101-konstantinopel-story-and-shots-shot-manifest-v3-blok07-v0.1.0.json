@@ -4821,6 +4821,19 @@
     },
     {
      "kelas": "kota-cerita",
+     "teks": "Auxerre",
+     "lonlat": [
+      3.57,
+      47.8
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "bertahan": true,
+     "tampil_sejak_span": 46
+    },
+    {
+     "kelas": "kota-cerita",
      "teks": "Caen",
      "lonlat": [
       -0.37,
@@ -4897,19 +4910,6 @@
      "tampil_sejak_span": 46
     },
     {
-     "kelas": "kota-cerita",
-     "teks": "Troyes",
-     "lonlat": [
-      4.07,
-      48.3
-     ],
-     "set": "bersama",
-     "gelombang": "regional",
-     "sisi_label": "kanan",
-     "bertahan": true,
-     "tampil_sejak_span": 46
-    },
-    {
      "kelas": "kota-tambahan",
      "teks": "Lyon",
      "lonlat": [
@@ -4959,23 +4959,6 @@
      "set": "bersama",
      "banner_nama": {
       "tanpa_lambang": true,
-      "lebar_px": 270
-     },
-     "tampil_sejak_span": 46
-    },
-    {
-     "kelas": "negara",
-     "teks": "KINGDOM OF FRANCE",
-     "lonlat": [
-      2.5,
-      47.2
-     ],
-     "set": "bersama",
-     "banner_nama": {
-      "party": "france",
-      "coa_id": "shield-france",
-      "checklist_coa": true,
-      "sumber_coa": "coa",
       "lebar_px": 270
      },
      "tampil_sejak_span": 46
@@ -5039,6 +5022,20 @@
      ],
      "tinggi": 30,
      "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional",
+     "bertahan": true,
+     "tampil_sejak_span": 46
+    },
+    {
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "teks": "Auxerre",
+     "lonlat": [
+      3.57,
+      47.8
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "regional",
      "bertahan": true,
@@ -5128,20 +5125,6 @@
      "tampil_sejak_span": 46
     },
     {
-     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
-     "teks": "Troyes",
-     "lonlat": [
-      4.07,
-      48.3
-     ],
-     "tinggi": 30,
-     "kelas": "kota-cerita",
-     "set": "bersama",
-     "gelombang": "regional",
-     "bertahan": true,
-     "tampil_sejak_span": 46
-    },
-    {
      "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
      "teks": "Lyon",
      "lonlat": [
@@ -5175,12 +5158,12 @@
     "kota_regional": [
      "Orléans",
      "Mirebeau",
+     "Auxerre",
      "Dijon",
      "Genoa",
      "Metz",
      "Reims",
      "Strasbourg",
-     "Troyes",
      "Lyon",
      "Milan"
     ],
@@ -5190,8 +5173,7 @@
     "prioritas_label": {},
     "label_wilayah_wajib": [
      "POITOU",
-     "ANJOU",
-     "KINGDOM OF FRANCE"
+     "ANJOU"
     ],
     "label_wilayah_koordinat": {
      "POITOU": [
@@ -5201,10 +5183,6 @@
      "ANJOU": [
       -0.2,
       47.4
-     ],
-     "KINGDOM OF FRANCE": [
-      2.5,
-      47.2
      ]
     },
     "sungai_wajib": [],
@@ -5370,7 +5348,7 @@
     "banner-label": {
      "status": "dipakai",
      "ref": [
-      "banner-nama: POITOU, ANJOU, KINGDOM OF FRANCE"
+      "banner-nama: POITOU, ANJOU"
      ],
      "trigger": "beat: negara disebut",
      "ukuran": "fullscreen",
@@ -5390,15 +5368,8 @@
      "zoom_frame_km": 2232
     },
     "coa": {
-     "status": "dipakai",
-     "ref": [
-      "coa/result (PARTIES): france"
-     ],
-     "trigger": "beat: lambang plakat negara",
-     "ukuran": "fullscreen",
-     "wash_state": "non-wash",
-     "palet": "palet-v4",
-     "zoom_frame_km": 2232
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada unsur coa di beat ini"
     },
     "data-sheets": {
      "status": "tidak-dipakai",

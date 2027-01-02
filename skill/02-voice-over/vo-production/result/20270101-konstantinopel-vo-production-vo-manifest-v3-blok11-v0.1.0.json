@@ -1,8 +1,8 @@
 {
  "versi_manifest": "1.0",
  "batch": {
-  "batch_id": "batch-2027-01-01-s88",
-  "tanggal": "2027-01-01",
+  "batch_id": "batch-2027-01-02-s88",
+  "tanggal": "2027-01-02",
   "suara": {
    "penyedia": "helio",
    "id": "avocado_v2:MAI_03",
@@ -98,7 +98,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "JN10.mp3",
    "sha256": "b403f89742775113bc893412e3524ef54ae23756165b33cb9949f293d871c8e0",
@@ -305,7 +305,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-01.mp3",
    "sha256": "6ef6bbaaa48159940cbedd896bed442f59f6928f18b401f716c12afb243b1f0f",
@@ -590,7 +590,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-02.mp3",
    "sha256": "92944499bb0568cb77f88fad3c6691dbb80ebaed4e17663880533fdb7139ff3d",
@@ -784,7 +784,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-03.mp3",
    "sha256": "3e621c3a00b8722329028520f5adba6cd15ca63c55ade97f05e586c6eb40bcbb",
@@ -922,7 +922,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-04.mp3",
    "sha256": "63bdf7df6627203247ee62e4ccee996ebc874f2c425223c4b7f7cf4ff217668c",
@@ -1151,7 +1151,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-05.mp3",
    "sha256": "2ed4890e6a04fe2f6c443f9c94cf8572c9adeb8be6926fa984721ad980346be3",
@@ -1331,7 +1331,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-06.mp3",
    "sha256": "38c7468d835497df69d5d5b9a99da48ef04c1ea36e9a477507ef6fc3a8c77cdb",
@@ -1504,7 +1504,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-07.mp3",
    "sha256": "7ba277bd4168ffd260badf519899fcdfa9f7c8509705b27211ea790b2af9d2b2",
@@ -1621,7 +1621,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-08.mp3",
    "sha256": "e8a8dabac65279ad413e5e29eef4c1abb23c4036b078b7ec7c03b0fa79d911ab",
@@ -1773,7 +1773,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-09.mp3",
    "sha256": "cad7b34c19bf9db4c1ec1f817daa7317cf33ed801f170cee7af719d6d48ceaf3",
@@ -1938,7 +1938,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-10.mp3",
    "sha256": "70b4c18a495937e7e06ecd5883e185eac53f8d22ffeab0e458422e0e17c06b73",
@@ -2104,7 +2104,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-11.mp3",
    "sha256": "baedd9442852cbec82d67fca90839f69eaa7603048b7ede7a86703eb9e7eead2",
@@ -2235,7 +2235,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-12.mp3",
    "sha256": "e45e5a68cbd5d1ca4d6b5015be99c0d8c86d9a36ea17953e02227614ec32477b",
@@ -2331,7 +2331,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-13.mp3",
    "sha256": "fd58ac715e2982925daaa2744f4a6b6417cff29193018ae3b9c46a50f0a2b1ee",
@@ -2469,7 +2469,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-14.mp3",
    "sha256": "cb6c25b3b3ca66b1b631c7fa78316fc0a4eb3fb31821a5fc5a56b791e8be56fd",
@@ -2655,7 +2655,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-15.mp3",
    "sha256": "ddd091c5427837b0a30938de3887af61ba8826dcdb61c8d8458701e29271cbcf",
@@ -2793,7 +2793,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-16.mp3",
    "sha256": "bd06512c608e818a16a884ee3a729b2ad4b931fed595cc5b6c0fac4b7046565f",
@@ -2966,7 +2966,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-17.mp3",
    "sha256": "93c759020ba57a35b89142d66ea3c96af771dd29903765d61886fcf13833eda4",
@@ -3125,7 +3125,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-18.mp3",
    "sha256": "86307659ad5eba56a88cbc334ccfdea4dd9a4f98d4523139c06c5ff93b192164",
@@ -3340,7 +3340,7 @@
     "pitch": null,
     "gaya": null
    },
-   "batch_id": "batch-2027-01-01-s88",
+   "batch_id": "batch-2027-01-02-s88",
    "take": 1,
    "berkas": "B11-19.mp3",
    "sha256": "6299a0953bfb367a57b0549cf5f3f1a9ec659f81ac8d50ba90aed029e2415aa9",
